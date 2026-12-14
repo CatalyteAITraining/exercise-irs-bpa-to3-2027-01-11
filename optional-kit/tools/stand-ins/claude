@@ -1,0 +1,22 @@
+#!/bin/sh
+# A stand-in for the `claude` command while check_setup.py runs the notebooks: nothing is sent to a model.
+# It answers print mode (-p or --print) with $STAND_IN_REPLY (default "stand-in reply"), as JSON when
+# --output-format json is asked for. Any other use (an interactive coding agent) exits 3.
+reply="${STAND_IN_REPLY:-stand-in reply}"
+print=; json=
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -p|--print) print=1 ;;
+    --output-format) [ "$2" = json ] && json=1; shift ;;
+  esac
+  shift
+done
+if [ -z "$print" ]; then
+  echo "stand-in claude: only print mode is answered; no coding agent runs here" >&2
+  exit 3
+fi
+if [ -n "$json" ]; then
+  python3 -c 'import json, sys; print(json.dumps({"result": sys.argv[1], "is_error": False}))' "$reply"
+else
+  printf '%s\n' "$reply"
+fi

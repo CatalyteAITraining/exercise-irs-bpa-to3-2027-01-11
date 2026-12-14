@@ -1,0 +1,27 @@
+# Optional kit: the setup job, for a Program whose learners run Python and a terminal coding agent.
+# Active once the kit is moved to the repository root (.github/MAINTAINING.md, section Optional kit).
+name: setup
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v9.0.0
+      - run: uv sync --locked
+      - run: uv run .github/test_setup.py
+      # A learner's check, as the README's Set up once runs it. The stand-ins answer for Codex, its
+      # sign-in included, so nothing is sent to a model.
+      - name: Every cell of every notebook runs
+        run: |
+          git config --global user.name "Course check"
+          git config --global user.email "course-check@example.invalid"
+          PATH="$PWD/tools/stand-ins:$PATH" uv run check_setup.py
+      # A week with its own environment (reference-app/): its setup script, with the same stand-ins.
+      - name: Each week's own setup runs
+        if: hashFiles('reference-app/setup.sh') != ''
+        run: PATH="$PWD/tools/stand-ins:$PATH" bash reference-app/setup.sh

@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+
+# Built by an exercise's start.py, through reset.py: list each such folder, one line each, so the
+# course folder stays clean for a later day's git pull. For example:
+# week-01/day-01/<exercise folder>/<the folder its start.py builds>/
