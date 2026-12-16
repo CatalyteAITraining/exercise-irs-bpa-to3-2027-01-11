@@ -1,6 +1,6 @@
 # Exercise 1: Clone, build and push
 
-**Goal:** After this exercise, you can build and test a Java project from a fresh clone, and push your commit of a one-line fix.
+**Goal:** After this exercise, you can build and test a Java project from a fresh clone, and push your commit of a one-line fix. Checked by: the check in step 7, and the three questions under "Afterwards, together".
 
 **Scenario:** A small Java project about an invented tax return does not build. One line holds text where a whole number belongs. You find the line, fix it, and send the result back. The course made up every name and number.
 
@@ -19,6 +19,8 @@
 - A commit saves a snapshot on your machine. A push sends it to the repository you cloned from.
 
 **Done when:** `java ../Check.java`, run in the folder `practice`, prints a line that starts `Done:`.
+
+**Errors are part of it.** The project starts with one error on purpose, and you will probably make a few of your own on the way. That is expected. Read the first line of each error before you ask: reading errors is the skill this exercise practises.
 
 Copy each command below and paste it into the terminal, one line at a time. Press Enter after each.
 
@@ -98,6 +100,14 @@ The project still has an error, and this step printed none.
 
 You should see the error go away. If VS Code marks nothing, or many lines, open the file from the list on the left, under `src/main/java`. Fix the line there. Step 4's answer is the one that counts.
 
+### Step 3b. Choose how to check your fix
+
+**Why:** At work you choose which check proves a change. Here you make that choice and say why.
+
+You could check the fix by running step 2's `javac` again on `ShowReturn.java`, or with `./mvnw test`. Pick one, and write one sentence on why. You put that sentence in your commit message in step 5. Step 4 runs `./mvnw test` either way, so either choice is fine. The reason is what counts.
+
+You should see: one sentence written down, such as `Checked with ./mvnw test, because it compiles every class and runs the test.`
+
 ### Step 4. Build and test the project
 
 **Why:** One command compiles every class and runs the test. Your colleagues can run the same one.
@@ -126,8 +136,10 @@ Terminal, in `practice`. `git add` prints nothing when it works:
 ```sh
 git status
 git add src/main/java/PenaltyRule.java
-git commit -m "Hold the penalty period as a number"
+git commit -m "Hold the penalty period as a number" -m "<your sentence from step 3b>"
 ```
+
+Put your own sentence from step 3b in place of `<your sentence from step 3b>`, inside the quotation marks, and do not type `<` or `>`. A second `-m` adds a second paragraph to the commit message.
 
 You should see one changed file: `modified:   src/main/java/PenaltyRule.java`. `no changes added to commit` is normal before `git add`. The project's `.gitignore` keeps the class files out of the list. The commit ends with:
 
@@ -182,6 +194,7 @@ It changes nothing, and looks at what you pushed:
   3. The compile. If `java` cannot find `ShowReturn`, run step 2's `javac` line again. It must print nothing.
 - **`destination path 'practice' already exists`.** You have your clone already. Go on with step 1's new window.
 - **The terminal shows only `>` and waits.** A quotation mark is missing. Press Ctrl+C, and paste the command again.
+- **`Could not find or load main class`, and the folder is right.** Java names are case-sensitive: `ShowReturn`, not `showreturn`. Compare the capital letters too.
 - **`command not found`.** Compare your line with the one here, letter by letter. If they are the same, tell your trainer.
 - **`Permission denied` from `./mvnw`.** Run `chmod +x mvnw`, then the command again. If it fails again, tell your trainer.
 - **`BUILD FAILURE`.** Run `./mvnw clean test`. Read the first line that names a `.java` file. For the error of step 3 it ends in `PenaltyRule.java:[3,32] incompatible types: java.lang.String cannot be converted to int`. That means line 3, character 32. If no line names a `.java` file, tell your trainer: Maven may not have reached its download site.
@@ -207,9 +220,9 @@ To start again, you need a new empty repository. Run the reset under "If you are
 
 ### Finished early?
 
-`Done:` does not need these steps. Work in `practice`.
+`Done:` does not need these steps. Work in `practice`. They preview two ideas the week teaches properly: packages on Tuesday and libraries (dependencies) on Thursday. Each new word is explained where it first appears.
 
-1. Declare a library for tests. With Hamcrest, a test reads like a sentence: `assertThat(PenaltyRule.daysPerPeriod, is(30));`.
+1. Declare a library for tests. A library is finished code that others wrote, and a **dependency** is a library your project declares in `pom.xml`, the file that describes the project, so that Maven downloads it. With the Hamcrest library, a test reads like a sentence: `assertThat(PenaltyRule.daysPerPeriod, is(30));`.
    1. `cp` copies a file. Copy in a test that holds that line, and build:
 
       ```sh
@@ -218,9 +231,9 @@ To start again, you need a new empty repository. Run the reset under "If you are
       ```
 
       You should see `BUILD FAILURE` and `package org.hamcrest does not exist`.
-   2. In `pom.xml`, copy JUnit's `<dependency>` block, and paste it after JUnit's closing `</dependency>`. In the copy, the group is `org.hamcrest`, the artifact `hamcrest`, the version `3.0` and the scope `test`.
+   2. In `pom.xml`, copy JUnit's `<dependency>` block, and paste it after JUnit's closing `</dependency>`. A dependency is named by three coordinates: its **group** (who publishes it), its **artifact** (its name) and its **version**. Its **scope** says when it is needed: `test` means only for the tests. In the copy, the group is `org.hamcrest`, the artifact `hamcrest`, the version `3.0` and the scope `test`.
    3. Run `./mvnw test`. You should see `Tests run: 2`.
-   4. Run `./mvnw dependency:tree`. You should see `org.hamcrest:hamcrest:jar:3.0:test`.
+   4. Run `./mvnw dependency:tree`, which lists every library the project uses. You should see `org.hamcrest:hamcrest:jar:3.0:test`.
    5. Commit and push:
 
       ```sh
@@ -229,7 +242,7 @@ To start again, you need a new empty repository. Run the reset under "If you are
       git push
       ```
 
-2. Move `PenaltyRule` into the package `gov.example.penalty`, with its tests. `ShowReturn` stays behind: it is no part of the rule.
+2. Move `PenaltyRule` into the package `gov.example.penalty`, with its tests. A **package** is a named group of classes, and its name matches the folders it sits in: `gov.example.penalty` lives in `gov/example/penalty`. `ShowReturn` stays behind: it is no part of the rule.
    1. Make the folders and move the files. `mkdir -p` makes a folder and those above it, `git mv` moves a file and tells Git, and `*.java` means every Java file there:
 
       ```sh
@@ -240,7 +253,7 @@ To start again, you need a new empty repository. Run the reset under "If you are
 
    2. Write `package gov.example.penalty;` as the first line of each moved file, and save it. There are three files, or two if you skipped the first stretch.
    3. Run `./mvnw clean package`. You should see `BUILD SUCCESS`.
-   4. Run `ls target`. You should see `practice-1.0.jar`.
+   4. Run `ls target`. You should see `practice-1.0.jar`. A jar is one file that holds the project's compiled classes; `package` is the build step that makes it.
    5. Commit and push:
 
       ```sh

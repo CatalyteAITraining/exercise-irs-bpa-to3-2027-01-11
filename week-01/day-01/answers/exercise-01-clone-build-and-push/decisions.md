@@ -25,6 +25,10 @@ folder, `./mvnw test` took 7 seconds on that machine's connection. A class of le
 | `src/main/java/PenaltyRule.java` | the fixed class, after step 3 |
 | `stretch/` | `pom.xml` with Hamcrest, and the class and its two tests in their package |
 
+## Step 3b: the choice, and what makes a good reason
+
+Either choice is right. `./mvnw test` is the stronger check: it compiles every class, `PenaltyRule` included, and runs the test. Running `javac src/main/java/ShowReturn.java` again proves less, because it compiles only `ShowReturn`, and `ShowReturn` doesn't use `PenaltyRule`. That is debrief question 1's point. A learner who chose `javac` and says why has met the step. In the debrief, compare the two choices. The answer's run commits with: `Checked with ./mvnw test, because it compiles every class and runs the test.`
+
 ## The debrief questions: the trainer's answers
 
 1. **"In step 2, `javac` said nothing about the error in `PenaltyRule`. Why not, and which two tools do report

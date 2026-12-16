@@ -40,7 +40,7 @@ cp "$answer"/src/main/java/PenaltyRule.java src/main/java/
 # Step 5
 git status
 git add src/main/java/PenaltyRule.java
-git commit -m "Hold the penalty period as a number"
+git commit -m "Hold the penalty period as a number" -m "Checked with ./mvnw test, because it compiles every class and runs the test."
 # Step 6
 git push
 git status
