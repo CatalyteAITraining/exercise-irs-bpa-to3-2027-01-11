@@ -4,9 +4,11 @@
 
 **Scenario:** A team keeps a return's report in one long Java method. Its stored total has gone stale, and the penalty rule will change, so each rule must be testable alone. The course made up every name and amount here.
 
-**Where you work:** the folder `week-01/day-02/exercise-02-keep-the-total-true` in the course folder, opened in VS Code with **File** > **Open Folder**. Every path below starts there. Commands go in a VS Code terminal (**Terminal** > **New Terminal**). AI tools: none.
+**Where you work:** the folder `week-01/day-02/exercise-02-keep-the-total-true` in the course folder, opened in VS Code with **File** > **Open Folder**. Every path below starts there. Commands go in a VS Code terminal (**Terminal** > **New Terminal**), which then opens in the exercise folder. AI tools: none.
 
-**Start from:** the supplied project: `java Check.java` prints `Not yet: 10 left.` To get the files again, run this in the terminal in the exercise folder: `python3 ../../../reset.py exercise-02-keep-the-total-true`. It removes your changes here.
+**Errors are part of the work:** step 2 sets off compiler errors on purpose, and the check prints `Not yet` lines until you finish. Each one says what to fix next; reading them is the skill this exercise practises.
+
+**Start from:** the supplied project: `java Check.java` prints `Not yet: 11 left.` To get the files again, run this in the terminal in the exercise folder: `python3 ../../../reset.py exercise-02-keep-the-total-true`. `python3` runs a Python script, and `reset.py` is the course's script that puts this folder back as supplied. It removes your changes here. To put back one file only, `git restore <file>` puts that file back as it was supplied.
 
 **What you have:**
 
@@ -25,6 +27,7 @@
 - `java Check.java` compiles and runs one Java source file in one command.
 - `./mvnw -q compile` builds the project (`-q`: print only errors). `java -cp target/classes Main` runs `Main` from `target/classes`, where Maven puts built classes.
 - A compiler error such as `[ERROR] src/main/java/Main.java:[9,61] ...` names the file, then the line (9) and the column (61).
+- A constructor refuses a value by throwing: `throw new IllegalArgumentException("filer id is required");` stops it, and no object reaches the caller ("Refuse an invalid object in the constructor").
 - `./mvnw test` prints `Tests run: N, Failures: F, ...`: how many tests ran and failed.
 - A test method is marked `@Test`, and `assertEquals(expected, actual)` fails the test when the two differ: "expected first, actual second." For an amount, compare with `compareTo`, as in `assertEquals(0, due.compareTo(BigDecimal.ZERO), "amount owed " + due)`: "`0.00` is not `equals` to `0`" ("Lay out each test as arrange, act, assert").
 
@@ -40,7 +43,7 @@ The check runs your code on ten returns (eight not shown here) and runs `./mvnw 
 | `SampleReturns` | `public static TaxReturn syn0042()` |
 | `ReturnReport` | `public static String report(TaxReturn taxReturn, BigDecimal tax, BigDecimal[] payments, int daysLate)` |
 
-The check gives only valid input: a non-blank filer id; status `S`, `J` or `H`; one income line or more, none negative; two-place amounts; any number of payments; days late zero or more.
+Apart from step 3's refusals, the check gives only valid input: a non-blank filer id; status `S`, `J` or `H`; one income line or more, none negative; two-place amounts; any number of payments; days late zero or more.
 
 ### Before step 1.
 
@@ -50,7 +53,7 @@ Terminal:
 java Check.java
 ```
 
-The first run downloads Maven (about a minute). You should see `Not yet: 10 left.` and one line for each thing left, such as `- placement.txt, "balance": type Class.method after the colon (step 4).`
+The first run downloads Maven (about a minute). You should see `Not yet: 11 left.` and one line for each thing left, such as `- placement.txt, "balance": type Class.method after the colon (step 5).`
 
 ### Step 1. See the stale total
 
@@ -98,7 +101,27 @@ Each `[ERROR]` line is a place outside `TaxReturn` that uses a field that "has p
 
 You should see no output from `./mvnw -q compile`. Then `java -cp target/classes Main` prints a stored total for `SYN-0042` equal to the income total in its report.
 
-### Step 3. Move the three rules out of report
+### Step 3. Refuse an invalid return
+
+Why: a return with no filer or an unknown status should never exist. "If it can't be made, no later method has to check for it" ("Refuse an invalid object in the constructor").
+
+File: `src/main/java/TaxReturn.java`. In the constructor, before it sets any field:
+
+| Check | What to write | Why |
+|---|---|---|
+| The filer id | `throw new IllegalArgumentException("filer id is required")` when it is `null` or blank (`isBlank()`) | Check `null` first: `\|\|` reads its right side only when the left is false, so `isBlank` is never called on `null` |
+| The filing status | `throw new IllegalArgumentException("unknown filing status: " + filingStatus)` when it is `null` or not `S`, `J` or `H` | Compare with `equals`, as this morning's text comparison showed |
+
+Then, in `src/main/java/Main.java`, add a line that makes a return with the status `X`, and run `Main`. Terminal:
+
+```sh
+./mvnw -q compile
+java -cp target/classes Main
+```
+
+You should see `Main` stop with `IllegalArgumentException: unknown filing status: X`. Take the line out again, then run `java Check.java`: no line about the constructor is left.
+
+### Step 4. Move the three rules out of report
 
 Why: in a class of its own, a test can call a rule alone, without everything else `report` does.
 
@@ -112,7 +135,7 @@ Move the three rules below out of `report` into classes you choose. You decide h
 | Refund | The refund, zero or more | For `SYN-0043`, "`refund` gives 250.00" |
 | Penalty | The penalty, by the rule under **What you need to know first** | "rounded once, at the end" |
 
-The moved rules return amounts. `report` keeps every label and line of text, the `Outcome:` line and the deduction among them. The check compares the text for you in step 6.
+The moved rules return amounts. `report` keeps every label and line of text, the `Outcome:` line and the deduction among them. The check compares the text for you in step 7.
 
 After each move, run the tests. Terminal:
 
@@ -122,19 +145,19 @@ After each move, run the tests. Terminal:
 
 You should see `Tests run: 1, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`.
 
-### Step 4. Name where each rule went
+### Step 5. Name where each rule went
 
 Why: the check finds your classes by these names, and the room compares splits afterwards.
 
 File: `placement.txt`. After the first three colons, write `Class.method` for each rule. Any parameters and return type are fine: the check looks only for that method name in that class.
 
-On its last line, answer `yes` or `no`: if another payment arrives after your balance rule's object is made, does its next balance include it? With no object, answer for the method's next call. Either is accepted.
+On its last line, answer `yes` or `no`: if another payment arrives after your balance rule's object is made, does its next balance include it? With no object, answer for the method's next call. Either is accepted. On the `why:` line under it, write one sentence on why you put the penalty rule in the class you chose.
 
 Run `java Check.java`.
 
 You should see no line about `placement.txt` in the check's list.
 
-### Step 5. Write and run a test of your own
+### Step 6. Write and run a test of your own
 
 Why: the given test pins only the refund case, where the penalty is 0.00. A test of the penalty rule on an amount owed proves the method you moved, alone, and fails the build if a later change breaks it.
 
@@ -158,7 +181,7 @@ Terminal:
 
 You should see `Tests run: 2, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`: the given test and yours.
 
-### Step 6. Run the check
+### Step 7. Run the check
 
 Why: it tests your report on returns you did not see.
 
@@ -172,7 +195,7 @@ You should see a line that starts `Done:`.
 
 ### Finished early?
 
-1. File: `src/main/java/TaxReturn.java`. Make the constructor refuse a blank filer id, and a status other than `S`, `J` or `H`, with `IllegalArgumentException`. Show one refusal from a `main` method. Run `java Check.java` again.
+1. Write a second test of your own: the penalty on 1234.25 owed at exactly 30 days late is 24.68. Name it for the rule and the case, then run `./mvnw test`.
 
 ### Afterwards, together
 

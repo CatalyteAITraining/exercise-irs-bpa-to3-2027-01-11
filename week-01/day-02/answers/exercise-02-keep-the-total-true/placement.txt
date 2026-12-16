@@ -6,3 +6,5 @@ penalty: BalanceCalculator.penalty
 # If another payment arrives after your balance rule's object is made, does its next balance
 # include it? Write yes or no. With no object, answer for the method's next call.
 later payment counted: yes
+# Why did you put the penalty rule in that class? One sentence; any reason is accepted.
+why: the penalty works on the amount owed, which BalanceCalculator already computes, so the rules that use the balance sit together

@@ -5,3 +5,6 @@ predicted:
 
 After you run it, the cases it did get wrong:
 wrong:
+
+Step 2. Which did you choose for the income lines, array or running total, and why?
+fields:

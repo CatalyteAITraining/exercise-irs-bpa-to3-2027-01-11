@@ -62,7 +62,7 @@ With all five fields `private` and nothing else changed, `./mvnw -q compile` giv
 | The deduction stays in `report` | The plan's scope: three rules move; the deduction stays where it is given | The outline's plan |
 | `money()` keeps `setScale(2)` with no rounding mode | It turns `0` (from `max(BigDecimal.ZERO)`) into `0.00`, and fails loudly on an amount that is not yet rounded | "Hold money in BigDecimal" |
 
-Step 5, the learner's own test: `src/test/java/BalanceCalculatorTest.java` tests the penalty on 1,234.25 owed
+Step 6, the learner's own test: `src/test/java/BalanceCalculatorTest.java` tests the penalty on 1,234.25 owed
 at 45 days late, 24.68, in arrange, act, assert form, compared with `compareTo` ("Lay out each test as arrange,
 act, assert"; the fact "the penalty is 24.68 at 45 days late" is from "Pin one behavior with a unit test"). It
 was a stretch step until the program owner's ruling at review: "Move two steps back into the core: writing one
@@ -103,13 +103,14 @@ when it is made, so its answer is `no`). The starting project has no `Payments` 
 | Step 1: the stored total, the report's total, the line left out (`wages` or `interest`) | `checkNumbers`: blank, not a number or a word off the list, and wrong each get their own line; compared by value |
 | Step 2: the fields of `TaxReturn` private | `checkTaxReturn`: reflection; a `static final` constant is allowed |
 | Step 2: the stored total equals the lines | `checkTaxReturn`: `SampleReturns.syn0042().incomeTotal()` is 52718.75; a new return's total is the sum of its lines |
+| Step 3: the constructor refuses an invalid return | `checkRefusals`: `TaxReturn(null, "S")`, `("", "S")`, `("   ", "J")`, `("SYN-0042", "X")`, `("SYN-0042", null)` and `("SYN-0042", "s")` must each throw `IllegalArgumentException`; another exception, or a return made, gets its own line |
 | Each return keeps its own data | `checkTaxReturn`: two returns, lines added to each, two totals |
-| Step 3: `report` returns the same text | `checkReports`: ten returns, line by line, the first differing line named |
-| Step 3: the given refund test still passes | `checkTests`: `./mvnw test` exits 0, skipped tests are not counted as passed, and the given test's own result in the Surefire report ran with no failure or error |
-| Step 4: each rule in a class outside the report routine | `checkPlacement`: `Class.method`, the class built, a method (not a field) declared, three different methods, each called from `ReturnReport`, the class not a given one |
-| Step 5: a test of the learner's own ran and passed | `checkOwnTest`: every Surefire report under `target/surefire-reports`; a test case other than the given one, with no `skipped`, `failure` or `error`. None at all, one only skipped (`@Disabled`), and one failed each get their own line |
-| Step 5: it calls the penalty method and checks the amount | `checkOwnTest`: the source file of a passing test class of the learner's own, comments and strings left out, holds a call to the method `placement.txt` names for the penalty and a call whose name starts `assert` |
-| Step 4: `later payment counted`, `yes` or `no` | `checkPlacement`: blank, and a word off the list, each get their own line; both words pass |
+| Step 4: `report` returns the same text | `checkReports`: ten returns, line by line, the first differing line named |
+| Step 4: the given refund test still passes | `checkTests`: `./mvnw test` exits 0, skipped tests are not counted as passed, and the given test's own result in the Surefire report ran with no failure or error |
+| Step 5: each rule in a class outside the report routine | `checkPlacement`: `Class.method`, the class built, a method (not a field) declared, three different methods, each called from `ReturnReport`, the class not a given one |
+| Step 6: a test of the learner's own ran and passed | `checkOwnTest`: every Surefire report under `target/surefire-reports`; a test case other than the given one, with no `skipped`, `failure` or `error`. None at all, one only skipped (`@Disabled`), and one failed each get their own line |
+| Step 6: it calls the penalty method and checks the amount | `checkOwnTest`: the source file of a passing test class of the learner's own, comments and strings left out, holds a call to the method `placement.txt` names for the penalty and a call whose name starts `assert` |
+| Step 5: `later payment counted`, `yes` or `no` | `checkPlacement`: blank, and a word off the list, each get their own line; both words pass |
 | The wrapper is there | `main`: names a missing `mvnw` or `.mvn/wrapper/maven-wrapper.properties` before it builds |
 
 The check deletes `target/` before it builds, so it reads only what this build makes.
@@ -121,17 +122,17 @@ text is what the given routine returned for each, read from the starting files.
 
 ## The answer set (2026-12-14, each run from a fresh copy; rerun after the cold read)
 
-Rows marked † were run again from a fresh copy of the exercise's last commit (`git archive`) after step 5, the
+Rows marked † were run again from a fresh copy of the exercise's last commit (`git archive`) after step 6, the
 learner's own test, joined the core; the other rows are as before.
 
 | Case | What the check printed |
 |---|---|
-| The start † | `Not yet: 10 left.`: three `numbers.txt` lines, the five fields not private, `syn0042()`'s stale total, four `placement.txt` lines, and "src/test/java: ./mvnw test ran no test of your own beside the given one ... (step 5)." |
+| The start † | `Not yet: 11 left.`: three `numbers.txt` lines, the five fields not private, the constructor making the six invalid returns, `syn0042()`'s stale total, four `placement.txt` lines, and "src/test/java: ./mvnw test ran no test of your own beside the given one ... (step 6)." |
 | The answer † | `Done:` ... `all 10 returns, and 2 test(s) passed, the given refund test among them.` |
-| After `reset.py` | `Not yet: 9 left.` again (before step 5 joined the core; not rerun) |
+| After `reset.py` | `Not yet: 9 left.` again (before step 6 joined the core; not rerun) |
 | Fields private, nothing else changed | `Not yet: the project does not build.` and the 13 errors above |
 | Penalty rounded half-down | 1 left: `SYN-0051 ... line 11: ... "Penalty: 24.70", yours returns "Penalty: 24.69"` |
-| Penalty rounded half-up † | 4 left: `SYN-0042` at 45, 30 and 400 days (24.69, 24.69, 320.91), and the answer's own 45-day test: "1 of 2 test(s) failed: BalanceCalculatorTest.penalty_isOnePeriod_at45DaysLate ... (step 5: fix the test, or the rule it tests, step 3)." |
+| Penalty rounded half-up † | 4 left: `SYN-0042` at 45, 30 and 400 days (24.69, 24.69, 320.91), and the answer's own 45-day test: "1 of 2 test(s) failed: BalanceCalculatorTest.penalty_isOnePeriod_at45DaysLate ... (step 6: fix the test, or the rule it tests, step 4)." |
 | Penalty rounded half-down † | 1 left, as above; the 45-day test passes (24.6850 half-down is 24.68) |
 | Each period rounded on its own | 2 left: 49.36 at 75 days, 320.84 at 400 days |
 | At least one period charged † | 2 left: `Full periods late: 1` at 0 and 29 days; the 45-day test passes |
@@ -153,24 +154,24 @@ learner's own test, joined the core; the other rows are as before.
 | `numbers.txt`: `about 52k` | 1 left: `"about 52k" is not a number` |
 | `numbers.txt`: `52,400.00` (right) | `Done:` |
 | The given test deleted | 1 left: `./mvnw test did not run the given test refundCase_printsRefundAndNoPenalty` |
-| The learner's own test expects 24.69 (fails) † | 1 left: `1 of 2 test(s) failed: BalanceCalculatorTest.penalty_isOnePeriod_at45DaysLate:18 penalty 24.68 ==> expected: <0> but was: <1> (step 5: fix the test, or the rule it tests, step 3).` |
-| No test of the learner's own (`BalanceCalculatorTest.java` deleted) † | 1 left: `src/test/java: ./mvnw test ran no test of your own beside the given one. Write one that calls the method placement.txt names for the penalty and checks the amount it gives (step 5).` |
-| The learner's own test marked `@Disabled` † | 1 left: `./mvnw test skipped your test BalanceCalculatorTest.penalty_isOnePeriod_at45DaysLate, so it did not run. Take away what stops it, such as @Disabled (step 5).` |
-| The learner's own test asserts a number it made itself, with no call to the penalty † | 1 left: `Your test class BalanceCalculatorTest passed, but it does not both call BalanceCalculator.penalty, where placement.txt puts the penalty, and check the amount with an assert, such as assertEquals (step 5).` |
+| The learner's own test expects 24.69 (fails) † | 1 left: `1 of 2 test(s) failed: BalanceCalculatorTest.penalty_isOnePeriod_at45DaysLate:18 penalty 24.68 ==> expected: <0> but was: <1> (step 6: fix the test, or the rule it tests, step 4).` |
+| No test of the learner's own (`BalanceCalculatorTest.java` deleted) † | 1 left: `src/test/java: ./mvnw test ran no test of your own beside the given one. Write one that calls the method placement.txt names for the penalty and checks the amount it gives (step 6).` |
+| The learner's own test marked `@Disabled` † | 1 left: `./mvnw test skipped your test BalanceCalculatorTest.penalty_isOnePeriod_at45DaysLate, so it did not run. Take away what stops it, such as @Disabled (step 6).` |
+| The learner's own test asserts a number it made itself, with no call to the penalty † | 1 left: `Your test class BalanceCalculatorTest passed, but it does not both call BalanceCalculator.penalty, where placement.txt puts the penalty, and check the amount with an assert, such as assertEquals (step 6).` |
 | The learner's own test calls the penalty and prints it, with no assert † | 1 left: the same line |
 | The learner's own test in `ReturnReportTest`, beside the given one (right) † | `Done:` ... `2 test(s) passed` |
-| `placement.txt`'s penalty line blank, the own test passing † | 2 left: `placement.txt, "penalty": type Class.method ...`, and `Your test passed, and waits for placement.txt to name the penalty's Class.method ... (step 4).` |
+| `placement.txt`'s penalty line blank, the own test passing † | 2 left: `placement.txt, "penalty": type Class.method ...`, and `Your test passed, and waits for placement.txt to name the penalty's Class.method ... (step 5).` |
 | `mvnw` deleted | `Not yet: the Maven wrapper is missing ... git restore mvnw .mvn` |
 | An unused `import java.math.RoundingMode` (right) | `Done:` |
 | A `switch` inside the penalty's period count (right) | `Done:` |
 | `other-split/`, with its `LatePenaltyTest` (right) † | `Done:` ... `2 test(s) passed` |
-| The core only, no stretch (right) | `Done:` ... `1 test(s) passed` (before step 5 joined the core; the core now has two tests) |
+| The core only, no stretch (right) | `Done:` ... `1 test(s) passed` (before step 6 joined the core; the core now has two tests) |
 | Every `BalanceCalculator` method `static`, called on the class (right) | `Done:` |
 | `later payment counted: no` (right) | `Done:` |
-| `later payment counted: maybe` | 1 left: `"maybe" is not one of yes, no (step 4).` |
-| `later payment counted:` left blank | 1 left: `type yes or no after the colon (step 4).` |
+| `later payment counted: maybe` | 1 left: `"maybe" is not one of yes, no (step 5).` |
+| `later payment counted:` left blank | 1 left: `type yes or no after the colon (step 5).` |
 
-**Known limit of step 5.** The check does not run the learner's test against a wrong penalty rule, so it cannot
+**Known limit of step 6.** The check does not run the learner's test against a wrong penalty rule, so it cannot
 tell a test that would catch a wrong rule from one that asserts only what the rule happens to give: the rule
 sits in a class and method the learner chose, and swapping in a wrong one there is not cheap to do from the
 check. It reads the test's source for a call to the penalty method and an `assert...` call, and Surefire's

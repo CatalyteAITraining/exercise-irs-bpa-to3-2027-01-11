@@ -4,9 +4,11 @@
 
 **Scenario:** An old program works out the late penalty of invented tax returns with `double` and `int`, and some of its answers are wrong. You predict which. Then you write a class whose objects own their data and give the rule's penalty to the cent.
 
-**Where you work:** `week-01/day-02/exercise-01-a-penalty-to-the-cent` in the course folder, which the course setup opened in VS Code. Commands go in a VS Code terminal (**Terminal** > **New Terminal**), in the exercise folder, where every path below starts. AI tools: none.
+**Where you work:** the folder `week-01/day-02/exercise-01-a-penalty-to-the-cent` in the course folder, opened in VS Code with **File** > **Open Folder**. Every path below starts there. Commands go in a VS Code terminal (**Terminal** > **New Terminal**), which then opens in the exercise folder. AI tools: none.
 
-**Start from:** the files in this folder, as supplied. In the terminal, `java Check.java` prints `Not yet: 8 left.` To get the files again, run this in the terminal in the exercise folder: `python3 ../../../reset.py exercise-01-a-penalty-to-the-cent`.
+**Errors are part of the work:** you will see compiler errors and `Not yet` lines from the check. Each one says what to fix next; reading them is the skill this exercise practises.
+
+**Start from:** the files in this folder, as supplied. In the terminal, `java Check.java` prints `Not yet: 8 left.` To get the files again, run this in the terminal in the exercise folder: `python3 ../../../reset.py exercise-01-a-penalty-to-the-cent`. `python3` runs a Python script, and `reset.py` is the course's script that puts this folder back as supplied. It removes your changes here.
 
 **What you have:**
 
@@ -25,6 +27,7 @@ The course made up every name, line and amount.
 - `BigDecimal` is Java's exact decimal number. Build each amount from text: `new BigDecimal("0.02")`.
 - Half-even takes a tie, a value exactly halfway between two cents, to the neighbor whose last digit is even: 24.6850 becomes 24.68.
 - Compare amounts with `compareTo`, not `equals`: for `equals`, "2.0 is not equal to 2.00". `a.compareTo(b) > 0` means `a` is more than `b`; `== 0` means equal.
+- `java Check.java` compiles and runs one Java source file in one command, with no `javac` step. `java src/main/java/PenaltyByDouble.java` in step 1 works the same way. A project of several files is still compiled first, as on Monday.
 - A switch expression is a `switch` that gives back a value.
 - An instance field is a variable each object has its own copy of.
 - `==` compares references, and `equals` compares content.
@@ -46,10 +49,9 @@ The five cases. Each return's tax is already computed.
 
 ### Before step 1.
 
-The terminal opens in the course folder. In the **Terminal**, move into the exercise folder and run the check:
+In the **Terminal**, run the check:
 
 ```sh
-cd week-01/day-02/exercise-01-a-penalty-to-the-cent
 java Check.java
 ```
 
@@ -82,6 +84,8 @@ In **File:** `src/main/java/TaxReturn.java`, write these fields and methods. The
 | `BigDecimal tax`, `BigDecimal payments` | the tax and the payments total | the check fills them |
 | `void addIncomeLine(BigDecimal amount)` | adds the amount to this return's lines | the return named before the dot gets the line |
 | `BigDecimal incomeTotal()` | the sum of the lines; 0 with no lines | in an array, a slot with no line is `null` |
+
+In **File:** `prediction.txt`, after `fields:`, write which you chose, `array` or `running total`, and one reason. Any reason is accepted; the debrief compares them.
 
 You should see `Not yet: 4 left.` after `java Check.java`.
 

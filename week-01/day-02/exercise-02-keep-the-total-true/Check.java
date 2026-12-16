@@ -149,12 +149,13 @@ public class Check {
         checkNumbers(folder.resolve("numbers.txt"));
         try (URLClassLoader loader = new URLClassLoader(new URL[] {folder.resolve("target/classes").toUri().toURL()}, null)) {
             checkTaxReturn(loader);
+            checkRefusals();
             checkReports(loader);
             checkPlacement(folder.resolve("placement.txt"), loader);
         }
         checkTests(folder);
         if (left.isEmpty()) {
-            System.out.println("Done: TaxReturn's fields are private and its total matches its lines, report returns the "
+            System.out.println("Done: TaxReturn's fields are private, its total matches its lines and its constructor refuses an invalid return, report returns the "
                 + "same text for all " + CASES.size() + " returns, and " + testsRun + " test(s) passed, the given refund test among them.");
             return;
         }
@@ -289,7 +290,37 @@ public class Check {
         }
     }
 
-    /** Step 3: what report returns, line by line, against what the given routine returned. */
+    /** Step 3: the constructor refuses a blank filer id and a status other than S, J or H. */
+    static void checkRefusals() throws Exception {
+        if (make == null) {
+            return;
+        }
+        String[][] bad = {{null, "S"}, {"", "S"}, {"   ", "J"}, {"SYN-0042", "X"}, {"SYN-0042", null}, {"SYN-0042", "s"}};
+        List<String> made = new ArrayList<>();
+        for (String[] args : bad) {
+            String shown = "TaxReturn(" + quoted(args[0]) + ", " + quoted(args[1]) + ")";
+            try {
+                make.newInstance((Object) args[0], (Object) args[1]);
+                made.add(shown);
+            } catch (InvocationTargetException e) {
+                if (!(e.getCause() instanceof IllegalArgumentException)) {
+                    left.add("TaxReturn.java: " + shown + " stopped with " + e.getCause()
+                        + ", not an IllegalArgumentException (step 3).");
+                    return;
+                }
+            }
+        }
+        if (!made.isEmpty()) {
+            left.add("TaxReturn.java: the constructor made a return it should refuse: " + String.join(", ", made)
+                + ". Throw an IllegalArgumentException for a blank filer id or a status other than S, J or H (step 3).");
+        }
+    }
+
+    static String quoted(String text) {
+        return text == null ? "null" : "\"" + text + "\"";
+    }
+
+    /** Step 4: what report returns, line by line, against what the given routine returned. */
     static void checkReports(ClassLoader loader) throws Exception {
         if (make == null) {
             return;
@@ -320,7 +351,7 @@ public class Check {
                 }
                 returned = (String) report.invoke(null, r, new BigDecimal(c.tax()), payments, c.daysLate());
             } catch (InvocationTargetException e) {
-                left.add("report for " + c.label() + " stopped with " + e.getCause() + " (step 3).");
+                left.add("report for " + c.label() + " stopped with " + e.getCause() + " (step 4).");
                 continue;
             }
             List<String> want = c.expected().lines().toList();
@@ -330,7 +361,7 @@ public class Check {
                 String g = i < got.size() ? got.get(i) : "(no line)";
                 if (!w.equals(g)) {
                     left.add("report for " + c.label() + ", line " + (i + 1) + ": the given routine returned \"" + w
-                        + "\", yours returns \"" + g + "\" (step 3).");
+                        + "\", yours returns \"" + g + "\" (step 4).");
                     break;
                 }
             }
@@ -341,10 +372,10 @@ public class Check {
 
     record Placement(String rule, String className, String methodName) {}
 
-    /** Step 4: each rule names its own method, outside the report routine, and report calls it. */
+    /** Step 5: each rule names its own method, outside the report routine, and report calls it. */
     static void checkPlacement(Path file, ClassLoader loader) throws Exception {
         if (!Files.isRegularFile(file)) {
-            left.add("placement.txt is missing. Get it back with: git restore placement.txt (step 4).");
+            left.add("placement.txt is missing. Get it back with: git restore placement.txt (step 5).");
             return;
         }
         List<String> text = Files.readAllLines(file);
@@ -352,20 +383,20 @@ public class Check {
         for (String rule : List.of("balance", "refund", "penalty")) {
             String typed = value(text, rule);
             if (typed == null || typed.isEmpty()) {
-                left.add("placement.txt, \"" + rule + "\": type Class.method after the colon (step 4).");
+                left.add("placement.txt, \"" + rule + "\": type Class.method after the colon (step 5).");
                 continue;
             }
             Matcher m = PLACE.matcher(typed);
             if (!m.matches()) {
                 left.add("placement.txt, \"" + rule + "\": \"" + typed + "\" is not Class.method, such as "
-                    + "Penalties.lateCharge (step 4).");
+                    + "Penalties.lateCharge (step 5).");
                 continue;
             }
             String className = m.group(1);
             String methodName = m.group(2);
             if (NOT_A_RULE_CLASS.contains(className)) {
                 left.add("placement.txt, \"" + rule + "\": " + className + " is a given class. Move the " + rule
-                    + " rule out of the report routine into a class you choose (step 3).");
+                    + " rule out of the report routine into a class you choose (step 4).");
                 continue;
             }
             Class<?> cls;
@@ -373,7 +404,7 @@ public class Check {
                 cls = loader.loadClass(className);
             } catch (ClassNotFoundException e) {
                 left.add("placement.txt, \"" + rule + "\": no class " + className + " was built from src/main/java. "
-                    + "Check the spelling and the capitals (step 4).");
+                    + "Check the spelling and the capitals (step 5).");
                 continue;
             }
             boolean hasMethod = false;
@@ -387,9 +418,9 @@ public class Check {
                 }
                 left.add(hasField
                     ? "placement.txt, \"" + rule + "\": " + methodName + " is a field of " + className + ", not a method. "
-                        + "Write the method that now holds the " + rule + " rule (step 4)."
+                        + "Write the method that now holds the " + rule + " rule (step 5)."
                     : "placement.txt, \"" + rule + "\": class " + className + " has no method " + methodName
-                        + ". Check the spelling and the capitals (step 4).");
+                        + ". Check the spelling and the capitals (step 5).");
                 continue;
             }
             found.add(new Placement(rule, className, methodName));
@@ -408,7 +439,7 @@ public class Check {
             if (same.size() > 1) {
                 if (same.get(0).equals(p.rule())) {
                     left.add("placement.txt: " + String.join(" and ", same) + (same.size() == 2 ? " both name " : " all name ") + p.className() + "."
-                        + p.methodName() + ". Give each rule a method of its own, and write each method's name (step 4).");
+                        + p.methodName() + ". Give each rule a method of its own, and write each method's name (step 5).");
                 }
             } else {
                 distinct.add(p);
@@ -419,14 +450,14 @@ public class Check {
             if (!Pattern.compile("\\b" + Pattern.quote(p.methodName()) + "\\s*\\(").matcher(report).find()) {
                 left.add("placement.txt, \"" + p.rule() + "\": report does not call " + p.className() + "."
                     + p.methodName() + ". Make report in src/main/java/ReturnReport.java call it for the " + p.rule()
-                    + " amount, in place of the rule's own lines (step 3).");
+                    + " amount, in place of the rule's own lines (step 4).");
             }
         }
         String later = value(text, "later payment counted");
         if (later == null || later.isEmpty()) {
-            left.add("placement.txt, \"later payment counted\": type yes or no after the colon (step 4).");
+            left.add("placement.txt, \"later payment counted\": type yes or no after the colon (step 5).");
         } else if (!later.equalsIgnoreCase("yes") && !later.equalsIgnoreCase("no")) {
-            left.add("placement.txt, \"later payment counted\": \"" + later + "\" is not one of yes, no (step 4).");
+            left.add("placement.txt, \"later payment counted\": \"" + later + "\" is not one of yes, no (step 5).");
         }
     }
 
@@ -470,7 +501,7 @@ public class Check {
     static final List<String> GIVEN_TEST_CODE = List.of("ReturnReport.report(", "\"Outcome: refund due\"",
         "\"Amount owed: 0.00\"", "\"Refund: 250.00\"", "\"Penalty: 0.00\"");
 
-    /** Step 3: ./mvnw test passes, and the given refund test ran and passed, as it was given. */
+    /** Step 4: ./mvnw test passes, and the given refund test ran and passed, as it was given. */
     static void checkTests(Path folder) throws Exception {
         Run test = run(folder, "sh", "mvnw", "-B", "test");
         int run = -1;
@@ -487,7 +518,7 @@ public class Check {
         if (run < 0) {
             printErrors(test.output(), folder);
             left.add("./mvnw test ran no tests: the tests did not build. The [ERROR] lines above name the file and "
-                + "line (step 3).");
+                + "line (step 4).");
             return;
         }
         testsRun = run - failed - skipped;
@@ -499,21 +530,21 @@ public class Check {
             boolean givenFailed = givenTestResult(folder.resolve("target/surefire-reports/TEST-ReturnReportTest.xml"))
                 .equals("failed");
             left.add("./mvnw test: " + failed + " of " + run + " test(s) failed: " + String.join("; ", names)
-                + (givenFailed ? " (step 3)." : " (step 5: fix the test, or the rule it tests, step 3)."));
+                + (givenFailed ? " (step 4)." : " (step 6: fix the test, or the rule it tests, step 4)."));
             told = true;
         }
         String given = givenTestResult(folder.resolve("target/surefire-reports/TEST-ReturnReportTest.xml"));
         if (given.equals("missing")) {
             left.add("./mvnw test did not run the given test " + GIVEN_TEST + ". Keep it in "
-                + "src/test/java/ReturnReportTest.java, as it was given (step 3).");
+                + "src/test/java/ReturnReportTest.java, as it was given (step 4).");
             told = true;
         } else if (given.equals("skipped")) {
             left.add("./mvnw test skipped the given test " + GIVEN_TEST + ". Take away what stops it, such as "
-                + "@Disabled, so it runs as it was given (step 3).");
+                + "@Disabled, so it runs as it was given (step 4).");
             told = true;
         } else if (given.equals("failed") && !told) {
             left.add("./mvnw test: the given test " + GIVEN_TEST + " failed. Its lines above say which line of the "
-                + "report it expected (step 3).");
+                + "report it expected (step 4).");
             told = true;
         }
         Path testFile = folder.resolve("src/test/java/ReturnReportTest.java");
@@ -523,18 +554,18 @@ public class Check {
             List<String> gone = GIVEN_TEST_CODE.stream().filter(line -> !plain.contains(line)).toList();
             if (!gone.isEmpty()) {
                 left.add("src/test/java/ReturnReportTest.java: the given test " + GIVEN_TEST + " no longer has "
-                    + String.join(", ", gone) + ". Get it back with: git restore src/test/java/ReturnReportTest.java (step 3).");
+                    + String.join(", ", gone) + ". Get it back with: git restore src/test/java/ReturnReportTest.java (step 4).");
                 told = true;
             }
         }
         if (test.code() != 0 && !told) {
             printErrors(test.output(), folder);
-            left.add("./mvnw test did not end with BUILD SUCCESS. The [ERROR] lines above say why (step 3).");
+            left.add("./mvnw test did not end with BUILD SUCCESS. The [ERROR] lines above say why (step 4).");
         }
         checkOwnTest(folder);
     }
 
-    /** Step 5: a test of the learner's own, beside the given one, ran and passed, and its class calls the penalty method. */
+    /** Step 6: a test of the learner's own, beside the given one, ran and passed, and its class calls the penalty method. */
     static void checkOwnTest(Path folder) throws Exception {
         List<String[]> own = new ArrayList<>(); // {class, method, result}
         Path reports = folder.resolve("target/surefire-reports");
@@ -560,7 +591,7 @@ public class Check {
         }
         if (own.isEmpty()) {
             left.add("src/test/java: ./mvnw test ran no test of your own beside the given one. Write one that calls the "
-                + "method placement.txt names for the penalty and checks the amount it gives (step 5).");
+                + "method placement.txt names for the penalty and checks the amount it gives (step 6).");
             return;
         }
         List<String> passedClasses = own.stream().filter(t -> t[2].equals("passed")).map(t -> t[0]).distinct().toList();
@@ -568,14 +599,14 @@ public class Check {
             List<String> skipped = own.stream().filter(t -> t[2].equals("skipped")).map(t -> t[0] + "." + t[1]).toList();
             if (!skipped.isEmpty()) {
                 left.add("./mvnw test skipped your test " + String.join(", ", skipped) + ", so it did not run. Take away "
-                    + "what stops it, such as @Disabled (step 5).");
+                    + "what stops it, such as @Disabled (step 6).");
             }
             // a failed test of the learner's own already has its line, from the count of failures
             return;
         }
         if (penaltyPlace == null) {
             left.add("Your test passed, and waits for placement.txt to name the penalty's Class.method: the check looks "
-                + "for a call to it in your test (step 4).");
+                + "for a call to it in your test (step 5).");
             return;
         }
         Pattern call = Pattern.compile("\\b" + Pattern.quote(penaltyPlace.methodName()) + "\\s*\\(");
@@ -592,7 +623,7 @@ public class Check {
         left.add((passedClasses.size() == 1 ? "Your test class " + passedClasses.get(0) + " passed, but it does not both call "
                 : "Your test classes " + String.join(", ", passedClasses) + " passed, but none of them both calls ")
             + penaltyPlace.className() + "." + penaltyPlace.methodName() + ", where placement.txt puts the penalty, and "
-            + "check the amount with an assert, such as assertEquals (step 5).");
+            + "check the amount with an assert, such as assertEquals (step 6).");
     }
 
     /** passed, failed, skipped or missing: what the Surefire report says of the given test. */
