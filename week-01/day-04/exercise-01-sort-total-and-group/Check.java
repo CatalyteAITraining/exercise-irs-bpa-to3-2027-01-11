@@ -149,6 +149,14 @@ public class Check {
                     + "among equal balances. Fix the sort, run Main again, and type the id it prints first of the "
                     + "three (step 2).");
         }
+        String why = value(text, "why");
+        if (why == null) {
+            left.add("prediction.txt has no \"why:\" line. Add one at the end, then your choice and one sentence on why "
+                    + "(step 4).");
+        } else if (why.split("\\s+").length < 6) {
+            left.add("prediction.txt, \"why\": write your choice, the method or the report, and one sentence on why, "
+                    + "six words or more. Either choice is accepted (step 4).");
+        }
     }
 
     /** The text after "label:" on its line, or null when no line starts with the label. */

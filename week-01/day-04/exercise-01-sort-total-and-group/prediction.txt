@@ -4,3 +4,6 @@ After you run Main, write after "seen:" the id that Main prints first of the thr
 
 predicted:
 seen:
+
+Step 4. A batch with no H return: should countByStatus hold H with 0, or is that the report's job? Write your choice and one sentence on why.
+why:
