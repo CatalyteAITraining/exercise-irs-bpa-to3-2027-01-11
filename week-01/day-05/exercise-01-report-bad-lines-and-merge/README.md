@@ -90,7 +90,7 @@ File: `work/src/main/java/returns/BatchReport.java`. The loop in `run` has one l
 accepted.add(ReturnFile.fromLine(line));
 ```
 
-Your goal: make the loop report each line whose amount cannot be read, and go on to the next line. You did this kind of catch on Thursday.
+Your goal: make the loop report each line whose amount cannot be read, and go on to the next line.
 
 - Each report is a `Reject` added to `rejects`, with the line's number and the exception's message.
 - Catch only `BadLineException`. Do not catch `Exception`: that would also hide a fault of the program.
