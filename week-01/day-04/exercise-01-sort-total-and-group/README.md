@@ -8,7 +8,7 @@
 
 **Where you work:** the folder `week-01/day-04/exercise-01-sort-total-and-group` in the course folder, opened in VS Code with **File** > **Open Folder**. Every path below starts there. Commands go in a VS Code terminal (**Terminal** > **New Terminal**). AI tools: none.
 
-**Start from:** the supplied project: `java Check.java` prints `Not yet: 5 left.` To get the files again, run this in the terminal in the exercise folder: `python3 ../../../reset.py exercise-01-sort-total-and-group`. It removes your changes here.
+**Start from:** the supplied project: `java Check.java` prints `Not yet: 6 left.` To get the files again, run this in the terminal in the exercise folder: `python3 ../../../reset.py exercise-01-sort-total-and-group`. It removes your changes here.
 
 **What you have:**
 
@@ -50,7 +50,7 @@ Terminal:
 java Check.java
 ```
 
-The first run downloads Maven (about a minute). You should see `Not yet: 5 left.` and one line for each thing left.
+The first run downloads Maven (about a minute). You should see `Not yet: 6 left.` and one line for each thing left.
 
 ### Step 1. See what the methods give now
 

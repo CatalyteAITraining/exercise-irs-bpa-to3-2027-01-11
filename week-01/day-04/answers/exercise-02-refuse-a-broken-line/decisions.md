@@ -46,6 +46,28 @@ check. The session agreed these changes:
 - The stretch reads with `BufferedReader.readLine()`, one line at a time, and reads the saved JSON back
   from the file.
 
+## What changed after the learning-practice review (2026-12-16)
+
+The review against the TO3 learning-practices pilot asked for less hand-holding, one decision with a
+reason, and the day's JSON point in the core. These changed:
+
+- Steps 2 to 5 give a goal, then a collapsed hint, then one way to write it, in place of a table of
+  parts. The scenario names line 27 as the Java form of a mainframe data exception (S0C7).
+- Step 5 asks where to catch (`Main`, `read` or `fromLine`) and one sentence on why, in a new
+  `decisions.txt`. The check needs a method after `catch is in:` and six words or more after `why:`;
+  it does not judge the place, since only a catch where the field is known passes the rest.
+- New step 6: a record `ReturnJson` of six `String` parts with `of(TaxReturn)`, and `ReturnJsonTest`,
+  which writes R-3001 with Jackson, finds `"balanceDue":"0.00"` and reads it back equal. The check
+  calls `of` on a return you are not shown whose income is `1E+3`: `toString()` gives `1E+3` and is
+  refused, `toPlainString()` gives `1000`. "Finished early?" item 2 now builds on step 6's record.
+- The supplied start now prints `Not yet: 10 left.` The answer set below was recorded on 2026-12-15,
+  before these steps; each of its wrong cases still gives the lines shown, and each right case's
+  `Done:` line now also says that `ReturnJson` keeps money as plain digits, with one more test passed.
+- Checked 2026-12-16: the answer's `commands.sh` prints `Done:` ("3 test(s) passed"), and `ReturnJson`
+  with `income().toString()` gives `Not yet: 1 left.`: ReturnJson.of on a return you were not shown,
+  income 1E+3 (1000): income is "1E+3", not "1000". Write each amount with toPlainString(), which gives
+  plain digits and never a power of ten (step 6).
+
 ## What the starting files do
 
 - `TaxReturn` and `FilingStatus` are the reading's anchor, made `public` in package `returns`. The
