@@ -1,0 +1,5 @@
+# Step 1. Write each number as the program prints it, such as 1234.56, after the colon.
+# For the last line, write one word: wages or interest.
+stored total of SYN-0042: 52400.00
+income total in the report of SYN-0042: 52718.75
+line the stored total leaves out: interest

@@ -1,0 +1,6 @@
+Step 2. Three returns owe 1875.00: R-2001 (Morgan Hale), R-2006 (Casey Nolan) and R-2010 (Skyler Ruiz).
+Before you run Main, write after "predicted:" the id you expect first of the three in the work queue.
+After you run Main, write after "seen:" the id that Main prints first of the three.
+
+predicted: R-2001
+seen: R-2006

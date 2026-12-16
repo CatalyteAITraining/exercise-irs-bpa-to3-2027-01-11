@@ -1,4 +1,0 @@
-# Week <NN>'s packages, installed into reference-app/.venv by setup.sh. Add the week's own (its
-# application's framework, for example); keep pytest and ipykernel, which check_setup.py checks.
-pytest==9.1.0
-ipykernel==7.3.0

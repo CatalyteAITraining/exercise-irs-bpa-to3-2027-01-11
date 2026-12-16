@@ -1,0 +1,181 @@
+# Exercise 2: Keep the total true, then split
+
+**Goal:** After this exercise, you can protect a return's total with private fields and move its balance rules into classes that give the same report.
+
+**Scenario:** A team keeps a return's report in one long Java method. Its stored total has gone stale, and the penalty rule will change, so each rule must be testable alone. The course made up every name and amount here.
+
+**Where you work:** the folder `week-01/day-02/exercise-02-keep-the-total-true` in the course folder, opened in VS Code with **File** > **Open Folder**. Every path below starts there. Commands go in a VS Code terminal (**Terminal** > **New Terminal**). AI tools: none.
+
+**Start from:** the supplied project: `java Check.java` prints `Not yet: 10 left.` To get the files again, run this in the terminal in the exercise folder: `python3 ../../../reset.py exercise-02-keep-the-total-true`. It removes your changes here.
+
+**What you have:**
+
+- In `src/main/java`: `TaxReturn` (lines and a stored total), `SampleReturns` (makes `SYN-0042` and `SYN-0043`), `ReturnReport` (a 60-line `report` that works out every amount and returns the text) and `Main` (prints both).
+- `src/test/java/ReturnReportTest.java`: one passing JUnit 5 test of the refund case. This project uses no package, so the test and the classes sit in the same unnamed package.
+- `numbers.txt` and `placement.txt`, which you fill in, and `Check.java`, the check.
+- The day's reading: "Keep fields private so the total stays true", "Split a long routine into collaborating classes", "Pin one behavior with a unit test", "Write a JUnit 5 test class" and "Lay out each test as arrange, act, assert".
+
+**What you need to know first:**
+
+- A private field is used only by its own class: "Use `private` unless you have a good reason not to."
+- The invariant here: the stored total always equals the sum of the lines.
+- To split, "give each rule to the class whose data it uses".
+- The penalty rule: "the penalty is 2 percent of the amount owed for each full 30 days the payment is late, worked out on the whole amount and rounded once, at the end, to the cent by the half-even rule; a refund carries no penalty, and the days late are zero or more."
+- "The test for zero is `balance.compareTo(BigDecimal.ZERO) == 0`." `a.max(b)` gives the larger amount; `a.negate()` gives `a` with its sign changed.
+- `java Check.java` compiles and runs one Java source file in one command.
+- `./mvnw -q compile` builds the project (`-q`: print only errors). `java -cp target/classes Main` runs `Main` from `target/classes`, where Maven puts built classes.
+- A compiler error such as `[ERROR] src/main/java/Main.java:[9,61] ...` names the file, then the line (9) and the column (61).
+- `./mvnw test` prints `Tests run: N, Failures: F, ...`: how many tests ran and failed.
+- A test method is marked `@Test`, and `assertEquals(expected, actual)` fails the test when the two differ: "expected first, actual second." For an amount, compare with `compareTo`, as in `assertEquals(0, due.compareTo(BigDecimal.ZERO), "amount owed " + due)`: "`0.00` is not `equals` to `0`" ("Lay out each test as arrange, act, assert").
+
+**Done when:** `java Check.java` prints a line that starts `Done:`.
+
+The check runs your code on ten returns (eight not shown here) and runs `./mvnw test`, with the given test and one of your own. It calls only these, so keep their names and parameters:
+
+| Class | Method |
+|---|---|
+| `TaxReturn` | `public TaxReturn(String filerId, String filingStatus)` |
+| `TaxReturn` | `public void addIncomeLine(BigDecimal amount)` |
+| `TaxReturn` | `public BigDecimal incomeTotal()` |
+| `SampleReturns` | `public static TaxReturn syn0042()` |
+| `ReturnReport` | `public static String report(TaxReturn taxReturn, BigDecimal tax, BigDecimal[] payments, int daysLate)` |
+
+The check gives only valid input: a non-blank filer id; status `S`, `J` or `H`; one income line or more, none negative; two-place amounts; any number of payments; days late zero or more.
+
+### Before step 1.
+
+Terminal:
+
+```sh
+java Check.java
+```
+
+The first run downloads Maven (about a minute). You should see `Not yet: 10 left.` and one line for each thing left, such as `- placement.txt, "balance": type Class.method after the colon (step 4).`
+
+### Step 1. See the stale total
+
+Why: you see the fault before you fix it.
+
+Terminal:
+
+```sh
+./mvnw -q compile
+java -cp target/classes Main
+```
+
+1. The first command builds the project.
+2. The second command runs `Main`.
+
+File: `numbers.txt`. After each colon, write:
+
+- the stored total of `SYN-0042`, from the first line printed;
+- the income total in its report, from the line `Income total`;
+- the line the stored total leaves out: `wages` or `interest`.
+
+Run `java Check.java` again.
+
+You should see two different totals for `SYN-0042`, and no `numbers.txt` line in the check's list.
+
+### Step 2. Make the fields private
+
+Why: with private fields, only `TaxReturn` can change the lines and the total, so it can keep them equal.
+
+File: `src/main/java/TaxReturn.java`. Mark each field `private`.
+
+Terminal:
+
+```sh
+./mvnw -q compile
+```
+
+Each `[ERROR]` line is a place outside `TaxReturn` that uses a field that "has private access". Change each place:
+
+| Where the compiler stops | What to write | Why |
+|---|---|---|
+| A place that reads `filerId`, `filingStatus` or `incomeTotal` | A call to the method of the same name | "access only through operations with well-defined contracts" |
+| A place that writes an income line into the array | A call that changes the line and the total together | "The return's total must always equal the sum of its lines" |
+| A place that adds up the lines itself | The stored total, which is now true | One class keeps the total |
+
+You should see no output from `./mvnw -q compile`. Then `java -cp target/classes Main` prints a stored total for `SYN-0042` equal to the income total in its report.
+
+### Step 3. Move the three rules out of report
+
+Why: in a class of its own, a test can call a rule alone, without everything else `report` does.
+
+File: `src/main/java/ReturnReport.java`, and new files in `src/main/java`, one class each, named for the class.
+
+Move the three rules below out of `report` into classes you choose. You decide how many classes, their names, and whether each method is `static` or called on an object. The reading's `BalanceCalculator` is one possible split, not the required one, and it does not fit as printed: this project has no `Payments` class, and `report` gets the payments as a `BigDecimal[]`. You decide how the payments reach the balance rule.
+
+| Rule | What it returns | Why |
+|---|---|---|
+| Balance | The amount owed, zero or more, from the signed difference, tax minus payments | "so that nobody passes a negative amount to `penalty`" |
+| Refund | The refund, zero or more | For `SYN-0043`, "`refund` gives 250.00" |
+| Penalty | The penalty, by the rule under **What you need to know first** | "rounded once, at the end" |
+
+The moved rules return amounts. `report` keeps every label and line of text, the `Outcome:` line and the deduction among them. The check compares the text for you in step 6.
+
+After each move, run the tests. Terminal:
+
+```sh
+./mvnw test
+```
+
+You should see `Tests run: 1, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`.
+
+### Step 4. Name where each rule went
+
+Why: the check finds your classes by these names, and the room compares splits afterwards.
+
+File: `placement.txt`. After the first three colons, write `Class.method` for each rule. Any parameters and return type are fine: the check looks only for that method name in that class.
+
+On its last line, answer `yes` or `no`: if another payment arrives after your balance rule's object is made, does its next balance include it? With no object, answer for the method's next call. Either is accepted.
+
+Run `java Check.java`.
+
+You should see no line about `placement.txt` in the check's list.
+
+### Step 5. Write and run a test of your own
+
+Why: the given test pins only the refund case, where the penalty is 0.00. A test of the penalty rule on an amount owed proves the method you moved, alone, and fails the build if a later change breaks it.
+
+File: a new test class in `src/test/java`, such as `PenaltyTest.java`, in a file named for the class, like the given `ReturnReportTest.java`.
+
+Write one test method of your own, marked `@Test`, in three parts:
+
+| Part | What it holds | Why |
+|---|---|---|
+| Arrange | What your penalty method takes, for an amount owed of 1234.25 (`SYN-0042`) and 45 days late. If the method is called on an object (not `static`), first make that object with `new`, as the reading's sketch makes `new BalanceCalculator()` | "the penalty is 24.68 at 45 days late" ("Pin one behavior with a unit test") |
+| Act | A call to the method `placement.txt` names for the penalty | The check looks in your test class for that method's name followed by `(`, so a call on an object (`calculator.penalty(...)`) and a call on the class (`Penalties.lateCharge(...)`) both count |
+| Assert | The penalty is 24.68, compared with `compareTo`: in the reading's line `assertEquals(0, due.compareTo(BigDecimal.ZERO), "amount owed " + due)`, put your penalty in place of `due` and `new BigDecimal("24.68")` in place of `BigDecimal.ZERO` | `assertEquals` compares with `equals`, which also compares the number of places: "`0.00` is not `equals` to `0`" ("Lay out each test as arrange, act, assert") |
+
+Name the method for the rule and the case: "Make sure test names contain both the scenario being tested and the expected outcome" ("Lay out each test as arrange, act, assert").
+
+Terminal:
+
+```sh
+./mvnw test
+```
+
+You should see `Tests run: 2, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`: the given test and yours.
+
+### Step 6. Run the check
+
+Why: it tests your report on returns you did not see.
+
+Terminal:
+
+```sh
+java Check.java
+```
+
+You should see a line that starts `Done:`.
+
+### Finished early?
+
+1. File: `src/main/java/TaxReturn.java`. Make the constructor refuse a blank filer id, and a status other than `S`, `J` or `H`, with `IllegalArgumentException`. Show one refusal from a `main` method. Run `java Check.java` again.
+
+### Afterwards, together
+
+1. Why did you give one of the rules to the class you chose, and what change to the rule would make you move it?
+2. Why could a split pass ten returns and still be wrong?
+3. Which long routine in your own work would you split first, and why that one?

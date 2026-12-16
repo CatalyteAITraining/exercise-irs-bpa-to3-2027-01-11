@@ -1,0 +1,10 @@
+The pull request for your branch. Write after each colon. The description is one or two lines.
+Fill in the link only if your shared repository is on GitHub.
+
+base: main
+compare: report-bad-lines
+title: Report each line whose amount cannot be read
+description: The batch reports each line whose amount cannot be read, with its line number and reason, and finishes.
+BadAmountTest covers it. Noor's total of the accepted returns is kept, and all three tests pass.
+
+link:

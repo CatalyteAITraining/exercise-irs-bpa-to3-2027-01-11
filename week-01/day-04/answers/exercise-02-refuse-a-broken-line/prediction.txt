@@ -1,0 +1,7 @@
+Step 2. Write after each colon.
+
+Before you run Main in step 2, what you expect it to do: write 50, 49 or stops.
+predicted: 49
+
+After you run Main in step 2, the exception on the first line of what it printed, such as java.lang.ArithmeticException:
+seen: java.lang.NumberFormatException

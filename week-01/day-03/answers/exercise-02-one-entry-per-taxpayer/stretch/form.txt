@@ -1,0 +1,2 @@
+form: composition
+why: the two credits differ in their amounts and share the income-limit check; one Credit class that holds its amounts and an IncomeLimit part keeps the limit in one place, and next year's limit is a new IncomeLimit object, with no new subclass.

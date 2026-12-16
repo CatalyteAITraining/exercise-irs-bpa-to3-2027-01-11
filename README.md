@@ -1,81 +1,77 @@
-> Template for a Program whose exercises live in a repository. Replace each `<placeholder>`, then
-> delete this line; how to make and keep the repository: [.github/MAINTAINING.md](.github/MAINTAINING.md).
+# Full Stack Development: practice exercises
 
-# <Course title>: practice exercises
-
-<One or two sentences: what the learner practises, and in what order to work through the days.>
+You practise each day's Java in small exercises, in the order of the days. Each exercise is a folder
+with a `README.md` that gives its steps, a check that you run, and a Maven project. On days 1 and 5 you
+clone that project into the folder first.
 
 All names, data and scenarios are made up for the course. Use only the supplied course data.
 
+## The case every exercise shares
+
+Every exercise works on invented tax returns. No real taxpayer, form, rate or rule is in them.
+
+| Part | What it holds |
+|---|---|
+| The return `SYN-0042` | a made-up filer with two income lines (wages 52,400.00, interest 318.75) and two payments (withholding 4,950.00, an estimated payment 400.00) |
+| The filing status | a code, `S`, `J` or `H`, each with a made-up standard deduction: 10,000.00, 20,000.00 and 15,000.00 |
+| The tax | already computed: 6,584.25 for `SYN-0042` |
+| The penalty rule | "the penalty is 2 percent of the amount owed for each full 30 days the payment is late, worked out on the whole amount and rounded once, at the end, to the cent by the half-even rule; a refund carries no penalty, and the days late are zero or more." |
+
+Each exercise starts from its own copy of the case in its own folder. An exercise never needs what you
+did in another exercise.
+
+## Where you work
+
+- **VS Code on the Google Cloud Workstation:** open the course folder, or one exercise's folder, with
+  **File** > **Open Folder**. Type each command in a VS Code terminal (**Terminal** > **New Terminal**).
+  The terminal starts in the folder you opened: `pwd` prints which one it is in.
+- **Java and Maven:** JDK 21 (Eclipse Temurin). Each Maven project holds its own Maven wrapper,
+  `./mvnw`, beside its `pom.xml`. It downloads Maven the first time it runs. You do not install Maven.
+- **AI tools:** none. Week 1's exercises use no AI tool.
+- **The coding agents:** none.
+
 ## Set up once
 
-<The editor or app the learner works in, and where each command below is typed. On Windows, WSL
-where the exercises use Unix shell commands.>
-
-<!-- optional kit -->
-1. Install the Codex CLI:
-
-   ```sh
-   curl -fsSL https://chatgpt.com/codex/install.sh | sh
-   ```
-
-   Then open a new terminal and sign in with `codex login`. In a hosted workspace, run
-   `codex login --device-auth` instead: it gives a code to enter in your browser.
-
-2. Install uv, which sets up the course's Python and its packages, then open a new terminal:
-
-   ```sh
-   curl -LsSf https://astral.sh/uv/install.sh | sh
-   ```
-
-3. Give Git your name and email, for your commits:
+1. In a terminal, give Git your name and email, for your commits:
 
    ```sh
    git config --global user.name "Your Name"
    git config --global user.email "you@example.com"
    ```
-<!-- /optional kit -->
 
-4. Get the course, and open its folder (File > Open Folder):
-
-   ```sh
-   git clone https://github.com/GitRollTraining/<program-id>-<start-date>-exercises.git
-   ```
-
-   This makes a folder named `<program-id>-<start-date>-exercises`: the course folder. Any folder
-   works: every path in the exercises is relative to the course folder or to the exercise.
-   <In a hosted workspace, where to keep it so that it is kept when the workspace stops.>
-
-<!-- optional kit -->
-5. In a new terminal in the course folder, set up the environment and check it:
+2. Get the course:
 
    ```sh
-   uv sync
-   uv run check_setup.py
+   git clone https://github.com/GitRollTraining/irs-bpa-to3-2027-01-11-exercises.git
    ```
 
-   `uv sync` makes `.venv` with the course's Python packages; the first run needs internet access.
-   `check_setup.py` checks Python, Git and the Codex CLI, then runs every cell of every notebook in a
-   temporary copy of the course, with nothing sent to a model. Continue when it prints `Setup OK`.
-   If it prints `Missing`, follow each line and run the check again.
+   Then open its folder with **File** > **Open Folder**.
 
-6. Open the day's notebook, select **.venv** as its kernel (Select Kernel > Python Environments),
-   and run its first cell. For an exercise's terminal commands, run `source .venv/bin/activate`
-   first in each new terminal.
-<!-- /optional kit -->
+   This makes a folder named `irs-bpa-to3-2027-01-11-exercises`: the course folder. Any folder
+   works: every path in the exercises is relative to the course folder or to the exercise. Keep it in
+   your home folder, which the workstation keeps when it stops.
+
+3. In a terminal in the course folder, check the setup:
+
+   ```sh
+   java CheckSetup.java
+   ```
+
+   It checks Java 21 and its compiler, Git with your name and email, Python 3 (for `reset.py`), and
+   that the workstation reaches Maven Central, where the Maven wrapper downloads from. Continue when it
+   prints `Setup OK`. If it prints `Missing:`, follow each line and run the check again. It does
+   not build a project or look at VS Code: day 1's exercise shows whether those work.
 
 ### If setup needs attention
 
-- <Each failure a learner may meet in Set up once, and what to do about it.>
-<!-- optional kit -->
-- **Git name or email missing:** run the two `git config --global` commands in step 3, with your own
+- **Git name or email missing:** run the two `git config --global` commands in step 1, with your own
   details.
-- **Codex CLI not signed in:** run `codex login`, or in a hosted workspace `codex login --device-auth`.
-- **Python environments differ:** run `source .venv/bin/activate` in the terminal, select **.venv** as
-  the notebook's kernel, and restart the kernel. In a notebook cell, `import sys; print(sys.executable)`
-  should show a path inside the course folder's `.venv`.
-- **A notebook cell fails in the check:** send the course team the lines under `Missing`.
-<!-- /optional kit -->
+- **Java is older than 21:** `java -version` names the version. Tell the trainer.
+- **Maven Central cannot be reached:** tell the trainer. No exercise builds until the wrapper can
+  download.
+- **VS Code shows red marks in a Java file that builds:** open the exercise's own folder with
+  **File** > **Open Folder**, so the Java extension reads the project's `pom.xml`. On day 1, open
+  `practice` instead, the clone you make inside that folder.
 
 ## Get today's files
 
@@ -86,67 +82,34 @@ course folder:
 git pull
 ```
 
-`git pull` downloads the new and changed files into the course folder. Your work inside an
-exercise's folder stays as it is.
-<!-- optional kit -->
-Then run `uv sync`, which updates the course's Python packages if they changed.
-<!-- /optional kit -->
+`git pull` brings the new and changed files into the course folder. It does not replace a file that you
+changed: it stops and names the file. It does not touch a repository that you cloned inside an
+exercise's folder.
 
-If `git pull` stops and names a file you changed, such as a notebook, save your copy under a new
-name, undo your change, and pull again:
+If `git pull` stops and names a file you changed, save your copy, put the course's file back, and pull
+again. This example is for day 2's `TaxReturn.java`. In the first line, put the path that `git pull`
+names between the quotation marks. Then run the lines in the course folder. If `git pull` names more
+than one file, run the first two lines for each, then `git pull`:
 
 ```sh
-cp <the path git pull names> <a new name, outside the course folder>
-git restore <the path git pull names>
+FILE="week-01/day-02/exercise-01-a-penalty-to-the-cent/src/main/java/TaxReturn.java"
+cp --backup=numbered "$FILE" ~/ && git restore --staged --worktree "$FILE"
 git pull
 ```
 
-<For a Program whose learners do not use Git on day 1: how each day's files reach them instead,
-such as a download link in the day's post.>
-
-## Set up for week 1
-
-<What week 1 changes in the environment, and its commands, each run in the course folder. Delete
-this section for a week that changes nothing. Each day's README links its week's section.>
+Your copy is now in your home folder, under the file's own name. The second line undoes your change only
+when the copy is made, and it keeps a copy you saved there earlier. If `git pull` still stops, or says
+`untracked`, `CONFLICT` or `divergent`, do no more and tell the trainer.
 
 ## Week 1
 
-| Day | Notebook | Exercises |
-|---|---|---|
-| 1 | <the day's notebook, linked: week-01/day-01/week-01-day-01.ipynb, or the day's README> | <the day's exercises, linked: week-01/day-01/README.md> |
-
-## Set up for week <N>
-
-<What week N changes in the environment. One section per week that changes it.>
-<!-- optional kit -->
-For a week with its own Python environment, in a terminal in the course folder:
-
-1. Get the week's files, then run its setup script:
-
-   ```sh
-   git pull
-   bash reference-app/setup.sh
-   ```
-
-   The script makes the week's environment at `reference-app/.venv`, installs its packages, and
-   checks them, the notebooks' kernel and Codex. Nothing is sent to a model. Continue when it prints
-   `Setup OK`. If it prints `Missing`, follow each line and run the script again.
-
-2. Turn the environment on in this terminal, and in each new one before you start Codex:
-
-   ```sh
-   source reference-app/.venv/bin/activate
-   ```
-
-   A script runs in a shell of its own, so it cannot turn the environment on in your terminal: this
-   step does. Your prompt now starts with `(.venv)`.
-<!-- /optional kit -->
-
-## Week <N>
-
-| Day | Notebook | Exercises |
-|---|---|---|
-| 1 | <the day's notebook, linked> | <the day's exercises, linked> |
+| Day | Exercises |
+|---|---|
+| 1 | [week-01/day-01/README.md](week-01/day-01/README.md) |
+| 2 | [week-01/day-02/README.md](week-01/day-02/README.md) |
+| 3 | [week-01/day-03/README.md](week-01/day-03/README.md) |
+| 4 | [week-01/day-04/README.md](week-01/day-04/README.md) |
+| 5 | [week-01/day-05/README.md](week-01/day-05/README.md) |
 
 ## Start an exercise again
 
@@ -156,14 +119,17 @@ To discard your work in one exercise, run its reset from the course folder:
 python3 reset.py <exercise folder>
 ```
 
-Reset puts that folder back as it was supplied: your edits and commits in it are removed, and its
-starting files are made again. Save anything you want to keep first. Other exercises and the answers
-are not touched. An exercise whose one notebook is the whole exercise needs no reset: run the notebook
-again from the top.
+In place of `<exercise folder>`, type the folder's name, without `<` or `>`.
+
+Reset puts that folder back as it was supplied: your edits in it are removed, and its starting files
+are made again. It also removes every repository made inside the folder, with all that you committed and
+pushed there: `practice` and `practice.git` on day 1, `work` and `shared.git` on day 5. First copy what
+you want to keep to a place outside the exercise's folder. Other exercises and the answers are not
+touched.
 
 ## Check your work
 
 Each exercise says how to run its check and what `Done:` means. If you need help, its day's
-`answers/<exercise folder>/` holds a worked answer: the finished files, and `decisions.md`, which
-gives each change, its reason, and the line of the day's reading it rests on. Try the exercise before
-you open the answer.
+`answers/<exercise folder>/` holds a worked answer: the finished files, `commands.sh`, which runs the
+check on the answer, and `decisions.md`, which gives each change, its reason, and the line of the
+day's reading it rests on. Try the exercise before you open the answer.

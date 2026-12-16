@@ -1,0 +1,7 @@
+Step 2. Write a whole number after each colon.
+
+Before you run Main in step 2, the entries you expect the map to hold with the given key class:
+predicted:
+
+After you run Main in step 2, the entries the map holds:
+entries:
