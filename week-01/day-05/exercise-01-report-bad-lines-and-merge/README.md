@@ -38,8 +38,8 @@ The check changes nothing in your repository. It looks for these:
 - The batch in your last commit reports each bad amount with its line number and the exception's message. It accepts every other return and totals only those. The check runs it on batches you are not shown, one of them empty.
 - A line that is wrong in another way, such as an unknown filing status, still stops the run. So does an `IOException`.
 - Noor's line in `Main` is kept. The three given tests, the build files and the 8 lines of `returns.txt` are as supplied. All tests pass.
-- Your last commit is pushed to your branch on `origin`, with its upstream set, which step 6's `-u` does. `main` there holds only Noor's change.
-- `pull-request.txt` is filled in.
+- Your last commit is pushed to your branch on `origin`, and your branch is set to track that one, which step 6's `-u` does. `main` there holds only Noor's change.
+- `pull-request.txt` is filled in, with one sentence after `why:`.
 
 ### Step 1. Make the shared repository and clone it
 
@@ -47,7 +47,7 @@ Why: a team shares one repository, and each person works in a clone of it. Nothi
 
 If your trainer gave you an empty repository on GitHub, read "If your shared repository is on GitHub" first.
 
-Terminal, in the exercise folder:
+`python3` runs a Python script, and `start.py` is one the course supplies. Terminal, in the exercise folder:
 
 ```sh
 python3 start.py
@@ -90,10 +90,11 @@ File: `work/src/main/java/returns/BatchReport.java`. The loop in `run` has one l
 accepted.add(ReturnFile.fromLine(line));
 ```
 
-1. Put that line in a `try` block, inside the loop.
-2. After the block, catch `BadLineException e`. Do not catch `Exception`: that would also hide a fault of the program.
-3. In the `catch` block, add `new Reject(in.getLineNumber(), e.getMessage())` to `rejects`.
-4. Save the file.
+Your goal: make the loop report each line whose amount cannot be read, and go on to the next line. You did this kind of catch on Thursday.
+
+- Each report is a `Reject` added to `rejects`, with the line's number and the exception's message.
+- Catch only `BadLineException`. Do not catch `Exception`: that would also hide a fault of the program.
+- You are done when `BadAmountTest` passes and `Main` prints the two rejected lines below.
 
 `run` no longer needs `BadLineException` after `throws`. While it stays there, each caller must still catch or declare it, so you can delete it. Keep `IOException`.
 
@@ -158,7 +159,7 @@ CONFLICT (content): Merge conflict in src/main/java/returns/BatchReport.java
 Automatic merge failed; fix conflicts and then commit the result.
 ```
 
-You did nothing wrong. You both changed the same lines, and Git cannot choose.
+You did nothing wrong: this conflict is set up on purpose, and reading it is the skill. You both changed the same lines, and Git cannot choose.
 
 Open `work/src/main/java/returns/BatchReport.java` and find the lines between the markers. Before you go on, say in one sentence what your side wanted, and in one what Noor's wanted.
 
@@ -188,7 +189,7 @@ If you get lost before the commit, run `git merge --abort`, then `git merge orig
 
 VS Code may show links above the markers, such as **Accept Current Change**. Do not select them. Edit the text by hand:
 
-1. Decide where Noor's three lines belong, and move them there. A line that cannot be read must add nothing to the total, and its report must still be written.
+1. Decide where Noor's three lines belong, and move them there. You'll write why in step 7. A line that cannot be read must add nothing to the total, and its report must still be written.
 2. Keep your `catch` block.
 3. Delete the three marker lines, `<<<<<<<`, `=======` and `>>>>>>>`. Delete your old line too, `accepted.add(ReturnFile.fromLine(line));`.
 4. Save the file.
@@ -224,7 +225,7 @@ git commit --no-edit
 git log --oneline --graph
 ```
 
-`--no-edit` takes the message Git wrote, so no editor opens.
+`--no-edit` takes the message Git wrote, so no editor opens. In `git log`, `--oneline` shows each commit on one line, and `--graph` draws the lines of work.
 
 You should see the two lines of work join. Your own two ids differ:
 
@@ -261,6 +262,7 @@ File: `pull-request.txt`, in the exercise folder, one up from `work`. `start.py`
 | `compare:` | The branch that holds your change |
 | `title:` | What the change does, in a few words |
 | `description:` | One or two lines: what changed, and the name of the test that covers it |
+| `why:` | One sentence: why Noor's total sits where you put it in the loop |
 
 Leave `link:` blank. Save the file.
 
@@ -272,11 +274,12 @@ compare: report-bad-lines
 title: Report each line whose amount cannot be read
 description: The batch reports each line whose amount cannot be read, with its line number and reason, and finishes.
 BadAmountTest covers it. Noor's total of the accepted returns is kept, and all three tests pass.
+why: Noor's total sits inside the try, after the line is read, so a line that can't be read adds nothing to it and is still reported.
 ```
 
 </details>
 
-You should see four labels with your text after them.
+You should see five labels with your text after them.
 
 ### Step 8. Run the check
 
@@ -292,7 +295,7 @@ You should see, after about 10 seconds, a line that starts `Done:`. After `Not y
 
 ### If you are stuck
 
-- **You want to start the merge again.** Before its commit, run `git merge --abort` in `work`. Then run `git merge origin/main` again. After its commit, and before you push, run `git log -1 --oneline`. Only if it shows the merge commit, run `git reset --hard HEAD~1`: it undoes the merge and any change you have not committed.
+- **You want to start the merge again.** Before its commit, run `git merge --abort` in `work`. Then run `git merge origin/main` again. After its commit, and before you push, run `git log -1 --oneline`. Only if it shows the merge commit, run `git reset --hard HEAD~1`. `HEAD~1` is the commit before the one you are on, so this undoes the merge and any change you have not committed.
 - **The file also has a line that starts `|||||||`.** Delete it and the lines below it, down to `=======`: they show the code before both changes.
 - **`git merge` says `Not possible to fast-forward`.** Run `git merge --no-ff origin/main`.
 - **You want to start the whole exercise again.** Open a new terminal in the course folder, and run the command below. It removes your work in this exercise and runs `start.py` for you. Then go on from step 1's `git clone`.
