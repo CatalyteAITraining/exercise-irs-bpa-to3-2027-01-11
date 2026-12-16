@@ -170,7 +170,7 @@ Not needed for `Done:`. Copied over the answer, it still prints `Done:` (the las
   collection that does not contain duplicate elements."). `Main` printed `In arrival order: 7 returns, the
   first R-2001` and `Statuses seen: 3`, then the added line stopped it with `Exception in thread "main"
   java.lang.UnsupportedOperationException`.
-- `form.txt`: composition, with its reason. Each form has a case, and the recap hears two:
+- `form.txt` (core step 5 since 2026-12-16, in the answer folder, no longer in `stretch/`): composition, with its reason. Each form has a case, and the recap hears two:
   - an interface (§ 5), as `TaxRule`: the two credits share only `amountFor`; the income-limit check is then
     written in each class;
   - an abstract class (§ 7, the template method of `LatePenalty`): the limit check sits once in the base class,

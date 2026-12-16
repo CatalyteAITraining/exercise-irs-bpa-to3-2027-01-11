@@ -8,12 +8,14 @@
 
 **Start from:** the supplied project: `java Check.java` prints `Not yet: 4 left.` To get the files again, run this in the terminal in the exercise folder: `python3 ../../../reset.py exercise-01-a-new-rule-test-first`. It removes your changes here.
 
+You'll see red tests and build errors on purpose here. Reading them is the skill.
+
 **What you have:**
 
 - In `src/main/java/returns`: the reading's `TaxReturn` and `TaxRule`; two rules that implement `TaxRule`, `StatusAllowance` and `LowIncomeCredit`; and `RuleReport`, whose `main` prints the report of two returns.
 - `src/test/java/returns/LowIncomeCreditTest.java`: three passing tests. Copy its form.
 - `Check.java`, the check.
-- The day's reading: "1. Write the failing test before the code", "2. Choose test inputs from partitions and boundaries", "5. Write a contract as an interface" and "6. Call every rule through one type"; and day 2's "Hold money in BigDecimal" and "Lay out each test as arrange, act, assert".
+- The day's reading: "1. Write the failing test before the code", "2. Choose test inputs from partitions and boundaries", "3. Run one test over a table of cases", "5. Write a contract as an interface" and "6. Call every rule through one type"; and day 2's "Hold money in BigDecimal" and "Lay out each test as arrange, act, assert".
 
 **The new rule:** the large-balance surcharge applies to a return whose balance due is 5000.00 or more. Its amount is 1.5 percent of the balance due, rounded to the cent by the half-even rule. The balance due is `taxReturn.balanceDue()`.
 
@@ -22,6 +24,7 @@
 - Red and green: "Red is the run where the new test fails, and green the one where it passes." A test that names a class not written yet does not compile, and "this course counts that as the first red".
 - "A boundary value is an input at a partition's edge." Here the edge is 5000.00: 4999.99 is the last balance below it. "The 9,250.00 row catches a `>` written for `>=`".
 - A class implements the interface with `implements TaxRule`; its methods are `public` "because the interface's are". "`appliesTo` is a default method: one with a body that implementing classes get unless they override it." It returns `true`.
+- "A **parameterized test** is one JUnit method, run once for each row." `@ParameterizedTest` marks the method, and `@CsvSource` holds the rows, each a string of values split by commas, as in the reading's `FilingThresholdTest`. Each row is reported on its own.
 - Compare two amounts with `compareTo`, as in `assertEquals(0, due.compareTo(BigDecimal.ZERO), "amount owed " + due)`: "`0.00` is not `equals` to `0`". Round as day 2 does: `raw.setScale(2, RoundingMode.HALF_EVEN)`.
 - `./mvnw test` builds the project and its tests, runs them, and prints `Tests run: N, Failures: F, ...`, N counting the 3 given tests and yours. `[ERROR] ...Test.java:[19,25]` names the file, then the line (19) and the column (25).
 
@@ -37,11 +40,20 @@ The check calls your rule on eleven balances due, most not shown here (`amountFo
 
 Its returns owe from -90.00 to 80000.00, in two-place amounts; it gives `report` arrays of zero or three rules it makes.
 
-**The test list:** "Turn exactly one item on the list into an actual, concrete, runnable test", in this order:
+**Your test list:** before step 1, write your own test list for the rule, as a comment at the top of `src/test/java/returns/LargeBalanceSurchargeTest.java`. Choose one balance from each partition (no surcharge, surcharge), each edge on its own, and the amount at the edge. Give each balance a few words on why you chose it. Then "turn exactly one item on the list into an actual, concrete, runnable test", one at a time, as the steps below do.
 
-1. Just below the edge, 4999.99: the surcharge does not apply.
-2. At the edge, 5000.00: it applies.
-3. At the edge, the surcharge is 75.00 (1.5 percent of 5000.00).
+<details><summary>Stuck? One test list</summary>
+
+```java
+// Test list for the large-balance surcharge (5000.00 or more, 1.5 percent):
+// - 0.00: inside the partition where the surcharge does not apply
+// - 4999.99: the last balance below the edge
+// - 5000.00: the edge itself, "5000.00 or more"
+// - 5000.01: the first balance above the edge
+// - at 5000.00 the surcharge is 75.00
+```
+
+</details>
 
 ### Before step 1.
 
@@ -55,7 +67,7 @@ The first run on a machine downloads Maven (about a minute). You should see `Not
 
 ### Step 1. Write the first test, and see it not compile
 
-Why: the test states what the rule must do before any code does it. This is item 1 of the test list.
+Why: the test states what the rule must do before any code does it. Start from 4999.99, just below the edge.
 
 File: `src/test/java/returns/LargeBalanceSurchargeTest.java`, a new file. Write a class `LargeBalanceSurchargeTest` with one test:
 
@@ -154,18 +166,24 @@ Terminal:
 
 You should see `Tests run: 4, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`.
 
-### Step 4. Test the edge
+### Step 4. Test every edge as one table
 
-Why: item 2 of the test list. This test passes at once, as step 3's `>=` already decides it. It is still worth writing: it pins the edge, so a later change to `>` fails the build. The check shows it can fail by putting a `>` version in your class's place.
+Why: the rest of your `appliesTo` items are rows of one test, as the reading's `FilingThresholdTest` is. They pass at once, because step 3's `>=` already decides them. They are still worth writing: they pin the edge, so a later change to `>` fails the build. The check shows that they can fail, by putting a `>` version in your class's place.
 
-File: `src/test/java/returns/LargeBalanceSurchargeTest.java`. Add a method marked `@Test`, and an import for `assertTrue`. It asserts `assertTrue` on `new LargeBalanceSurcharge().appliesTo(returnOwing("5000.00"))`.
+File: `src/test/java/returns/LargeBalanceSurchargeTest.java`. Replace step 1's test with one method marked `@ParameterizedTest`, with a `@CsvSource` that holds one row for each `appliesTo` item of your list: the balance, then `true` or `false`. Keep 4999.99 as a row. The method takes `String balanceDue, boolean expected`, and asserts `assertEquals(expected, ...)` on `appliesTo(returnOwing(balanceDue))`. Import `org.junit.jupiter.params.ParameterizedTest`, `org.junit.jupiter.params.provider.CsvSource` and `assertEquals`.
 
 <details><summary>Stuck? One way to write it</summary>
 
 ```java
-    @Test
-    void surchargeApplies_atExactly5000() {
-        assertTrue(new LargeBalanceSurcharge().appliesTo(returnOwing("5000.00")));
+    @ParameterizedTest(name = "{index}: balance due {0} -> applies {1}")
+    @CsvSource({
+        "0.00,    false",
+        "4999.99, false",
+        "5000.00, true",
+        "5000.01, true"
+    })
+    void surchargeApplies_fromTheEdgeUp(String balanceDue, boolean expected) {
+        assertEquals(expected, new LargeBalanceSurcharge().appliesTo(returnOwing(balanceDue)));
     }
 ```
 
@@ -177,13 +195,13 @@ Terminal:
 ./mvnw test
 ```
 
-You should see `Tests run: 5, Failures: 0, Errors: 0, Skipped: 0`. If the new test fails, step 3 has `>`.
+You should see `Tests run: 7, Failures: 0, Errors: 0, Skipped: 0` with the four rows above (3 given tests and one run per row). If a row at or above 5000.00 fails, step 3 has `>`.
 
 ### Step 5. Test the amount, and see it fail
 
-Why: item 3 of the test list. The amount is still the 0.00 of step 2, so this test goes red first.
+Why: the last item of your test list. The amount is still the 0.00 of step 2, so this test goes red first.
 
-File: `src/test/java/returns/LargeBalanceSurchargeTest.java`. Add a method marked `@Test`, and an import for `assertEquals`:
+File: `src/test/java/returns/LargeBalanceSurchargeTest.java`. Add a method marked `@Test`:
 
 | What it holds | Why |
 |---|---|
@@ -208,7 +226,7 @@ Terminal:
 ./mvnw test
 ```
 
-You should see `Tests run: 6, Failures: 1` and a line ending `surchargeIs75_atExactly5000:32 surcharge 0.00 ==> expected: <0> but was: <-1>` (your line number may differ): `compareTo` gives -1, as 0.00 is less than 75.00.
+You should see `Tests run: 8, Failures: 1` and a line ending `surchargeIs75_atExactly5000:32 surcharge 0.00 ==> expected: <0> but was: <-1>` (your line number may differ): `compareTo` gives -1, as 0.00 is less than 75.00.
 
 ### Step 6. Make the amount test pass
 
@@ -238,7 +256,7 @@ Terminal:
 ./mvnw test
 ```
 
-You should see `Tests run: 6, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`.
+You should see `Tests run: 8, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`.
 
 ### Step 7. Apply the three rules through one array
 
@@ -247,7 +265,9 @@ Why: `report` now names each given rule by its class, so each new rule means new
 File: `src/main/java/returns/RuleReport.java`.
 
 1. In `rules()`, add `new LargeBalanceSurcharge()` at the end of the array.
-2. In `report`, replace the lines between `String text = "";` and `return text;` with one loop over `rules`. It is the reading's loop, with `taxReturn` for `r1001`, and each line added to `text` in place of `System.out.println`. `report` becomes:
+2. In `report`, replace the lines between `String text = "";` and `return text;` with one loop over `rules`. For each rule, add its amount and a line break to `text` when the rule applies, or `does not apply` and a line break when it does not. It is the reading's loop, with `taxReturn` for `r1001`.
+
+<details><summary>Stuck? One way to write it</summary>
 
 ```java
     public static String report(TaxReturn taxReturn, TaxRule[] rules) {
@@ -262,6 +282,8 @@ File: `src/main/java/returns/RuleReport.java`.
         return text;
     }
 ```
+
+</details>
 
 Terminal:
 
@@ -289,8 +311,8 @@ You should see a line that starts `Done:`.
 
 ### Finished early?
 
-1. File: `src/test/java/returns/LargeBalanceSurchargeTest.java`. Turn the tests of `appliesTo` into one `@ParameterizedTest` with a `@CsvSource` of balances and answers (0.00 false, 4999.99 false, 5000.00 true, 5000.01 true), as the reading's `FilingThresholdTest` in "3. Run one test over a table of cases". `returnOwing` takes a `String`, so the balance column can stay text. Run `./mvnw test` and `java Check.java` again.
-2. Files: `LowIncomeCredit.java` and `LargeBalanceSurcharge.java` both work out a base amount times a rate, rounded to the cent by the half-even rule. Move those steps into an abstract class, `PercentRule implements TaxRule`, with a `final` `amountFor` and two abstract methods, such as `baseFor(TaxReturn taxReturn)` and `rate()`, as the reading's `LatePenalty` in "7. Share fixed steps in an abstract class". These rules round half-even, unlike `LatePenalty`'s `HALF_UP`. Then both rules `extends PercentRule`. Run `./mvnw test` and `java Check.java` again.
+1. Files: `LowIncomeCredit.java` and `LargeBalanceSurcharge.java` both work out a base amount times a rate, rounded to the cent by the half-even rule. Move those steps into an abstract class, `PercentRule implements TaxRule`, with a `final` `amountFor` and two abstract methods, such as `baseFor(TaxReturn taxReturn)` and `rate()`, as the reading's `LatePenalty` in "7. Share fixed steps in an abstract class". These rules round half-even, unlike `LatePenalty`'s `HALF_UP`. Then both rules `extends PercentRule`. Run `./mvnw test` and `java Check.java` again.
+2. Turn the amount test into a second `@ParameterizedTest`, with rows such as 5000.00 and 75.00, and 12000.00 and 180.00.
 
 ### Afterwards, together
 

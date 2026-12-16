@@ -8,6 +8,8 @@
 
 **Start from:** the supplied project: `java Check.java` prints `Not yet: 7 left.` To get the files again, run this in the terminal in the exercise folder: `python3 ../../../reset.py exercise-02-one-entry-per-taxpayer`. It removes your changes here.
 
+You'll see failing tests and build errors on purpose here. Reading them is the skill.
+
 **What you have:**
 
 - In `src/main/java/returns`, package `returns`:
@@ -106,13 +108,17 @@ You should see `Entries in the map: 7` and `TP-0104 for 2026: no entry found`. W
 
 Why: the given key class has no `equals` or `hashCode` of its own, so two keys made with `new` for `TP-0104` and 2026 are not equal: two entries for one taxpayer and year. A record writes both methods from its two parts.
 
-File: `src/main/java/returns/TaxpayerYear.java`. Replace the class with a record:
+Goal: replace the class in `src/main/java/returns/TaxpayerYear.java` with a record of `taxpayerId` and `taxYear`, in that order, that still refuses a `null` taxpayer id. Main should then show one entry for TP-0104 (the expected lines are below).
+
+<details><summary>Stuck? What to write</summary>
 
 | Part | What it holds | Why |
 |---|---|---|
 | The header | `public record TaxpayerYear(String taxpayerId, int taxYear)`, in that order | The check makes keys with `(String, int)`; the accessors `taxpayerId()` and `taxYear()` keep their names |
 | A compact constructor | `public TaxpayerYear { ... }`: throw `new IllegalArgumentException("taxpayer id is required")` when `taxpayerId` is `null` | The given class refused it; "to keep the null check, add a compact constructor" (section 13) |
 | Nothing else | No fields, accessors, `equals` or `hashCode` | The record writes them |
+
+</details>
 
 <details><summary>Stuck? One way to write it</summary>
 
@@ -143,7 +149,9 @@ You should see `Entries in the map: 6` and `TP-0104 for 2026: R-2007, taxable in
 
 Why: a `String` code can hold any text, so only a check at run time stops a typo. An enum holds only its constants, and each carries its own standard deduction, so the switch on the code goes.
 
-File: a new file `src/main/java/returns/FilingStatus.java`, in the form of section 9's `IncomeKind`. Start it with `package returns;`, then `import java.math.BigDecimal;`, which `IncomeKind` does not need:
+Goal: a new enum `FilingStatus` in `src/main/java/returns/FilingStatus.java`, in the form of section 9's `IncomeKind`, whose constants carry the code and the week's made-up deductions (`S` 10000.00, `J` 20000.00, `H` 15000.00), with `standardDeduction()` and `fromCode(String code)`, which refuses any other code. Then `TaxReturn` holds a `FilingStatus` in place of the code and takes its deduction from it. Start the file with `package returns;`, then `import java.math.BigDecimal;`, which `IncomeKind` does not need.
+
+<details><summary>Stuck? What to write in FilingStatus</summary>
 
 | Part | What it holds | Why |
 |---|---|---|
@@ -153,6 +161,8 @@ File: a new file `src/main/java/returns/FilingStatus.java`, in the form of secti
 | `fromCode` | `public static FilingStatus fromCode(String code)`: loop over `values()`, return the constant whose code `equals` the code; after the loop, throw `IllegalArgumentException` | The code is checked once, here |
 
 `values()` is a method every enum has: it gives back all its constants, in the order they are written.
+
+</details>
 
 <details><summary>Stuck? One way to write it</summary>
 
@@ -185,7 +195,9 @@ public enum FilingStatus {
 
 </details>
 
-Then, in **File:** `src/main/java/returns/TaxReturn.java`:
+<details><summary>Stuck? What to change in TaxReturn</summary>
+
+In **File:** `src/main/java/returns/TaxReturn.java`:
 
 | Where | What to write | Why |
 |---|---|---|
@@ -194,6 +206,8 @@ Then, in **File:** `src/main/java/returns/TaxReturn.java`:
 | The constructor's `if` that tests for `S`, `J` and `H` | Delete it | `fromCode` refuses every other code |
 | `filingStatus()` | Return type `FilingStatus` | Callers get the status |
 | `standardDeduction()` | `return filingStatus.standardDeduction();` in place of the switch | The enum carries the deduction |
+
+</details>
 
 Terminal:
 
@@ -205,7 +219,13 @@ java -cp target/classes returns.Main
 
 You should see the same three lines from `Main` as in step 3, then `Tests run: 4, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`.
 
-### Step 5. Run the check
+### Step 5. Choose a form for a new rule, and say why
+
+Why: each form of a rule family needs a reason you can give, and a reviewer will ask for it.
+
+A new rule: each filing status gets a made-up credit, `S` 200.00, `J` 400.00 and `H` 300.00, only when taxable income is under 30,000.00. Next year a second credit arrives, with its own amounts and the same kind of income limit, and the limit may change from one tax year to the next. Choose an interface (section 5), an abstract class (section 7) or composition (section 8). Write your choice and one reason in a new file `form.txt` in the exercise folder. Be ready to say why at the recap. You need not write the classes, and any choice with a reason is accepted.
+
+### Step 6. Run the check
 
 Why: it runs your code on returns you did not see, and on a code and a key that must be refused.
 
@@ -222,7 +242,6 @@ You should see a line that starts `Done:`.
 1. In a new file `src/main/java/returns/IncomeLine.java`, in package `returns`, write a record `IncomeLine` of a `String` description and a `BigDecimal` amount. Its compact constructor throws `IllegalArgumentException` for a negative amount. In a new class with a `main` method, also in `src/main/java/returns` and package `returns`, print one valid line, then make one of `-5.00`. Build, then run it with `java -cp target/classes returns.<your class>`. You should see `IncomeLine[description=..., amount=...]`, then `Exception in thread "main" java.lang.IllegalArgumentException` and your message.
 2. In `ReturnLoader`, write `inArrivalOrder`, which returns every return in arrival order as a `List<TaxReturn>`, and `statusesSeen`, which returns each filing status that appears as a `Set<FilingStatus>`. Print the size of each from `Main`. You should see 7 and 3.
 3. Make `inArrivalOrder` return `List.copyOf` of its list. At the end of `Main`, add a return to the list it gives. You should see `Exception in thread "main" java.lang.UnsupportedOperationException`.
-4. A new rule: each filing status gets a made-up credit, `S` 200.00, `J` 400.00 and `H` 300.00, only when taxable income is under 30,000.00. Next year a second credit arrives, with its own amounts and the same kind of income limit, and the limit may change from one tax year to the next. Choose an interface (section 5), an abstract class (section 7) or composition (section 8), and write your choice and one reason in a new file `form.txt` in the exercise folder. Be ready to say why at the recap. You need not write the classes.
 
 After any of these, `java Check.java` still prints `Done:`.
 
