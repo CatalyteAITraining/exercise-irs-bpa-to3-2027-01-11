@@ -389,3 +389,10 @@ The steps, their order and the two commit ids did not change. **The 38-minute co
 
 Maven's own `[ERROR]` lines are left out of the table. Both tables above were then run again, with `shared.git` and with a
 repository given by address: each case kept its verdict.
+
+## Finished early? 3 and 4, for the trainer
+
+Nothing here is checked.
+
+- **3. Rebase against merge.** A rebase replays your branch's commits on top of the other branch, so they become new commits with new ids and the history is one straight line with no merge commit. Rebasing a branch someone else already has rewrites history they have built on, so their next pull meets commits that look new. Rebase is taught later in the course.
+- **4. The graph.** The merge commit is the one with two parents: your `Report each line whose amount cannot be read` commit and Noor's `5a98ad0`. `origin/main` points at `5a98ad0`, and `origin/report-bad-lines` at your merge commit, once step 6's push is done.

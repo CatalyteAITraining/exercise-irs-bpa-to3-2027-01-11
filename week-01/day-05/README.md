@@ -1,6 +1,6 @@
 # Week 1, day 5: the exercise
 
-One exercise, at the end of the morning's session. It starts from its own folder, so you need nothing from another exercise or another day. It has a core, which is what done means, and steps under "Finished early?" for when you finish the core. Open the exercise's folder in VS Code and follow its `README.md`. Every return in it is made up. The afternoon is the Friday challenge, which has its own instructions.
+Two practice folders for the "Your turn" slides, then one exercise at the end of the morning's session. [practice-batch](practice-batch/README.md) is for section 5.1, and [practice-team](practice-team/README.md) for sections 5.2 to 5.4; nothing in them is checked. The exercise starts from its own folder, so you need nothing from another exercise or another day. It has a core, which is what done means, and steps under "Finished early?" for when you finish the core. Open the exercise's folder in VS Code and follow its `README.md`. Every return in it is made up. The afternoon is the Friday challenge, which has its own instructions.
 
 | Session | Exercise | What you do | Done when |
 |---|---|---|---|
