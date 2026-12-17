@@ -51,7 +51,7 @@ Run on 2026-12-14 from a fresh copy, and again after the cold read's fixes (each
 
 | Case | Line printed |
 |---|---|
-| The start † | `Not yet: 8 left.`, then: the two blank lines of `prediction.txt`; "add these fields ... String statusCode, BigDecimal tax, BigDecimal payments"; "add the methods void addIncomeLine(BigDecimal amount) and BigDecimal incomeTotal() (step 2)"; "add the method boolean hasStatus(String code) (step 3)"; "add the method BigDecimal deduction() (step 4)"; "add the methods BigDecimal amountOwed() and BigDecimal refund() (step 5)"; "add the method BigDecimal penalty(int daysLate) (step 6)" |
+| The start † | `Not yet: 8 left.`, then: the two blank lines of `prediction.txt`; "add these fields ... String statusCode, BigDecimal tax, BigDecimal payments"; "add the methods void addIncomeLine(BigDecimal amount) and BigDecimal getIncomeTotal() (step 2)"; "add the method boolean hasStatus(String code) (step 3)"; "add the method BigDecimal deduction() (step 4)"; "add the methods BigDecimal amountOwed() and BigDecimal refund() (step 5)"; "add the method BigDecimal penalty(int daysLate) (step 6)" |
 | The start's count after each step † | step 1: `Not yet: 6 left.`; step 2: 4; step 3: 3; step 4: 2; step 5: 1; step 6: `Done:`, as the README states |
 | The answer † | `Done: your TaxReturn gives the rule's penalty to the cent for all 11 returns, and each return keeps its own lines.` |
 | `wrong: 7` | "\"7\" after wrong: is not one of the case numbers 1 to 5 ..." |
@@ -68,8 +68,8 @@ Run on 2026-12-14 from a fresh copy, and again after the cold read's fixes (each
 | A negative amount owed † | `Not yet: 2 left.`: "amountOwed() ... gives -250.00, not 0.00: when the payments are more than the tax ..." and the refund-penalty line |
 | A negative refund | "refund() for a return with tax 6584.25 and payments 5350.00 gives -1234.25, not 0.00: a refund is never negative ..." |
 | `double` arithmetic, then half-even; `double` with `Math.round`; `new BigDecimal(0.02)` | the half-up line of case 3, with "If you worked it in double: a double cannot hold 0.02 exactly ..." |
-| A shared array (`static` lines and count) | "Two returns share their lines: lines added to one show in the other's incomeTotal() ..." |
-| All 20 slots summed | "incomeTotal() on a return with no lines stops with NullPointerException ... A slot that holds no line is null ..." |
+| A shared array (`static` lines and count) | "Two returns share their lines: lines added to one show in the other's getIncomeTotal() ..." |
+| All 20 slots summed | "getIncomeTotal() on a return with no lines stops with NullPointerException ... A slot that holds no line is null ..." |
 | `static String statusCode` † | `Not yet: 5 left.`: "statusCode is static, so all returns share one value ...", and four "waits for step 2 to pass" lines |
 | A field missing (`paid`) † | `Not yet: 5 left.`: "add these fields ... BigDecimal payments ...", and the four waiting lines |
 | The code compared with `==` in `deduction()` † | "deduction() refused the code S, made from text as a line read from a file gives it. Compare text by its content: == compares references (step 4)." |

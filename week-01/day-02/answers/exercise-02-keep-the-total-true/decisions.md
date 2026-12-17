@@ -50,11 +50,11 @@ With all five fields `private` and nothing else changed, `./mvnw -q compile` giv
 | Change | Reason | Reading |
 |---|---|---|
 | `TaxReturn`'s fields `private`; `filerId` and `filingStatus` also `final` | Only `TaxReturn` can then change the lines and the total, so it can keep them equal | "Keep fields private so the total stays true": "The return's total must always equal the sum of its lines, and if any code can set the total, nothing can promise that." |
-| `Main` and `report` call `filerId()`, `filingStatus()`, `incomeTotal()` | The fields are private; the methods were already there | Same section: "allowing access only through operations with well-defined contracts" |
+| `Main` and `report` call `getFilerId()`, `getFilingStatus()`, `getIncomeTotal()` | The fields are private; the methods were already there | Same section: "allowing access only through operations with well-defined contracts" |
 | `SampleReturns.syn0042()` adds the interest with `addIncomeLine` | It is the one method that changes the line and the total together (the trainer's hint) | Same section: "`addIncomeLine` changes it together with the line" |
-| `report` prints `incomeTotal()` instead of adding up the lines | The stored total is now true, and one class keeps it | Same section |
+| `report` prints `getIncomeTotal()` instead of adding up the lines | The stored total is now true, and one class keeps it | Same section |
 | `addIncomeLine` checks the amount and the room left before it changes anything | A refused line leaves the return as it was | Same section: "it checks its argument and the room left before changing anything, so a refused line leaves the return as it was" |
-| `incomeLines()` returns a copy | Returning the array would let a caller change a line behind the total's back. The check does not call it | Same section: "So the method hands out a copy." |
+| `getIncomeLines()` returns a copy | Returning the array would let a caller change a line behind the total's back. The check does not call it | Same section: "So the method hands out a copy." |
 | New `Payments`: `record`, `total` (the start has none; `report` builds one from the `BigDecimal[]`) | The payments are data with their own total | "Split a long routine into collaborating classes": "find the nouns that hold data (a return, its income lines, its payments)" |
 | New `BalanceCalculator`: `difference` (signed), `amountOwed` (zero or more), `refund` (zero or more), `penalty`, `fullPeriods` | The three rules move out of `report`; the signed difference has its own name, so no negative amount reaches `penalty` | Same section: "the signed difference gets its own name so that nobody passes a negative amount to `penalty`" |
 | `penalty` multiplies the whole amount by the rate and the periods, then rounds once, `HALF_EVEN` | The rule says where to round | "The anchor": "worked out on the whole amount and rounded once, at the end, to the cent by the half-even rule" |
@@ -102,7 +102,7 @@ when it is made, so its answer is `no`). The starting project has no `Payments` 
 |---|---|
 | Step 1: the stored total, the report's total, the line left out (`wages` or `interest`) | `checkNumbers`: blank, not a number or a word off the list, and wrong each get their own line; compared by value |
 | Step 2: the fields of `TaxReturn` private | `checkTaxReturn`: reflection; a `static final` constant is allowed |
-| Step 2: the stored total equals the lines | `checkTaxReturn`: `SampleReturns.syn0042().incomeTotal()` is 52718.75; a new return's total is the sum of its lines |
+| Step 2: the stored total equals the lines | `checkTaxReturn`: `SampleReturns.syn0042().getIncomeTotal()` is 52718.75; a new return's total is the sum of its lines |
 | Step 3: the constructor refuses an invalid return | `checkRefusals`: `TaxReturn(null, "S")`, `("", "S")`, `("   ", "J")`, `("SYN-0042", "X")`, `("SYN-0042", null)` and `("SYN-0042", "s")` must each throw `IllegalArgumentException`; another exception, or a return made, gets its own line |
 | Each return keeps its own data | `checkTaxReturn`: two returns, lines added to each, two totals |
 | Step 4: `report` returns the same text | `checkReports`: ten returns, line by line, the first differing line named |

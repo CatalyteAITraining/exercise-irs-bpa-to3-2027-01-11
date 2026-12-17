@@ -23,12 +23,12 @@ public class TaxReturn {
     }
 
     /** @return the filer's identifier */
-    public String filerId() {
+    public String getFilerId() {
         return filerId;
     }
 
     /** @return the filing status code */
-    public String filingStatus() {
+    public String getFilingStatus() {
         return filingStatus;
     }
 
@@ -44,7 +44,7 @@ public class TaxReturn {
     }
 
     /** @return the income total the return stores */
-    public BigDecimal incomeTotal() {
+    public BigDecimal getIncomeTotal() {
         return incomeTotal;
     }
 }

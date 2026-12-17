@@ -253,10 +253,10 @@ public class Check {
         try {
             make = taxReturn.getConstructor(String.class, String.class);
             addLine = taxReturn.getMethod("addIncomeLine", BigDecimal.class);
-            total = taxReturn.getMethod("incomeTotal");
+            total = taxReturn.getMethod("getIncomeTotal");
         } catch (NoSuchMethodException e) {
             left.add("TaxReturn.java: keep the public constructor TaxReturn(String, String) and the public methods "
-                + "addIncomeLine(BigDecimal) and incomeTotal(). The check calls them.");
+                + "addIncomeLine(BigDecimal) and getIncomeTotal(). The check calls them.");
             make = null;
             return;
         }
@@ -270,7 +270,7 @@ public class Check {
             BigDecimal secondTotal = (BigDecimal) total.invoke(second);
             if (firstTotal == null || firstTotal.compareTo(new BigDecimal("100.35")) != 0
                     || secondTotal == null || secondTotal.compareTo(new BigDecimal("5.00")) != 0) {
-                left.add("TaxReturn.java: one return got lines of 100.10 and 0.25, another a line of 5.00, but incomeTotal() "
+                left.add("TaxReturn.java: one return got lines of 100.10 and 0.25, another a line of 5.00, but getIncomeTotal() "
                     + "gives " + firstTotal + " and " + secondTotal + ", not 100.35 and 5.00. Each return keeps its own "
                     + "lines and total (step 2).");
             }

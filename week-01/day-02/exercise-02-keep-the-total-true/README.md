@@ -39,7 +39,7 @@ The check runs your code on ten returns (eight not shown here) and runs `./mvnw 
 |---|---|
 | `TaxReturn` | `public TaxReturn(String filerId, String filingStatus)` |
 | `TaxReturn` | `public void addIncomeLine(BigDecimal amount)` |
-| `TaxReturn` | `public BigDecimal incomeTotal()` |
+| `TaxReturn` | `public BigDecimal getIncomeTotal()` |
 | `SampleReturns` | `public static TaxReturn syn0042()` |
 | `ReturnReport` | `public static String report(TaxReturn taxReturn, BigDecimal tax, BigDecimal[] payments, int daysLate)` |
 
@@ -95,7 +95,7 @@ Each `[ERROR]` line is a place outside `TaxReturn` that uses a field that "has p
 
 | Where the compiler stops | What to write | Why |
 |---|---|---|
-| A place that reads `filerId`, `filingStatus` or `incomeTotal` | A call to the method of the same name | "access only through operations with well-defined contracts" |
+| A place that reads `filerId`, `filingStatus` or `incomeTotal` | A call to its get method: `getFilerId()`, `getFilingStatus()` or `getIncomeTotal()` | "access only through operations with well-defined contracts" |
 | A place that writes an income line into the array | A call that changes the line and the total together | "The return's total must always equal the sum of its lines" |
 | A place that adds up the lines itself | The stored total, which is now true | One class keeps the total |
 

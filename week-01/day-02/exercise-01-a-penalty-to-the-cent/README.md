@@ -83,7 +83,9 @@ In **File:** `src/main/java/TaxReturn.java`, write these fields and methods. The
 | `String statusCode` | the filing-status code: `S`, `J` or `H` | the check fills it |
 | `BigDecimal tax`, `BigDecimal payments` | the tax and the payments total | the check fills them |
 | `void addIncomeLine(BigDecimal amount)` | adds the amount to this return's lines | the return named before the dot gets the line |
-| `BigDecimal incomeTotal()` | the sum of the lines; 0 with no lines | in an array, a slot with no line is `null` |
+| `BigDecimal getIncomeTotal()` | the sum of the lines; 0 with no lines | in an array, a slot with no line is `null` |
+
+A method that gives back one value of its object is named `get` plus what it gives: `getIncomeTotal()`. That is Java's usual naming, and later tools in the course look for it.
 
 In **File:** `prediction.txt`, after `fields:`, write which you chose, `array` or `running total`, and one reason. Any reason is accepted; the debrief compares them.
 

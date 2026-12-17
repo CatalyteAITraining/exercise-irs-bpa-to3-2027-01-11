@@ -14,16 +14,16 @@ public class ReturnReport {
      */
     public static String report(TaxReturn taxReturn, BigDecimal tax, BigDecimal[] payments, int daysLate) {
         StringBuilder text = new StringBuilder();
-        text.append("Return ").append(taxReturn.filerId())
-            .append(", filing status ").append(taxReturn.filingStatus()).append("\n");
-        text.append("Income total: ").append(money(taxReturn.incomeTotal())).append("\n");
+        text.append("Return ").append(taxReturn.getFilerId())
+            .append(", filing status ").append(taxReturn.getFilingStatus()).append("\n");
+        text.append("Income total: ").append(money(taxReturn.getIncomeTotal())).append("\n");
 
         // Standard deduction by filing status.
-        BigDecimal deduction = switch (taxReturn.filingStatus()) {
+        BigDecimal deduction = switch (taxReturn.getFilingStatus()) {
             case "S" -> new BigDecimal("10000.00");
             case "J" -> new BigDecimal("20000.00");
             case "H" -> new BigDecimal("15000.00");
-            default -> throw new IllegalArgumentException("unknown filing status: " + taxReturn.filingStatus());
+            default -> throw new IllegalArgumentException("unknown filing status: " + taxReturn.getFilingStatus());
         };
         text.append("Standard deduction: ").append(money(deduction)).append("\n");
         text.append("Tax: ").append(money(tax)).append("\n");
@@ -32,7 +32,7 @@ public class ReturnReport {
         for (BigDecimal payment : payments) {
             paid.record(payment);
         }
-        text.append("Payments total: ").append(money(paid.total())).append("\n");
+        text.append("Payments total: ").append(money(paid.getTotal())).append("\n");
 
         BalanceCalculator calculator = new BalanceCalculator();
         int sign = calculator.difference(tax, paid).compareTo(BigDecimal.ZERO);

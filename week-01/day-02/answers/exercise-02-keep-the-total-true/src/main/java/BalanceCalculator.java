@@ -20,7 +20,7 @@ public class BalanceCalculator {
      * @return the tax minus the payments: negative when the payments are more than the tax
      */
     public BigDecimal difference(BigDecimal tax, Payments payments) {
-        return tax.subtract(payments.total());
+        return tax.subtract(payments.getTotal());
     }
 
     /**
