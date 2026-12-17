@@ -1,11 +1,11 @@
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
 class ReturnLineTest {
 
     @Test
-    void incomeLines_is2() {
-        assertEquals(2, ReturnLine.incomeLines());
+    void line_holdsTheCaseNumber() {
+        assertTrue(ReturnLine.line().contains("SYN-0042"));
     }
 }

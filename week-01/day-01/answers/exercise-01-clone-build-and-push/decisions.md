@@ -85,7 +85,7 @@ trainer answers only if asked. Each was run on 2026-12-17: a second commit of `n
    makes the repositories, and how the workstations sign in. With no decision, every learner uses
    `practice.git`.
 4. **The "Your turn" folders.** `week-01/day-01/practice` and `week-01/day-01/practice-project` are for
-   slides 44, 54 and 58, not for this exercise. Both were run here (`javac`, `java`, and `./mvnw test`
+   slides 45, 55 and 59, not for this exercise. Both were run here (`javac`, `java`, and `./mvnw test`
    with `Tests run: 1`), not on a workstation.
 
 ## What the starting files do
