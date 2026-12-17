@@ -18,7 +18,7 @@ FOLDER = "exercise-01-clone-build-and-push"
 
 # The commit's id. It depends on the files in history/start and on the names and the date below;
 # Check.java names the same one.
-START_ID = "d515ebf541d0cf461284ac27ed2369ce46f50442"
+START_ID = "f0931200506efaaa1d57f1025c368a1a0594107c"
 AUTHOR = "Course Team"
 EMAIL = "course-team@example.com"
 DATE = "2027-01-11T14:00:00 +0000"

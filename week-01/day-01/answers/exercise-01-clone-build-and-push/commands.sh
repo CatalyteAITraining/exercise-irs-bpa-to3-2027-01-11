@@ -1,15 +1,13 @@
 #!/bin/sh
 # The answer's run. In a terminal in the exercise folder:
-#   sh ../answers/exercise-01-clone-build-and-push/commands.sh [stretch]
+#   sh ../answers/exercise-01-clone-build-and-push/commands.sh
 # It works in any clone of the course. It copies the exercise's supplied start (the last commit's copy,
 # or the folder as it is when it is not committed yet) into a new temporary folder and runs there the
-# commands the steps give, putting this answer's files in where the steps ask you to write. Your own
-# folder is not touched. Git uses your name and email. With the word stretch it does both "Finished
-# early?" steps too. The last line starts Done: (with stretch, two "Finished early:" lines follow it).
+# commands the steps give, writing the answer's two lines into notes.txt where step 2 asks you to.
+# Your own folder is not touched. Git uses your name and email. The last line starts Done:.
 # The temporary folder is removed at the end.
 set -e
-answer="$(cd "$(dirname "$0")" && pwd)"
-exercise="$answer/../../exercise-01-clone-build-and-push"
+exercise="$(cd "$(dirname "$0")" && pwd)/../../exercise-01-clone-build-and-push"
 place="$(mktemp -d)"
 trap '{ set +x; } 2>/dev/null; cd /; rm -rf "$place"' EXIT
 trap 'exit 1' HUP INT TERM
@@ -25,45 +23,21 @@ set -x
 python3 start.py
 git clone practice.git
 cd practice
-# Step 2
-javac src/main/java/ShowReturn.java
-ls src/main/java
-java -cp src/main/java ShowReturn
-# Step 3. First what the build says before the mend, as "If you are stuck" gives it: a pass stops this script.
-if ./mvnw clean test > ../step-3.txt 2>&1; then
-  cat ../step-3.txt; echo "Step 3: the build passed, and the type error must stop it here."; exit 1
-fi
-grep -F "PenaltyRule.java:[3,32] incompatible types: java.lang.String cannot be converted to int" ../step-3.txt
-cp "$answer"/src/main/java/PenaltyRule.java src/main/java/
-# Step 4
-./mvnw test
-# Step 5
+# Step 2: what the editor does, done with sed.
 git status
-git add src/main/java/PenaltyRule.java
-git commit -m "Hold the penalty period as a number" -m "Checked with ./mvnw test, because it compiles every class and runs the test."
-# Step 6
+sed -i -e 's/^My name:$/My name: Sam Rivera/' -e 's/^One thing I want to build:$/One thing I want to build: a tool that checks a return for missing lines/' notes.txt
+cat notes.txt
+# Step 3
+git status
+git add notes.txt
+git status
+git commit -m "Add my name and goal to the notes"
+git status
+# Step 4
 git push
 git status
-if [ "$1" = stretch ]; then
-  # Finished early, 1
-  cp ../given/PeriodReadsWellTest.java src/test/java/
-  cp "$answer"/stretch/pom.xml .
-  ./mvnw test
-  ./mvnw dependency:tree
-  git add pom.xml src
-  git commit -m "Add hamcrest for tests"
-  # Finished early, 2
-  mkdir -p src/main/java/gov/example/penalty src/test/java/gov/example/penalty
-  git mv src/main/java/PenaltyRule.java src/main/java/gov/example/penalty/
-  git mv src/test/java/*.java src/test/java/gov/example/penalty/
-  cp "$answer"/stretch/src/main/java/gov/example/penalty/*.java src/main/java/gov/example/penalty/
-  cp "$answer"/stretch/src/test/java/gov/example/penalty/*.java src/test/java/gov/example/penalty/
-  ./mvnw clean package
-  ls target
-  jar tf target/practice-1.0.jar
-  git add src
-  git commit -m "Move the penalty rule into its package"
-  git push
-fi
-# Step 7
+# Step 5
+./mvnw test
+git status
+# Step 6
 java ../Check.java
