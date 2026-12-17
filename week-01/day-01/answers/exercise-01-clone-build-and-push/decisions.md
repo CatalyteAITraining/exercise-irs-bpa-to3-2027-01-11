@@ -66,7 +66,7 @@ with its error lines).
    makes the repositories, and how the workstations sign in. With no decision, every learner uses
    `practice.git`.
 4. **The "Your turn" folders.** `week-01/day-01/practice` and `week-01/day-01/practice-project` are for
-   slides 43 and 53 and 57, not for this exercise. Both were run here (`javac`, `java`, and `./mvnw test`
+   slides 44, 54 and 58, not for this exercise. Both were run here (`javac`, `java`, and `./mvnw test`
    with `Tests run: 1`), not on a workstation.
 
 ## What the starting files do

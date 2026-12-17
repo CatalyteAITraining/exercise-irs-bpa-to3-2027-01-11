@@ -172,7 +172,7 @@ It changes nothing, and looks at what you pushed:
 - **`git status` lists a file other than `notes.txt`.** You changed it by mistake. Put it back with `git restore <file>`, using the name `git status` shows, and do not type `<` or `>`.
 - **Git asks who you are: `Please tell me who you are`.** Run the two lines it shows, with your own name and email in the quotation marks, then the commit again.
 - **The terminal shows only `>` and waits.** A quotation mark is missing. Press Ctrl+C, and paste the command again.
-- **An editor opens after `git commit`.** The `-m "..."` part was missing. Close the editor tab, and run the commit again with `-m`.
+- **An editor opens in the terminal after `git commit`.** The `-m "..."` part or a quotation mark was missing. Press Escape, type `:q` and press Enter. Then run the commit again with `-m`.
 - **`command not found`.** Compare your line with the one here, letter by letter. If they are the same, tell your trainer.
 - **`Permission denied` from `./mvnw`.** Run `chmod +x mvnw`, then the command again. If it fails again, tell your trainer.
 - **`BUILD FAILURE`.** You may have changed a Java file. Run `git status`, and put back each file it lists other than `notes.txt` with `git restore <file>`. If `git status` shows only `notes.txt`, or nothing, and the build still fails, tell your trainer: Maven may not have reached its download site.
