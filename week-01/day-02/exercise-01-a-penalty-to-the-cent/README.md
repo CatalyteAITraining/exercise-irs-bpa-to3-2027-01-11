@@ -148,8 +148,12 @@ The check never passes negative days late (the rule says "zero or more"), so `pe
 
 ### Finished early?
 
-1. Add `addIncomeLine(String amount)`, so a line can come from text as well as from a `BigDecimal`.
-2. For each case the old program got wrong, name the line of `PenaltyByDouble.java` that causes it, and say why.
+Pick any. Nothing here is checked.
+
+1. For each case the old program got wrong, name the line of `PenaltyByDouble.java` that causes it, and say why.
+2. Work the penalty at 75 days rounding each period, then rounding once. Find a number of days late where the two differ more.
+3. Research: Java's `RoundingMode` has eight modes. Which suits a rule that must never overcharge, and why?
+4. Research: look up method overloading. Add `addIncomeLine(String amount)`, so a line can come from text as well as from a `BigDecimal`.
 
 ### Afterwards, together
 

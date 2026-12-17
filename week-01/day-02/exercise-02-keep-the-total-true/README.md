@@ -195,7 +195,12 @@ You should see a line that starts `Done:`.
 
 ### Finished early?
 
-1. Write a second test of your own: the penalty on 1234.25 owed at exactly 30 days late is 24.68. Name it for the rule and the case, then run `./mvnw test`.
+Pick any. Nothing here is checked, and none of it changes what `java Check.java` looks at.
+
+1. Write two more tests of your own: the penalty on 1234.25 owed at 29 days late is 0.00, and at exactly 30 days late it is 24.68. Name each for the rule and the case, then run `./mvnw test`.
+2. Research: look up JUnit's `assertThrows`. Write a test that a `TaxReturn` with status `X` is refused.
+3. Research: look up the `final` keyword on a field. Make `filerId` final. What does `javac` say if code changes it?
+4. Suppose the penalty rate depended on the filing status. Which of your classes would change? Write down why.
 
 ### Afterwards, together
 
