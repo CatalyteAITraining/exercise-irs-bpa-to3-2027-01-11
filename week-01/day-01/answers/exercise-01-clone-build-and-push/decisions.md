@@ -46,6 +46,25 @@ with its error lines).
    clone it again. With the folder `practice.git`, both are on one machine, so neither is safe: that is why
    the question says GitHub.
 
+## The stretch goals: what to listen for
+
+Not checked, and not part of the debrief. A learner who finishes early works through them alone; the
+trainer answers only if asked. Each was run on 2026-12-17: a second commit of `notes.txt` still ends in
+`Done:`.
+
+1. **History.** `git log --oneline` lists the newest commit first. The short id is the start of the
+   commit's hash, worked out from its contents, its parent and its author and time, so two commits
+   practically never share one.
+2. **Diff.** `+` lines were added and `-` lines removed. After `git add`, the change is staged, so
+   plain `git diff` (working files against the staged version) is empty and `git diff --staged` shows it.
+3. **Ignore.** The line `target/`. Compiled files are made again from the source, differ from machine to
+   machine and bloat the history. `git add .` adds every changed and new file not ignored, so a stray
+   file in the folder goes in with it.
+4. **Report.** `PenaltyRuleTest.txt` repeats the Tests run line. The `.xml` file is the same result for
+   tools: build servers and this exercise's check read it.
+5. **Wrapper.** Maven 3.9.12. Pinning the version means the same build on every machine, so "it
+   builds on my machine" holds on every colleague's machine too.
+
 ## Trainer gaps
 
 1. **The run on the Google Cloud Workstation has not been done, and nothing in VS Code was seen.** Run the

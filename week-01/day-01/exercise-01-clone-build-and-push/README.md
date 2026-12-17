@@ -196,6 +196,16 @@ The `ready` line shows your address in place of `practice.git`. Git may ask who 
 
 To start again, you need a new empty repository. Run the reset under "If you are stuck", then the lines above with the new address.
 
+### Stretch goals, if you finish early
+
+None of these is checked, and `Done:` does not need them. Do them in `practice`, in any order. They go a little further than the slides, or ask you to find something out and explain it. Write your answers in `notes.txt` if you like, and commit and push them: the check still passes, as long as `notes.txt` is the only file you change.
+
+1. **See the history.** Run `git log --oneline`. You should see two lines: your commit and the supplied one. Which is newer, and how can you tell? Each line starts with a short id. Find out what that id is, and why two people's commits never get the same one.
+2. **See a change before you save it.** Add one more line to `notes.txt` and save it. Run `git diff`, then `git add notes.txt`, then `git diff` again, then `git diff --staged`. What do the lines that start with `+` and `-` mean? Why does the plain `git diff` show nothing the second time? Commit and push the change.
+3. **Find out what Git ignores.** Open the file `.gitignore` in `practice`. After `./mvnw test`, the folder `target` exists, yet `git status` never lists it. Which line in `.gitignore` is the reason? Why would a team not want compiled files in its commits? Then find out what `git add .` does, and say when it could add a file you did not mean to.
+4. **Read the test report.** After `./mvnw test`, open `target/surefire-reports` in the list on the left, and open the `.txt` file. What does it record that the terminal also showed? Find out what the `.xml` file beside it is for. Hint: the check reads it.
+5. **Ask why the project carries its own Maven.** The project runs `./mvnw`, not `mvn`. Open `.mvn/wrapper/maven-wrapper.properties`, and find which Maven version its `distributionUrl` line names. Why might a team want every colleague's build to use exactly that version?
+
 ### Afterwards, together
 
 1. Which command told you your commit was not on GitHub yet, and what did it say?
