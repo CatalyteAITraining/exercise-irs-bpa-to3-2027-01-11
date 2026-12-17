@@ -13,7 +13,7 @@ class InvalidReturnException extends RuntimeException {
         this.amount = amount;
     }
 
-    String returnId() { return returnId; }
-    String rule()     { return rule; }
-    BigDecimal amount() { return amount; }
+    String getReturnId() { return returnId; }
+    String getRule() { return rule; }
+    BigDecimal getAmount() { return amount; }
 }

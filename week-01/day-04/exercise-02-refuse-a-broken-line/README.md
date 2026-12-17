@@ -43,7 +43,7 @@ The check calls your code on `returns.txt`, on three files you are not shown (fo
 | Class | What the check calls |
 |---|---|
 | `ReturnFile` | `public static List<TaxReturn> read(Path file) throws IOException` and `public static TaxReturn fromLine(String line)` |
-| `MalformedLineException` | `public MalformedLineException(String field, String value, Throwable cause)`, `public String field()`, `public String value()` and `getCause()`; the class extends `RuntimeException` |
+| `MalformedLineException` | `public MalformedLineException(String field, String value, Throwable cause)`, `public String getField()`, `public String getValue()` and `getCause()`; the class extends `RuntimeException` |
 | `ReturnJson` | a `public record ReturnJson(String id, String name, String status, String income, String balanceDue, String received)` with `public static ReturnJson of(TaxReturn r)` |
 
 The field is named as the record names it: `income` or `balanceDue`. The value is the field's text as the line holds it, such as `52,400.00`. Do not catch `IOException` in `read`: a file that does not exist must give its `IOException` to the caller of `read`.
@@ -180,7 +180,7 @@ String line = "R-3998|Sky Example|S|9100.00|BALANCE|2027-04-17";
 
 <details><summary>Hint</summary>
 
-`assertThrows(MalformedLineException.class, () -> ReturnFile.fromLine(line))` runs the call and returns the exception; keep it in a variable. Then two `assertEquals`, expected first: one on `e.field()`, one on `e.value()`. Name the method after the case and the outcome, such as `fromLine_refusesABalanceDueThatIsNotANumber`.
+`assertThrows(MalformedLineException.class, () -> ReturnFile.fromLine(line))` runs the call and returns the exception; keep it in a variable. Then two `assertEquals`, expected first: one on `e.getField()`, one on `e.getValue()`. Name the method after the case and the outcome, such as `fromLine_refusesABalanceDueThatIsNotANumber`.
 
 </details>
 
@@ -194,8 +194,8 @@ void fromLine_refusesABalanceDueThatIsNotANumber() {
     MalformedLineException e = assertThrows(MalformedLineException.class,
             () -> ReturnFile.fromLine(line));
 
-    assertEquals("balanceDue", e.field());
-    assertEquals("1,250.00", e.value());
+    assertEquals("balanceDue", e.getField());
+    assertEquals("1,250.00", e.getValue());
 }
 ```
 

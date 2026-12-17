@@ -23,9 +23,9 @@ class RulesTest {
         InvalidReturnException e = assertThrows(InvalidReturnException.class,
                 () -> Rules.check(broken));
 
-        assertEquals("R-1007", e.returnId());
-        assertEquals("under-threshold-owes-nothing", e.rule());
-        assertEquals(0, new BigDecimal("300.00").compareTo(e.amount()));
+        assertEquals("R-1007", e.getReturnId());
+        assertEquals("under-threshold-owes-nothing", e.getRule());
+        assertEquals(0, new BigDecimal("300.00").compareTo(e.getAmount()));
     }
 
     @ParameterizedTest

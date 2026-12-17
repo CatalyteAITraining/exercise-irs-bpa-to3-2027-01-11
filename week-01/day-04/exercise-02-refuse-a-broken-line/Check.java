@@ -322,15 +322,15 @@ public class Check {
         Method field;
         Method value;
         try {
-            field = c.getMethod("field");
-            value = c.getMethod("value");
+            field = c.getMethod("getField");
+            value = c.getMethod("getValue");
         } catch (NoSuchMethodException e) {
             field = null;
             value = null;
         }
         if (make == null || field == null) {
             left.add("MalformedLineException: keep the constructor public MalformedLineException(String field, String "
-                    + "value, Throwable cause) and the methods public String field() and public String value(), as the "
+                    + "value, Throwable cause) and the methods public String getField() and public String getValue(), as the "
                     + "supplied file has them. The check calls them (step 3).");
             return false;
         }
@@ -346,8 +346,8 @@ public class Check {
         Object f = field.invoke(e);
         Object v = value.invoke(e);
         if (!"income".equals(f) || !"48,200.00".equals(v)) {
-            left.add("new MalformedLineException(\"income\", \"48,200.00\", cause) gives field() " + quote(f)
-                    + " and value() " + quote(v) + ", not \"income\" and \"48,200.00\". In the constructor, set "
+            left.add("new MalformedLineException(\"income\", \"48,200.00\", cause) gives getField() " + quote(f)
+                    + " and getValue() " + quote(v) + ", not \"income\" and \"48,200.00\". In the constructor, set "
                     + "this.field = field; and this.value = value; in place of the two lines that set null (step 3).");
             return false;
         }
@@ -521,8 +521,8 @@ public class Check {
                             + "throw new MalformedLineException(field, text, e) there (step 5).");
                     return true;
                 }
-                Object f = mle.getMethod("field").invoke(thrown);
-                Object v = mle.getMethod("value").invoke(thrown);
+                Object f = mle.getMethod("getField").invoke(thrown);
+                Object v = mle.getMethod("getValue").invoke(thrown);
                 if (!b.field().equals(f)) {
                     left.add("ReturnFile.read on " + at + ": MalformedLineException names the field " + quote(f)
                             + ", not \"" + b.field() + "\". Name the field as the record names it: income or balanceDue "
@@ -761,18 +761,18 @@ public class Check {
             new Wrong("lets NumberFormatException out",
                     "            if (e.getCause() instanceof NumberFormatException n) {\n"
                             + "                throw n;\n            }\n"
-                            + "            throw new NumberFormatException(e.value());\n",
+                            + "            throw new NumberFormatException(e.getValue());\n",
                     "Your tests all pass when fromLine lets NumberFormatException out for a balance due that is not a "
                             + "number, and never throws MalformedLineException. In your test, call ReturnFile.fromLine on "
                             + "a line whose balance due is not a number, inside assertThrows(MalformedLineException.class, "
                             + "...) (step 4)."),
             new Wrong("names the field \"amount\"",
-                    "            throw " + YOURS + "Copy(e, \"amount\", e.value());\n",
+                    "            throw " + YOURS + "Copy(e, \"amount\", e.getValue());\n",
                     "Your tests all pass when fromLine throws MalformedLineException naming the field \"amount\" for "
                             + "a balance due that is not a number, not balanceDue. After assertThrows, check the field the "
                             + "exception carries with assertEquals (step 4)."),
             new Wrong("names the whole line as the value",
-                    "            throw " + YOURS + "Copy(e, e.field(), line);\n",
+                    "            throw " + YOURS + "Copy(e, e.getField(), line);\n",
                     "Your tests all pass when fromLine throws MalformedLineException carrying the whole line as its "
                             + "value, not the field's text. After assertThrows, check the value the exception carries "
                             + "with assertEquals (step 4)."));
@@ -798,7 +798,7 @@ public class Check {
                 + "        try {\n"
                 + "            return " + YOURS + "(line);\n"
                 + "        } catch (MalformedLineException e) {\n"
-                + "            if (!\"balanceDue\".equals(e.field())) {\n"
+                + "            if (!\"balanceDue\".equals(e.getField())) {\n"
                 + "                throw e;\n            }\n"
                 + w.instead()
                 + "        }\n    }\n\n"

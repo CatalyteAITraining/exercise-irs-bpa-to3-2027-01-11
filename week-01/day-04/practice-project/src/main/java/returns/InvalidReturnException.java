@@ -15,7 +15,7 @@ public class InvalidReturnException extends RuntimeException {
         this.amount = amount;
     }
 
-    public String returnId() { return returnId; }
-    public String rule()     { return rule; }
-    public BigDecimal amount() { return amount; }
+    public String getReturnId() { return returnId; }
+    public String getRule() { return rule; }
+    public BigDecimal getAmount() { return amount; }
 }
