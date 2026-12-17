@@ -52,7 +52,7 @@ The review against the TO3 learning-practices pilot asked for less hand-holding,
 reason, and the day's JSON point in the core. These changed:
 
 - Steps 2 to 5 give a goal, then a collapsed hint, then one way to write it, in place of a table of
-  parts. The scenario names line 27 as the Java form of a mainframe data exception (S0C7).
+  parts. The scenario no longer names a mainframe abend code (2026-12-17): the library has no IBM source for it.
 - Step 5 asks where to catch (`Main`, `read` or `fromLine`) and one sentence on why, in a new
   `decisions.txt`. The check needs a method after `catch is in:` and six words or more after `why:`;
   it does not judge the place, since only a catch where the field is known passes the rest.

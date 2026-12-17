@@ -2,7 +2,7 @@
 
 **Goal:** After this exercise, you can read a file of return lines inside try-with-resources, write a failing test for a broken line before the code, refuse the line with an exception that names its field and value and keeps its cause, and write one return as JSON and read it back.
 
-**Scenario:** A batch file of 50 returns arrives, one return a line. Line 27 holds an income with a comma in it, `52,400.00`, and `new BigDecimal` cannot read it. On a mainframe, a field like this stops the step with a data exception (S0C7); in Java it is a `NumberFormatException`. The batch must stop on that line with a message that says which field and which value broke it. The course made up every line, name and amount in the file.
+**Scenario:** A batch file of 50 returns arrives, one return a line. Line 27 holds an income with a comma in it, `52,400.00`, and `new BigDecimal` cannot read it. In Java, `new BigDecimal` refuses it with a `NumberFormatException`. The batch must stop on that line with a message that says which field and which value broke it. The course made up every line, name and amount in the file.
 
 **Errors are part of it.** You'll see stack traces and a failing test on the way, and step 4 asks for one. Reading what they say is the skill this exercise practices, so read each message before you change anything.
 
@@ -350,7 +350,9 @@ You should see a line that starts `Done:`. It takes about 10 seconds, as it runs
 
    You should see `Tests run: 4, Failures: 0, Errors: 0, Skipped: 0`, and `target/good-returns.json` starts `[{"id":"R-3001","name":"Avery Eastwood","status":"S","income":"117478.05","balanceDue":"0.00","received":"2027-05-01"}`.
 
-After item 1, or both items, `java Check.java` still prints `Done:`.
+3. Research: when would you make `MalformedLineException` checked instead? Make a copy of the project folder, change `extends RuntimeException` to `extends Exception` in the copy, and run `./mvnw -q compile` there. Write down where javac stops and why. Nothing here is checked, and your exercise folder stays as it is.
+
+After any of these, `java Check.java` still prints `Done:`.
 
 ### Afterwards, together
 
