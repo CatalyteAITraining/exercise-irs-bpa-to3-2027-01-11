@@ -13,7 +13,7 @@ You'll see failing tests and build errors on purpose here. Reading them is the s
 **What you have:**
 
 - In `src/main/java/returns`, package `returns`:
-  - `TaxReturn`: id, taxpayer id, tax year, filing status code (`S`, `J` or `H`, a `String`), total income, and `taxableIncome()`.
+  - `TaxReturn`: id, taxpayer id, tax year, filing status code (`S`, `J` or `H`, a `String`), total income, each read with a get method such as `getTaxpayerId()`, and `taxableIncome()`.
   - `TaxpayerYear`: the map's key, a taxpayer id and a tax year, with no `equals` or `hashCode`.
   - `ReturnLoader`: `byTaxpayer`, which returns an empty map. You fill it in.
   - `GivenReturns`: seven returns in arrival order. `TP-0104` filed `R-2004`, then `R-2007`, both for 2026. Do not change it.
@@ -27,7 +27,7 @@ You'll see failing tests and build errors on purpose here. Reading them is the s
 - `Map<TaxpayerYear, TaxReturn>` has `TaxpayerYear` keys and `TaxReturn` values. Read `List<TaxReturn>` as "a list of returns".
 - `put(key, value)` adds an entry: "If the map previously contained a mapping for the key, the old value is replaced." `get(key)` gives the value, or `null` when there is no entry.
 - "A hash map uses the key's `hashCode` to pick a slot, then `equals` to find the match." The versions a class gets from `Object` compare identity.
-- A record gets a private final field and a public accessor for each part, and `equals`, `hashCode` and `toString`. Section 13 shows one in one line: `public record EmployerYear(String employerId, int taxYear) { }`. A compact constructor checks the values: section 10's `Payment` has one.
+- A record gets a private final field and a public accessor for each part, named like the part with no `get` (`taxpayerId()`), and `equals`, `hashCode` and `toString`. Section 13 shows one in one line: `public record EmployerYear(String employerId, int taxYear) { }`. A compact constructor checks the values: section 10's `Payment` has one.
 - An enum's constants are its only values, and "The enum class body can include methods and other fields." Section 9's `IncomeKind` gives each constant a code, and its `fromCode` finds the constant for a code or refuses it.
 - `./mvnw -q compile` builds the project (`-q`: print only errors). `java -cp target/classes returns.Main` runs `Main` of package `returns` from `target/classes`, where Maven puts built classes. `./mvnw test` runs the tests.
 
@@ -39,8 +39,8 @@ The check calls your code on the 7 given returns and 6 unseen ones, and runs `./
 |---|---|
 | `TaxpayerYear` | `TaxpayerYear(String taxpayerId, int taxYear)`, a record |
 | `ReturnLoader` | `public static Map<TaxpayerYear, TaxReturn> byTaxpayer(List<TaxReturn> returns)` |
-| `FilingStatus` | `public static FilingStatus fromCode(String code)` and `public BigDecimal standardDeduction()` |
-| `TaxReturn` | `public TaxReturn(String returnId, String taxpayerId, int taxYear, String filingStatusCode, BigDecimal totalIncome)`, `public FilingStatus filingStatus()` and `public BigDecimal taxableIncome()` |
+| `FilingStatus` | `public static FilingStatus fromCode(String code)` and `public BigDecimal getStandardDeduction()` |
+| `TaxReturn` | `public TaxReturn(String returnId, String taxpayerId, int taxYear, String filingStatusCode, BigDecimal totalIncome)`, `public FilingStatus getFilingStatus()` and `public BigDecimal taxableIncome()` |
 | `GivenReturns` | `public static List<TaxReturn> all()` |
 
 `fromCode` and the `TaxReturn` constructor must refuse every code but `S`, `J` and `H`, such as `X` or a blank `""`, with `IllegalArgumentException`, and `TaxpayerYear` a `null` taxpayer id. Each income is zero or more, with two places.
@@ -82,14 +82,14 @@ Then, in **File:** `src/main/java/returns/ReturnLoader.java`, in `byTaxpayer`, w
 | Part | What it holds | Why |
 |---|---|---|
 | The loop | An enhanced `for` over `returns` | Every return goes in |
-| The key | `new TaxpayerYear(...)` of the return's `taxpayerId()` and `taxYear()` | One entry for each taxpayer and year |
+| The key | `new TaxpayerYear(...)` of the return's `getTaxpayerId()` and `getTaxYear()` | One entry for each taxpayer and year |
 | The put | `byTaxpayer.put(` the key, the return `)` | "the old value is replaced" |
 
 <details><summary>Stuck? One way to write it</summary>
 
 ```java
 for (TaxReturn r : returns) {
-    byTaxpayer.put(new TaxpayerYear(r.taxpayerId(), r.taxYear()), r);
+    byTaxpayer.put(new TaxpayerYear(r.getTaxpayerId(), r.getTaxYear()), r);
 }
 ```
 
@@ -149,7 +149,7 @@ You should see `Entries in the map: 6` and `TP-0104 for 2026: R-2007, taxable in
 
 Why: a `String` code can hold any text, so only a check at run time stops a typo. An enum holds only its constants, and each carries its own standard deduction, so the switch on the code goes.
 
-Goal: a new enum `FilingStatus` in `src/main/java/returns/FilingStatus.java`, in the form of section 9's `IncomeKind`, whose constants carry the code and the week's made-up deductions (`S` 10000.00, `J` 20000.00, `H` 15000.00), with `standardDeduction()` and `fromCode(String code)`, which refuses any other code. Then `TaxReturn` holds a `FilingStatus` in place of the code and takes its deduction from it. Start the file with `package returns;`, then `import java.math.BigDecimal;`, which `IncomeKind` does not need.
+Goal: a new enum `FilingStatus` in `src/main/java/returns/FilingStatus.java`, in the form of section 9's `IncomeKind`, whose constants carry the code and the week's made-up deductions (`S` 10000.00, `J` 20000.00, `H` 15000.00), with `getStandardDeduction()` and `fromCode(String code)`, which refuses any other code. Then `TaxReturn` holds a `FilingStatus` in place of the code and takes its deduction from it. Start the file with `package returns;`, then `import java.math.BigDecimal;`, which `IncomeKind` does not need.
 
 <details><summary>Stuck? What to write in FilingStatus</summary>
 
@@ -157,7 +157,7 @@ Goal: a new enum `FilingStatus` in `src/main/java/returns/FilingStatus.java`, in
 |---|---|---|
 | The constants | Three, named as you choose: `S` with 10000.00, `J` with 20000.00, `H` with 15000.00, each amount as `new BigDecimal("10000.00")` | The week's made-up deductions, now in the switch in `TaxReturn` |
 | Two fields and a constructor | Fields: the code (`String`) and the deduction (`BigDecimal`), each `private final`. Constructor: sets both | "The enum class body can include methods and other fields." |
-| `standardDeduction()` | `public BigDecimal standardDeduction()`, which returns the deduction | The deduction sits with its status |
+| `getStandardDeduction()` | `public BigDecimal getStandardDeduction()`, which returns the deduction | The deduction sits with its status |
 | `fromCode` | `public static FilingStatus fromCode(String code)`: loop over `values()`, return the constant whose code `equals` the code; after the loop, throw `IllegalArgumentException` | The code is checked once, here |
 
 `values()` is a method every enum has: it gives back all its constants, in the order they are written.
@@ -180,7 +180,7 @@ public enum FilingStatus {
         this.standardDeduction = standardDeduction;
     }
 
-    public BigDecimal standardDeduction() { return standardDeduction; }
+    public BigDecimal getStandardDeduction() { return standardDeduction; }
 
     public static FilingStatus fromCode(String code) {
         for (FilingStatus status : values()) {
@@ -204,8 +204,8 @@ In **File:** `src/main/java/returns/TaxReturn.java`:
 | The field `filingStatus` | Type `FilingStatus`, not `String` | The return holds the status, not the code |
 | The constructor | `this.filingStatus = FilingStatus.fromCode(filingStatusCode);` in place of `this.filingStatus = filingStatusCode;` | The code becomes a status once |
 | The constructor's `if` that tests for `S`, `J` and `H` | Delete it | `fromCode` refuses every other code |
-| `filingStatus()` | Return type `FilingStatus` | Callers get the status |
-| `standardDeduction()` | `return filingStatus.standardDeduction();` in place of the switch | The enum carries the deduction |
+| `getFilingStatus()` | Return type `FilingStatus` | Callers get the status |
+| `standardDeduction()` | `return filingStatus.getStandardDeduction();` in place of the switch | The enum carries the deduction |
 
 </details>
 
@@ -241,7 +241,8 @@ You should see a line that starts `Done:`.
 
 1. In a new file `src/main/java/returns/IncomeLine.java`, in package `returns`, write a record `IncomeLine` of a `String` description and a `BigDecimal` amount. Its compact constructor throws `IllegalArgumentException` for a negative amount. In a new class with a `main` method, also in `src/main/java/returns` and package `returns`, print one valid line, then make one of `-5.00`. Build, then run it with `java -cp target/classes returns.<your class>`. You should see `IncomeLine[description=..., amount=...]`, then `Exception in thread "main" java.lang.IllegalArgumentException` and your message.
 2. In `ReturnLoader`, write `inArrivalOrder`, which returns every return in arrival order as a `List<TaxReturn>`, and `statusesSeen`, which returns each filing status that appears as a `Set<FilingStatus>`. Print the size of each from `Main`. You should see 7 and 3.
-3. Make `inArrivalOrder` return `List.copyOf` of its list. At the end of `Main`, add a return to the list it gives. You should see `Exception in thread "main" java.lang.UnsupportedOperationException`.
+3. Research: look up `List.copyOf`. Make `inArrivalOrder` return `List.copyOf` of its list. At the end of `Main`, add a return to the list it gives. You should see `Exception in thread "main" java.lang.UnsupportedOperationException`.
+4. Research: look up `TreeMap`. If `byTaxpayer` returned a `TreeMap`, what would `TaxpayerYear` need before the map could sort its keys? (Look up `Comparable`.) Write your answer down; nothing here is checked.
 
 After any of these, `java Check.java` still prints `Done:`.
 

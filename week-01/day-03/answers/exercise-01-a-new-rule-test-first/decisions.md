@@ -148,3 +148,11 @@ from the supplied folder.
 
 Not yet run where the exercise is taught: at least two of these wrong answers on a workstation (step 6 of the
 exercise SOP), with the trainer gap above.
+
+## Stretch steps 3 and 4 (added 2026-12-17, not checked)
+
+- 3: `@ParameterizedTest` with `@ValueSource(strings = {"0.00", "4999.99"})` and an `assertFalse`. One
+  table with both answers (`@CsvSource`) shows the edge in one place; `@ValueSource` reads better when every
+  row has the same answer. Either is fine if the learner can say why.
+- 4: no single answer. Look for a rule that excludes another (for example, one credit or another, never
+  both) and for `appliesTo` reading something the other rule also reads.

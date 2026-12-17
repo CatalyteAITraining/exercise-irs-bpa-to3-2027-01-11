@@ -304,7 +304,7 @@ public class Check {
             String[] parts = want.getKey().split(" ");
             Object key = makeKey.newInstance(parts[0], Integer.parseInt(parts[1]));
             Object found = map.get(key);
-            String foundId = found == null ? null : (String) found.getClass().getMethod("returnId").invoke(found);
+            String foundId = found == null ? null : (String) found.getClass().getMethod("getReturnId").invoke(found);
             if (foundId == null) {
                 left.add("ReturnLoader.byTaxpayer on " + which + ": a lookup with a new key for " + parts[0] + " in "
                         + parts[1] + " finds no entry (step " + (keyWorks ? "2" : "3") + ").");
@@ -316,9 +316,9 @@ public class Check {
                         + "replaces the earlier one, as put does when the key is in the map already (step 2).");
                 return false;
             }
-            Object taxpayer = found.getClass().getMethod("taxpayerId").invoke(found);
-            Object year = found.getClass().getMethod("taxYear").invoke(found);
-            Object income = found.getClass().getMethod("totalIncome").invoke(found);
+            Object taxpayer = found.getClass().getMethod("getTaxpayerId").invoke(found);
+            Object year = found.getClass().getMethod("getTaxYear").invoke(found);
+            Object income = found.getClass().getMethod("getTotalIncome").invoke(found);
             if (!parts[0].equals(taxpayer) || !Integer.valueOf(parts[1]).equals(year)
                     || !(income instanceof BigDecimal b && b.compareTo(new BigDecimal(want.getValue()[1])) == 0)) {
                 left.add("ReturnLoader.byTaxpayer on " + which + ": the entry for " + parts[0] + " in " + parts[1]
@@ -354,16 +354,16 @@ public class Check {
         Method deduction;
         try {
             fromCode = status.getMethod("fromCode", String.class);
-            deduction = status.getMethod("standardDeduction");
+            deduction = status.getMethod("getStandardDeduction");
         } catch (NoSuchMethodException e) {
             left.add("FilingStatus: write public static FilingStatus fromCode(String code) and public BigDecimal "
-                    + "standardDeduction(). The check calls them (step 4).");
+                    + "getStandardDeduction(). The check calls them (step 4).");
             return false;
         }
         if (!Modifier.isStatic(fromCode.getModifiers()) || fromCode.getReturnType() != status
                 || deduction.getReturnType() != BigDecimal.class) {
             left.add("FilingStatus: write public static FilingStatus fromCode(String code) and public BigDecimal "
-                    + "standardDeduction(). The check calls them (step 4).");
+                    + "getStandardDeduction(). The check calls them (step 4).");
             return false;
         }
         int constants = status.getEnumConstants().length;
@@ -393,7 +393,7 @@ public class Check {
             }
             BigDecimal amount = (BigDecimal) deduction.invoke(constant);
             if (amount == null || amount.compareTo(new BigDecimal(d[1])) != 0) {
-                left.add("FilingStatus.fromCode(\"" + d[0] + "\").standardDeduction() gives " + amount + ", not " + d[1]
+                left.add("FilingStatus.fromCode(\"" + d[0] + "\").getStandardDeduction() gives " + amount + ", not " + d[1]
                         + ", the deduction for " + d[0] + " (step 4).");
                 return false;
             }
@@ -434,16 +434,16 @@ public class Check {
         }
         Method getter = null;
         try {
-            getter = taxReturn.getMethod("filingStatus");
+            getter = taxReturn.getMethod("getFilingStatus");
         } catch (NoSuchMethodException e) {
             // reported below
         }
         if (!holdsEnum || getter == null || !getter.getReturnType().getName().equals(P + "FilingStatus")) {
-            String now = getter == null ? "it has no method filingStatus()"
-                    : "its filingStatus() returns " + getter.getReturnType().getSimpleName();
+            String now = getter == null ? "it has no method getFilingStatus()"
+                    : "its getFilingStatus() returns " + getter.getReturnType().getSimpleName();
             left.add("TaxReturn: " + (holdsEnum ? "" : "no field holds a FilingStatus, and ") + now + ". Hold the "
                     + "filing status as a FilingStatus, made once from the code in the constructor, and return it from "
-                    + "filingStatus() (step 4).");
+                    + "getFilingStatus() (step 4).");
             return;
         }
         if (makeReturn == null || !enumWorks) {
@@ -476,7 +476,7 @@ public class Check {
                 return;
             }
             if (got != want) {
-                left.add("TaxReturn.filingStatus() for a return made with the code " + d[0] + " gives " + got + ", not "
+                left.add("TaxReturn.getFilingStatus() for a return made with the code " + d[0] + " gives " + got + ", not "
                         + want + ", the status FilingStatus.fromCode(\"" + d[0] + "\") gives. Keep the status made from "
                         + "the return's own code, and return it (step 4).");
                 return;

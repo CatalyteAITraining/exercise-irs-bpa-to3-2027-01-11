@@ -6,12 +6,12 @@ import java.math.BigDecimal;
 public class StatusAllowance implements TaxRule {
     @Override
     public BigDecimal amountFor(TaxReturn taxReturn) {
-        return switch (taxReturn.filingStatusCode()) {
+        return switch (taxReturn.getFilingStatusCode()) {
             case "S" -> new BigDecimal("8400.00");
             case "J" -> new BigDecimal("16800.00");
             case "H" -> new BigDecimal("12600.00");
             default -> throw new IllegalArgumentException(
-                    "unknown filing status code: " + taxReturn.filingStatusCode());
+                    "unknown filing status code: " + taxReturn.getFilingStatusCode());
         };
     }
 }

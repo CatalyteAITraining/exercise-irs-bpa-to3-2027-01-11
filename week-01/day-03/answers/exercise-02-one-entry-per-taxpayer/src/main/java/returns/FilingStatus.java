@@ -17,7 +17,7 @@ public enum FilingStatus {
     }
 
     public String code() { return code; }
-    public BigDecimal standardDeduction() { return standardDeduction; }
+    public BigDecimal getStandardDeduction() { return standardDeduction; }
 
     /** The status for a code, S, J or H; any other code is refused. */
     public static FilingStatus fromCode(String code) {

@@ -313,6 +313,10 @@ You should see a line that starts `Done:`.
 
 1. Files: `LowIncomeCredit.java` and `LargeBalanceSurcharge.java` both work out a base amount times a rate, rounded to the cent by the half-even rule. Move those steps into an abstract class, `PercentRule implements TaxRule`, with a `final` `amountFor` and two abstract methods, such as `baseFor(TaxReturn taxReturn)` and `rate()`, as the reading's `LatePenalty` in "7. Share fixed steps in an abstract class". These rules round half-even, unlike `LatePenalty`'s `HALF_UP`. Then both rules `extends PercentRule`. Run `./mvnw test` and `java Check.java` again.
 2. Turn the amount test into a second `@ParameterizedTest`, with rows such as 5000.00 and 75.00, and 12000.00 and 180.00.
+3. Research: look up JUnit's `@ValueSource`. Write your `false` rows as one `@ValueSource` test of balances that must not be surcharged. Which form reads better to a reviewer, and why?
+4. Research: a COBOL `EVALUATE` would pick one rule per record. Write down one rule from your own work that should *not* apply alongside others, and how `appliesTo` could express that.
+
+Nothing here is checked, and after any of these `java Check.java` still prints `Done:`.
 
 ### Afterwards, together
 
