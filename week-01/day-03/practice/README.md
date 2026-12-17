@@ -15,6 +15,39 @@ It is a Maven project, like Monday's practice-project. Its classes are in packag
 | 3.5 Store returns for lookup | `ReturnIndex.java` |
 | 3.6 Make keys a map can find | `EmployerYear.java`, `WageLookup.java` |
 
+## 3.1 Your turn: the late-filing flag's test file
+
+Make `src/test/java/returns/LateFilingFlagTest.java` with this, before `LateFilingFlag.java` exists:
+
+```java
+package returns;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import org.junit.jupiter.api.Test;
+
+class LateFilingFlagTest {
+    private static final LocalDate DUE = LocalDate.of(2027, 5, 3);
+
+    private static TaxReturn receivedOn(LocalDate received) {
+        return new TaxReturn("R-1001", "S", new BigDecimal("48250.00"),
+                new BigDecimal("6120.00"), new BigDecimal("5100.00"), DUE, received);
+    }
+
+    @Test void lateTheDayAfter() {
+      assertTrue(LateFilingFlag.isLate(
+        receivedOn(DUE.plusDays(1))));
+    }
+    @Test void notLateOnTheDay() {
+      assertFalse(LateFilingFlag.isLate(
+        receivedOn(DUE)));
+    }
+}
+```
+
 Run the tests with `./mvnw test`. Build with `./mvnw -q compile`, then run one class's `main` with
 `java -cp target/classes returns.<ClassName>`, for example `java -cp target/classes returns.RuleReport`.
 
