@@ -533,7 +533,7 @@ public class Check {
         if (run < 0) {
             printErrors(test.output(), folder);
             left.add("./mvnw test ran no tests: the tests did not build. The [ERROR] lines above name the file and line "
-                    + "(step 5).");
+                    + "(step 6).");
             return;
         }
         testsPassed = run - failed - skipped;
@@ -556,17 +556,17 @@ public class Check {
         }
         if (!skippedGiven.isEmpty()) {
             left.add("./mvnw test skipped " + String.join(", ", skippedGiven) + ". Take away what stops it, such as "
-                    + "@Disabled, so it runs as it was given (step 5).");
+                    + "@Disabled, so it runs as it was given (step 6).");
         }
         if (!missing.isEmpty()) {
             left.add("./mvnw test did not run " + String.join(", ", missing) + ". Get the given tests back with: git restore "
-                    + "src/test/java (step 5).");
+                    + "src/test/java (step 6).");
         }
         if (test.code() != 0 && failedGiven.isEmpty() && skippedGiven.isEmpty() && missing.isEmpty()) {
             test.output().lines().filter(l -> l.startsWith("[ERROR]   ")).distinct().limit(6)
                     .forEach(failures::add);
             left.add("./mvnw test did not end with BUILD SUCCESS: " + failed + " test(s) of your own failed. The lines "
-                    + "below this list say which (step 5).");
+                    + "below this list say which (step 6).");
         }
         if (!failedGiven.isEmpty()) {
             test.output().lines().filter(l -> l.startsWith("[ERROR]   ")).distinct().limit(6)
