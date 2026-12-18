@@ -1,0 +1,10 @@
+# Compiled code and build output: made again from the source, so Git leaves it alone.
+target/
+bin/
+*.class
+# The editor's own files.
+.classpath
+.factorypath
+.project
+.settings/
+.vscode/

@@ -252,13 +252,13 @@ public class Check {
     /** addIncomeLine and incomeTotal: the sum of the lines, each return its own. */
     static void checkLines() throws Exception {
         Method add = method("addIncomeLine", BigDecimal.class);
-        Method total = method("incomeTotal");
+        Method total = method("getIncomeTotal");
         if (add == null || total == null) {
-            left.add("TaxReturn.java: add the methods void addIncomeLine(BigDecimal amount) and BigDecimal incomeTotal() (step 2).");
+            left.add("TaxReturn.java: add the methods void addIncomeLine(BigDecimal amount) and BigDecimal getIncomeTotal() (step 2).");
             return;
         }
         if (!canMake) {
-            left.add("addIncomeLine and incomeTotal() wait for a way to make a return with new TaxReturn() (step 2).");
+            left.add("addIncomeLine and getIncomeTotal() wait for a way to make a return with new TaxReturn() (step 2).");
             return;
         }
         Object empty = newReturn("S", "0.00", "0.00");
@@ -267,7 +267,7 @@ public class Check {
             String why = got instanceof NullPointerException
                 ? "A slot that holds no line is null: add only the slots that hold lines"
                 : "Start the sum at zero";
-            left.add("incomeTotal() on a return with no lines " + shown(got) + ", not 0. " + why + " (step 2).");
+            left.add("getIncomeTotal() on a return with no lines " + shown(got) + ", not 0. " + why + " (step 2).");
             return;
         }
         Object first = newReturn("S", "6584.25", "5350.00");
@@ -282,7 +282,7 @@ public class Check {
         }
         got = call(total, first);
         if (!same(got, "52718.75")) {
-            left.add("After lines of 52400.00 and 318.75, incomeTotal() " + shown(got) + ", not 52718.75. "
+            left.add("After lines of 52400.00 and 318.75, getIncomeTotal() " + shown(got) + ", not 52718.75. "
                 + "The total is the sum of the lines added (step 2).");
             return;
         }
@@ -290,7 +290,7 @@ public class Check {
         call(add, second, new BigDecimal("18000.00"));
         Object firstAgain = call(total, first);
         if (!same(otherTotal, "0") || !same(firstAgain, "52718.75")) {
-            left.add("Two returns share their lines: lines added to one show in the other's incomeTotal(). "
+            left.add("Two returns share their lines: lines added to one show in the other's getIncomeTotal(). "
                 + "Each return owns its own lines, in an instance field, with no static (step 2).");
         }
     }
