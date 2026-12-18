@@ -14,7 +14,7 @@ public class ReturnLoader {
     public static Map<TaxpayerYear, TaxReturn> byTaxpayer(List<TaxReturn> returns) {
         Map<TaxpayerYear, TaxReturn> byTaxpayer = new HashMap<>();
         for (TaxReturn r : returns) {
-            byTaxpayer.put(new TaxpayerYear(r.taxpayerId(), r.taxYear()), r);
+            byTaxpayer.put(new TaxpayerYear(r.getTaxpayerId(), r.getTaxYear()), r);
         }
         return byTaxpayer;
     }

@@ -16,7 +16,7 @@ else
   (cd "$exercise" && tar --exclude=./target -cf - .) | tar -C "$work" -xf -
 fi
 cp "$answer"/src/main/java/returns/*.java "$work/src/main/java/returns/"
-cp "$answer"/prediction.txt "$work/"
+cp "$answer"/prediction.txt "$answer"/form.txt "$work/"
 cd "$work"
 ./mvnw -q compile
 java -cp target/classes returns.Main

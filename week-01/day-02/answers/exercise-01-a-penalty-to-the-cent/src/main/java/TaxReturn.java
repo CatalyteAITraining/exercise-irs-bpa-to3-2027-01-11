@@ -18,7 +18,7 @@ public class TaxReturn {
         this.lineCount++;
     }
 
-    BigDecimal incomeTotal() {
+    BigDecimal getIncomeTotal() {
         BigDecimal total = BigDecimal.ZERO;
         for (int i = 0; i < lineCount; i++) {
             total = total.add(incomeLines[i]);

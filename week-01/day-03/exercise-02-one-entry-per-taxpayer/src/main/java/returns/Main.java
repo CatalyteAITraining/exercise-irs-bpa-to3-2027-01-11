@@ -17,7 +17,7 @@ public class Main {
         if (found == null) {
             System.out.println("TP-0104 for 2026: no entry found");
         } else {
-            System.out.println("TP-0104 for 2026: " + found.returnId() + ", taxable income " + found.taxableIncome());
+            System.out.println("TP-0104 for 2026: " + found.getReturnId() + ", taxable income " + found.taxableIncome());
         }
     }
 }

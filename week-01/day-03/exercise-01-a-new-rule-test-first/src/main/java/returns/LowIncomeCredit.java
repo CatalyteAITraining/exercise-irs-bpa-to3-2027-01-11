@@ -13,11 +13,11 @@ public class LowIncomeCredit implements TaxRule {
 
     @Override
     public boolean appliesTo(TaxReturn taxReturn) {
-        return taxReturn.totalIncome().compareTo(INCOME_LIMIT) < 0;
+        return taxReturn.getTotalIncome().compareTo(INCOME_LIMIT) < 0;
     }
 
     @Override
     public BigDecimal amountFor(TaxReturn taxReturn) {
-        return taxReturn.totalIncome().multiply(RATE).setScale(2, RoundingMode.HALF_EVEN);
+        return taxReturn.getTotalIncome().multiply(RATE).setScale(2, RoundingMode.HALF_EVEN);
     }
 }

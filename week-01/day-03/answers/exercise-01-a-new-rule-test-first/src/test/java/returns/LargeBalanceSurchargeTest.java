@@ -1,13 +1,19 @@
 package returns;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
+// Test list for the large-balance surcharge (5000.00 or more, 1.5 percent):
+// - 0.00: inside the partition where the surcharge does not apply
+// - 4999.99: the last balance below the edge
+// - 5000.00: the edge itself, "5000.00 or more"
+// - 5000.01: the first balance above the edge
+// - at 5000.00 the surcharge is 75.00
 class LargeBalanceSurchargeTest {
     private static final LocalDate DUE = LocalDate.of(2028, 4, 17);
 
@@ -16,14 +22,15 @@ class LargeBalanceSurchargeTest {
                 new BigDecimal(balanceDue), new BigDecimal("0.00"), DUE, DUE);
     }
 
-    @Test
-    void surchargeDoesNotApply_justBelow5000() {
-        assertFalse(new LargeBalanceSurcharge().appliesTo(returnOwing("4999.99")));
-    }
-
-    @Test
-    void surchargeApplies_atExactly5000() {
-        assertTrue(new LargeBalanceSurcharge().appliesTo(returnOwing("5000.00")));
+    @ParameterizedTest(name = "{index}: balance due {0} -> applies {1}")
+    @CsvSource({
+        "0.00,    false",
+        "4999.99, false",
+        "5000.00, true",
+        "5000.01, true"
+    })
+    void surchargeApplies_fromTheEdgeUp(String balanceDue, boolean expected) {
+        assertEquals(expected, new LargeBalanceSurcharge().appliesTo(returnOwing(balanceDue)));
     }
 
     @Test
