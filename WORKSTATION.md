@@ -66,11 +66,17 @@ The store the workstation uses labels Red Hat "not verified". That is only the s
 installing is safe. The status bar says `Java: Ready` 10 to 20 seconds after you open a Java project.
 The course needs no other extension.
 
-## 5. Close the AI assistant's chat panel until week 2
+## 5. Close the AI assistant's chat until week 2
 
-The workstation comes with Gemini Code Assist, and its chat panel opens on the right of the editor.
-Week 1 uses no AI tool: you meet the assistant in week 2. Close the panel with the **X** at its top
-right. If it opens again, close it again. Do not paste course code into it.
+The workstation comes with Gemini Code Assist, an AI assistant. Its icon on the left bar is a
+four-pointed star. Week 1 uses no AI tool: you meet the assistant in week 2.
+
+- If its chat is open on the right of the editor, close it with the **X** at its top right, or press
+  **Ctrl+Alt+B**, which shows and hides that right-hand panel.
+- If its chat fills the left side bar, click the Explorer icon at the top of the left bar to go back
+  to your files.
+
+If it opens again, close it again. Do not paste course code into it.
 
 ## 6. Run every command and check from the terminal
 
@@ -84,7 +90,8 @@ java ../Check.java
 run in the folder `practice`.
 
 Do not run a check, or any other file, with a **Run** button (▶) at the top right of the editor, or
-the **Run | Debug** links above `main`. They run the file from another folder, so the check cannot see
+the **Run | Debug** links above `main`, if you see them (they come with an extra extension, Debugger
+for Java, that the course does not need). They run the file from another folder, so the check cannot see
 your work and prints `Not yet:` even when you have done it. `pwd` shows which folder your terminal is
 in; the README says which folder it must be.
 
@@ -113,5 +120,5 @@ Steps 2 to 6 all happen inside `practice`. Day 5 works the same way with its fol
 | `No such file or directory` or `Could not find or load main class` | Run `pwd`. The terminal is in another folder: `cd` into the one the README names. |
 | `cd: practice: No such file or directory` on day 1 | Run `python3 start.py` and `git clone practice.git` first (section 7). |
 | The terminal closed, or you cannot see it | Select **Terminal** > **New Terminal**. It starts in the folder you opened. |
-| A chat panel opens on the right | Close it (section 5). |
+| Gemini's chat is open | Close it (section 5). |
 | Anything else | Ask in the chat, and give the exercise, the step number and the first line of the message you see. |
