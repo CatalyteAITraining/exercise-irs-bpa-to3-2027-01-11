@@ -17,7 +17,7 @@ public class ReturnLoader {
     public static Map<TaxpayerYear, TaxReturn> byTaxpayer(List<TaxReturn> returns) {
         Map<TaxpayerYear, TaxReturn> byTaxpayer = new HashMap<>();
         for (TaxReturn r : returns) {
-            byTaxpayer.put(new TaxpayerYear(r.taxpayerId(), r.taxYear()), r);
+            byTaxpayer.put(new TaxpayerYear(r.getTaxpayerId(), r.getTaxYear()), r);
         }
         return byTaxpayer;
     }
@@ -35,7 +35,7 @@ public class ReturnLoader {
     public static Set<FilingStatus> statusesSeen(List<TaxReturn> returns) {
         Set<FilingStatus> seen = new HashSet<>();
         for (TaxReturn r : returns) {
-            seen.add(r.filingStatus());
+            seen.add(r.getFilingStatus());
         }
         return seen;
     }

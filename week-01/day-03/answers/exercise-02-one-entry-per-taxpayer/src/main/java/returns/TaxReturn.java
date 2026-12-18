@@ -26,15 +26,15 @@ public class TaxReturn {
         this.totalIncome = totalIncome;
     }
 
-    public String returnId() { return returnId; }
-    public String taxpayerId() { return taxpayerId; }
-    public int taxYear() { return taxYear; }
-    public FilingStatus filingStatus() { return filingStatus; }
-    public BigDecimal totalIncome() { return totalIncome; }
+    public String getReturnId() { return returnId; }
+    public String getTaxpayerId() { return taxpayerId; }
+    public int getTaxYear() { return taxYear; }
+    public FilingStatus getFilingStatus() { return filingStatus; }
+    public BigDecimal getTotalIncome() { return totalIncome; }
 
     /** The standard deduction of this return's filing status. */
     public BigDecimal standardDeduction() {
-        return filingStatus.standardDeduction();
+        return filingStatus.getStandardDeduction();
     }
 
     /** Total income less the standard deduction, never below 0.00. */

@@ -29,11 +29,11 @@ public class TaxReturn {
         this.totalIncome = totalIncome;
     }
 
-    public String returnId() { return returnId; }
-    public String taxpayerId() { return taxpayerId; }
-    public int taxYear() { return taxYear; }
-    public String filingStatus() { return filingStatus; }
-    public BigDecimal totalIncome() { return totalIncome; }
+    public String getReturnId() { return returnId; }
+    public String getTaxpayerId() { return taxpayerId; }
+    public int getTaxYear() { return taxYear; }
+    public String getFilingStatus() { return filingStatus; }
+    public BigDecimal getTotalIncome() { return totalIncome; }
 
     /** The standard deduction of this return's filing status. */
     public BigDecimal standardDeduction() {

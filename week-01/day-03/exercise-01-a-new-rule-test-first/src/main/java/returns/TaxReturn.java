@@ -33,11 +33,11 @@ public class TaxReturn {
         this.receivedDate = receivedDate;
     }
 
-    public String returnId() { return returnId; }
-    public String filingStatusCode() { return filingStatusCode; }
-    public BigDecimal totalIncome() { return totalIncome; }
-    public LocalDate dueDate() { return dueDate; }
-    public LocalDate receivedDate() { return receivedDate; }
+    public String getReturnId() { return returnId; }
+    public String getFilingStatusCode() { return filingStatusCode; }
+    public BigDecimal getTotalIncome() { return totalIncome; }
+    public LocalDate getDueDate() { return dueDate; }
+    public LocalDate getReceivedDate() { return receivedDate; }
 
     /** The tax assessed less the payments made; below zero when the return paid too much. */
     public BigDecimal balanceDue() {

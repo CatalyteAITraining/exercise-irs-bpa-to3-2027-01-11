@@ -50,14 +50,15 @@ has not been done. Run `java Check.java` once there before the day.
 | 1 | `returnOwing` sets tax assessed to the balance and payments to 0.00 | `balanceDue()` is `taxAssessed.subtract(paymentsMade)` | The start's `TaxReturn` |
 | 2 | `LargeBalanceSurcharge implements TaxRule`, `amountFor` gives 0.00, no `appliesTo` | The smallest class that builds; the interface's default `appliesTo` gives `true`, so the test fails | Day 3 § 1, line 126: "Add a method that returns `false`, and the first test fails, showing it can catch a wrong answer"; § 5, line 268: "`appliesTo` is a default method" |
 | 3 | `appliesTo` returns `balanceDue().compareTo(THRESHOLD) >= 0` | The rule applies at 5000.00 "or more" | Day 3 § 2, line 163: `return totalIncome.compareTo(THRESHOLD) >= 0;`; § 5, line 311: "The methods are `public` because the interface's are" |
-| 4 and 5 | One test at a time: applies at 5000.00 (step 4, passes at once after step 3, and pins the edge); then amount 75.00 at 5000.00, by `compareTo` (step 5, red) | Items 2 and 3 of the README's test list, one at a time | Day 3 § 2, line 147: "A boundary value is an input at a partition's edge"; line 168: "The 9,250.00 row catches a `>` written for `>=`"; day 2 "Lay out each test as arrange, act, assert", lines 510 and 514: "`0.00` is not `equals` to `0`" |
+| 4 | Step 1's test becomes one `@ParameterizedTest` with a `@CsvSource` row for each `appliesTo` item of the learner's own test list (0.00, 4999.99, 5000.00, 5000.01): passes at once after step 3, and pins the edge | The learner chooses the inputs by partition and edge and writes why in the list (2026-12-16 learning-practices review: a choose-and-justify step, and parameterized tests practiced in Week 1 for Week 5) | Day 3 § 2, line 147: "A boundary value is an input at a partition's edge"; § 3, lines 177 to 200 |
+| 5 | Amount 75.00 at 5000.00, by `compareTo` (red) | The list's last item | Day 3 § 2, line 168: "The 9,250.00 row catches a `>` written for `>=`"; day 2 "Lay out each test as arrange, act, assert", lines 510 and 514: "`0.00` is not `equals` to `0`" | Day 3 § 2, line 147: "A boundary value is an input at a partition's edge"; line 168: "The 9,250.00 row catches a `>` written for `>=`"; day 2 "Lay out each test as arrange, act, assert", lines 510 and 514: "`0.00` is not `equals` to `0`" |
 | 6 | `amountFor` returns `balanceDue().multiply(RATE).setScale(2, RoundingMode.HALF_EVEN)`, `RATE` 0.015 | The rule's rate and rounding | Day 2 "Hold money in BigDecimal", line 171: `raw.setScale(2, RoundingMode.HALF_EVEN)`; line 162: build amounts from a String |
 | 7 | `rules()` adds `new LargeBalanceSurcharge()`; `report` is one loop over `rules` | The rule joins the given two through the `TaxRule` type, and the loop names no rule | Day 3 § 6, lines 337 to 343 (the loop) and line 348: "A fourth rule is one class and one array entry; the loop doesn't change." |
 
 The answer keeps the given `text += ...` form in `report`, so the diff from the start shows only the loop.
 
-Finished early, in `stretch/` (the check never requires it): `LargeBalanceSurchargeTest` as two
-`@ParameterizedTest` methods with `@CsvSource` (day 3 § 3, lines 177 to 200), and `PercentRule`, an abstract
+Finished early, in `stretch/` (the check never requires it): the amount test as a second
+`@ParameterizedTest` too, and `PercentRule`, an abstract
 class with a `final` `amountFor` and abstract `baseFor` and `rate`, which `LowIncomeCredit` and
 `LargeBalanceSurcharge` extend (day 3 § 7, lines 363 to 383). Both stretch steps passed together: `Done:` with
 8 tests of the learner's own.
@@ -109,7 +110,7 @@ from the supplied folder.
 | The start | `Not yet: 4 left.`: the test file not there (step 1), no class `LargeBalanceSurcharge` (step 2), `rules()` without it (step 7), and `report ... returned 8400.00 \| does not apply; it should return 12.34 \| does not apply \| 56.78` (step 7) |
 | After step 1 (the test, no class) | `Not yet: 4 left.`, after `[ERROR] src/test/java/returns/LargeBalanceSurchargeTest.java:[19,25] cannot find symbol`: no class (step 2), "the tests do not build ... step 1's red", and the two step 7 lines |
 | After step 3 (no amount, one test) | `Not yet: 5 left.`: `amountFor ... 5000.00 it gives 0.00`, two wrong versions not caught (`>` at 5000.00; the part above 5000.00), and the two step 7 lines |
-| The answer | `Done: LargeBalanceSurcharge gives the rule's answer on 11 balances due, your 3 test(s) pass on it and catch each of 3 wrong versions of the rule, and RuleReport applies all three rules through one TaxRule array.` |
+| The answer (rerun 2026-12-16 after the parameterized test became core) | `Done: LargeBalanceSurcharge gives the rule's answer on 11 balances due, your 5 test(s) pass on it and catch each of 3 wrong versions of the rule, and RuleReport applies all three rules through one TaxRule array.` |
 | The answer with both stretch steps | `Done:` ... `your 8 test(s) pass on it` ... |
 | After `reset.py`, from a clone tagged `start`, and from one tagged before this exercise | `Not yet: 4 left.` |
 | Run from the course folder, not the exercise folder | `Not yet: run this check in the exercise folder, week-01/day-03/exercise-01-a-new-rule-test-first, ...` |
@@ -147,3 +148,11 @@ from the supplied folder.
 
 Not yet run where the exercise is taught: at least two of these wrong answers on a workstation (step 6 of the
 exercise SOP), with the trainer gap above.
+
+## Stretch steps 3 and 4 (added 2026-12-17, not checked)
+
+- 3: `@ParameterizedTest` with `@ValueSource(strings = {"0.00", "4999.99"})` and an `assertFalse`. One
+  table with both answers (`@CsvSource`) shows the edge in one place; `@ValueSource` reads better when every
+  row has the same answer. Either is fine if the learner can say why.
+- 4: no single answer. Look for a rule that excludes another (for example, one credit or another, never
+  both) and for `appliesTo` reading something the other rule also reads.
