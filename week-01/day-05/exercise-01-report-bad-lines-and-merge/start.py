@@ -31,12 +31,14 @@ NOOR = ("Noor Haddad", "noor.haddad@example.com", "2027-01-14T15:30:00 +0000",
 
 FORM_TEXT = """\
 The pull request for your branch. Write after each colon. The description is one or two lines.
+After why:, say in one sentence why Noor's total sits where you put it.
 Fill in the link only if your shared repository is on GitHub.
 
 base:
 compare:
 title:
 description:
+why:
 
 link:
 """

@@ -631,12 +631,12 @@ public class Check {
         if (!Files.isRegularFile(file)) {
             left.add(Files.exists(work.resolve(".git"))
                     ? "pull-request.txt is missing. In the exercise folder, make a file of that name with the lines base:, "
-                            + "compare:, title: and description:, and write after each colon (step 7)."
+                            + "compare:, title:, description: and why:, and write after each colon (step 7)."
                     : "The pull request is not written yet (step 7).");
             return;
         }
-        List<String> labels = onGitHub() ? List.of("base", "compare", "title", "description", "link")
-                : List.of("base", "compare", "title", "description");
+        List<String> labels = onGitHub() ? List.of("base", "compare", "title", "description", "why", "link")
+                : List.of("base", "compare", "title", "description", "why");
         List<String> text = decode(Files.readAllBytes(file)).lines().toList();
         List<String> blank = labels.stream().filter(l -> value(text, l).isEmpty()).toList();
         if (!blank.isEmpty()) {
@@ -666,6 +666,11 @@ public class Check {
             left.add("pull-request.txt: the description does not name the test that covers your change, BadAmountTest. Say what "
                     + "changed, and name that test (step 7).");
         }
+        String why = value(text, "why");
+        if (!why.isEmpty() && plain(why).split(" ").length < 4) {
+            left.add("pull-request.txt: the why is \"" + why + "\". Say in one sentence why Noor's total sits where you "
+                    + "put it (step 7).");
+        }
         String link = value(text, "link");
         if (onGitHub() && !link.isEmpty() && !link.startsWith("https://")) {
             left.add("pull-request.txt: the link is \"" + link + "\". Copy the pull request's address from the browser; it "
@@ -690,7 +695,7 @@ public class Check {
         return s.toLowerCase().replaceAll("[^\\p{L}\\p{N}]+", " ").strip();
     }
 
-    static final Pattern LABEL = Pattern.compile("^\\s*(base|compare|title|description|link)\\s*:", Pattern.CASE_INSENSITIVE);
+    static final Pattern LABEL = Pattern.compile("^\\s*(base|compare|title|description|why|link)\\s*:", Pattern.CASE_INSENSITIVE);
 
     /** What is written after "label:", on its line or the lines below it, up to the next label. */
     static String value(List<String> text, String label) {
