@@ -12,12 +12,12 @@ public class LowIncomeCredit extends PercentRule {
 
     @Override
     public boolean appliesTo(TaxReturn taxReturn) {
-        return taxReturn.totalIncome().compareTo(INCOME_LIMIT) < 0;
+        return taxReturn.getTotalIncome().compareTo(INCOME_LIMIT) < 0;
     }
 
     @Override
     protected BigDecimal baseFor(TaxReturn taxReturn) {
-        return taxReturn.totalIncome();
+        return taxReturn.getTotalIncome();
     }
 
     @Override

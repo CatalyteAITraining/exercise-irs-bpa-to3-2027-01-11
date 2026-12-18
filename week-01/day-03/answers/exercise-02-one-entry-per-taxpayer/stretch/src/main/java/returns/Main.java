@@ -17,12 +17,12 @@ public class Main {
         if (found == null) {
             System.out.println("TP-0104 for 2026: no entry found");
         } else {
-            System.out.println("TP-0104 for 2026: " + found.returnId() + ", taxable income " + found.taxableIncome());
+            System.out.println("TP-0104 for 2026: " + found.getReturnId() + ", taxable income " + found.taxableIncome());
         }
 
         // Finished early? steps 2 and 3.
         List<TaxReturn> inOrder = ReturnLoader.inArrivalOrder(returns);
-        System.out.println("In arrival order: " + inOrder.size() + " returns, the first " + inOrder.get(0).returnId());
+        System.out.println("In arrival order: " + inOrder.size() + " returns, the first " + inOrder.get(0).getReturnId());
         System.out.println("Statuses seen: " + ReturnLoader.statusesSeen(returns).size());
         inOrder.add(returns.get(0));
     }

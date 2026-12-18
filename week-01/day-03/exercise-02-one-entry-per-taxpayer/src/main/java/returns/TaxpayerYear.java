@@ -14,6 +14,7 @@ public final class TaxpayerYear {
         this.taxYear = taxYear;
     }
 
+    // Read with no get, as a record names them, so step 3's record keeps these two names.
     public String taxpayerId() { return taxpayerId; }
     public int taxYear() { return taxYear; }
 }

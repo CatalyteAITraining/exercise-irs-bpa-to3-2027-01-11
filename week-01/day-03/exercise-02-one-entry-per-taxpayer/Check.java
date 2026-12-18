@@ -31,6 +31,8 @@ public class Check {
 
     static final String P = "returns.";
     static final List<String> left = new ArrayList<>();
+    /** True once prediction.txt holds the count from step 2, so no message tells the count before then. */
+    static boolean countSeen = false;
     /** The test runner's own lines for each failed test, printed after the list. */
     static final List<String> failures = new ArrayList<>();
 
@@ -141,7 +143,9 @@ public class Check {
                     + "step 2, with the given key class (step 2).");
         } else if (!entries.matches("\\d+")) {
             left.add("prediction.txt, \"entries\": \"" + entries + "\" is not a whole number, such as 5 (step 2).");
-        } else if (!entries.equals("7")) {
+        } else if (entries.equals("7")) {
+            countSeen = true;
+        } else {
             left.add("prediction.txt, \"entries\": " + entries + " is not what Main prints at the end of step 2, with the "
                     + "given key class. Step 3's record changes the count; write the count from before it (step 2).");
         }
@@ -184,8 +188,10 @@ public class Check {
             Object otherYear = makeKey.newInstance("TP-0104", 2025);
             Object otherTaxpayer = makeKey.newInstance("TP-0105", 2026);
             if (!a.equals(b)) {
-                left.add("TaxpayerYear: two keys made from TP-0104 and 2026 are not equal, so a map holds them as two "
-                        + "taxpayers. Write TaxpayerYear as a record (step 3).");
+                left.add(countSeen
+                        ? "TaxpayerYear: two keys made from TP-0104 and 2026 are not equal, so a map holds them as two "
+                                + "taxpayers. Write TaxpayerYear as a record (step 3)."
+                        : "TaxpayerYear is not a record yet. Write TaxpayerYear as a record (step 3).");
                 works = false;
             } else if (a.hashCode() != b.hashCode()) {
                 left.add("TaxpayerYear: two equal keys made from TP-0104 and 2026 give different hash codes (" + a.hashCode()
@@ -294,6 +300,11 @@ public class Check {
         }
         if (map.size() != kept.size()) {
             boolean keyFault = map.size() > kept.size() && !keyWorks;
+            if (keyFault && !countSeen) {
+                left.add("ReturnLoader.byTaxpayer on " + which + ": finish step 2 (run Main and fill in "
+                        + "prediction.txt), then make TaxpayerYear a record (step 3).");
+                return false;
+            }
             left.add("ReturnLoader.byTaxpayer holds " + map.size() + " entries for " + which + ", not " + kept.size()
                     + ": " + why + "." + (keyFault
                             ? " The keys of one taxpayer and year are not equal yet: make TaxpayerYear a record (step 3)."
@@ -304,7 +315,7 @@ public class Check {
             String[] parts = want.getKey().split(" ");
             Object key = makeKey.newInstance(parts[0], Integer.parseInt(parts[1]));
             Object found = map.get(key);
-            String foundId = found == null ? null : (String) found.getClass().getMethod("returnId").invoke(found);
+            String foundId = found == null ? null : (String) found.getClass().getMethod("getReturnId").invoke(found);
             if (foundId == null) {
                 left.add("ReturnLoader.byTaxpayer on " + which + ": a lookup with a new key for " + parts[0] + " in "
                         + parts[1] + " finds no entry (step " + (keyWorks ? "2" : "3") + ").");
@@ -316,9 +327,9 @@ public class Check {
                         + "replaces the earlier one, as put does when the key is in the map already (step 2).");
                 return false;
             }
-            Object taxpayer = found.getClass().getMethod("taxpayerId").invoke(found);
-            Object year = found.getClass().getMethod("taxYear").invoke(found);
-            Object income = found.getClass().getMethod("totalIncome").invoke(found);
+            Object taxpayer = found.getClass().getMethod("getTaxpayerId").invoke(found);
+            Object year = found.getClass().getMethod("getTaxYear").invoke(found);
+            Object income = found.getClass().getMethod("getTotalIncome").invoke(found);
             if (!parts[0].equals(taxpayer) || !Integer.valueOf(parts[1]).equals(year)
                     || !(income instanceof BigDecimal b && b.compareTo(new BigDecimal(want.getValue()[1])) == 0)) {
                 left.add("ReturnLoader.byTaxpayer on " + which + ": the entry for " + parts[0] + " in " + parts[1]
@@ -354,16 +365,16 @@ public class Check {
         Method deduction;
         try {
             fromCode = status.getMethod("fromCode", String.class);
-            deduction = status.getMethod("standardDeduction");
+            deduction = status.getMethod("getStandardDeduction");
         } catch (NoSuchMethodException e) {
             left.add("FilingStatus: write public static FilingStatus fromCode(String code) and public BigDecimal "
-                    + "standardDeduction(). The check calls them (step 4).");
+                    + "getStandardDeduction(). The check calls them (step 4).");
             return false;
         }
         if (!Modifier.isStatic(fromCode.getModifiers()) || fromCode.getReturnType() != status
                 || deduction.getReturnType() != BigDecimal.class) {
             left.add("FilingStatus: write public static FilingStatus fromCode(String code) and public BigDecimal "
-                    + "standardDeduction(). The check calls them (step 4).");
+                    + "getStandardDeduction(). The check calls them (step 4).");
             return false;
         }
         int constants = status.getEnumConstants().length;
@@ -393,7 +404,7 @@ public class Check {
             }
             BigDecimal amount = (BigDecimal) deduction.invoke(constant);
             if (amount == null || amount.compareTo(new BigDecimal(d[1])) != 0) {
-                left.add("FilingStatus.fromCode(\"" + d[0] + "\").standardDeduction() gives " + amount + ", not " + d[1]
+                left.add("FilingStatus.fromCode(\"" + d[0] + "\").getStandardDeduction() gives " + amount + ", not " + d[1]
                         + ", the deduction for " + d[0] + " (step 4).");
                 return false;
             }
@@ -434,16 +445,16 @@ public class Check {
         }
         Method getter = null;
         try {
-            getter = taxReturn.getMethod("filingStatus");
+            getter = taxReturn.getMethod("getFilingStatus");
         } catch (NoSuchMethodException e) {
             // reported below
         }
         if (!holdsEnum || getter == null || !getter.getReturnType().getName().equals(P + "FilingStatus")) {
-            String now = getter == null ? "it has no method filingStatus()"
-                    : "its filingStatus() returns " + getter.getReturnType().getSimpleName();
+            String now = getter == null ? "it has no method getFilingStatus()"
+                    : "its getFilingStatus() returns " + getter.getReturnType().getSimpleName();
             left.add("TaxReturn: " + (holdsEnum ? "" : "no field holds a FilingStatus, and ") + now + ". Hold the "
                     + "filing status as a FilingStatus, made once from the code in the constructor, and return it from "
-                    + "filingStatus() (step 4).");
+                    + "getFilingStatus() (step 4).");
             return;
         }
         if (makeReturn == null || !enumWorks) {
@@ -476,7 +487,7 @@ public class Check {
                 return;
             }
             if (got != want) {
-                left.add("TaxReturn.filingStatus() for a return made with the code " + d[0] + " gives " + got + ", not "
+                left.add("TaxReturn.getFilingStatus() for a return made with the code " + d[0] + " gives " + got + ", not "
                         + want + ", the status FilingStatus.fromCode(\"" + d[0] + "\") gives. Keep the status made from "
                         + "the return's own code, and return it (step 4).");
                 return;
@@ -522,7 +533,7 @@ public class Check {
         if (run < 0) {
             printErrors(test.output(), folder);
             left.add("./mvnw test ran no tests: the tests did not build. The [ERROR] lines above name the file and line "
-                    + "(step 5).");
+                    + "(step 6).");
             return;
         }
         testsPassed = run - failed - skipped;
@@ -545,17 +556,17 @@ public class Check {
         }
         if (!skippedGiven.isEmpty()) {
             left.add("./mvnw test skipped " + String.join(", ", skippedGiven) + ". Take away what stops it, such as "
-                    + "@Disabled, so it runs as it was given (step 5).");
+                    + "@Disabled, so it runs as it was given (step 6).");
         }
         if (!missing.isEmpty()) {
             left.add("./mvnw test did not run " + String.join(", ", missing) + ". Get the given tests back with: git restore "
-                    + "src/test/java (step 5).");
+                    + "src/test/java (step 6).");
         }
         if (test.code() != 0 && failedGiven.isEmpty() && skippedGiven.isEmpty() && missing.isEmpty()) {
             test.output().lines().filter(l -> l.startsWith("[ERROR]   ")).distinct().limit(6)
                     .forEach(failures::add);
             left.add("./mvnw test did not end with BUILD SUCCESS: " + failed + " test(s) of your own failed. The lines "
-                    + "below this list say which (step 5).");
+                    + "below this list say which (step 6).");
         }
         if (!failedGiven.isEmpty()) {
             test.output().lines().filter(l -> l.startsWith("[ERROR]   ")).distinct().limit(6)

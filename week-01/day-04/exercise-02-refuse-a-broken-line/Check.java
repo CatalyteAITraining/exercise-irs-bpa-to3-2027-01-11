@@ -22,12 +22,14 @@ import java.util.regex.Pattern;
 /**
  * The exercise's check. Run it in the exercise folder: java Check.java
  *
- * It reads prediction.txt, builds the project with the Maven wrapper, and then calls what you made:
+ * It reads prediction.txt and decisions.txt, builds the project with the Maven wrapper, and then calls what you made:
  * it makes a MalformedLineException and reads its parts, calls ReturnFile.read on a file of good lines
  * you are not shown, on a file that does not exist, on returns.txt and on two broken files you are not
  * shown, and sees whether read leaves the file open. It reads ReturnFile.java for a try-with-resources
  * and the encoding, runs ./mvnw test, and runs your tests again against three wrong versions of
- * fromLine, on each of which one of your tests must fail. It prints "Not yet: N left." and one line
+ * fromLine, on each of which one of your tests must fail. If you wrote ReturnJson and ReturnJsonTest
+ * ("Finished early?", item 2), it calls ReturnJson.of on a return you are not shown, and sees that
+ * ReturnJsonTest ran and passed. It prints "Not yet: N left." and one line
  * for each thing left, or a "Done:" line. You do not need to read this code.
  */
 public class Check {
@@ -83,6 +85,7 @@ public class Check {
             System.exit(1);
         }
         checkPrediction(folder.resolve("prediction.txt"));
+        checkDecisions(folder.resolve("decisions.txt"));
         boolean givenIntact = givenFileIntact(folder.resolve("src/main/resources/returns.txt"));
         Path work = Files.createTempDirectory("check-returns");
         boolean exceptionWorks;
@@ -90,7 +93,10 @@ public class Check {
         try (URLClassLoader loader = new URLClassLoader(new URL[] {folder.resolve("target/classes").toUri().toURL()}, null)) {
             exceptionWorks = checkException(loader);
             readWorks = checkRead(loader, exceptionWorks, givenIntact, folder, work);
+            checkJson(loader);
         }
+        boolean jsonWritten = Files.isRegularFile(folder.resolve("src/main/java/returns/ReturnJson.java"));
+        checkJsonTestSource(folder.resolve("src/test/java/returns/ReturnJsonTest.java"));
         checkSource(folder.resolve("src/main/java/returns/ReturnFile.java"));
         checkTests(folder, exceptionWorks && readWorks);
         deleteTarget(work);
@@ -98,7 +104,9 @@ public class Check {
             System.out.println("Done: ReturnFile.read reads a file you were not shown inside try-with-resources, as "
                     + "UTF-8, and closes it; it refuses line 27 of returns.txt and two broken lines you were not shown "
                     + "with MalformedLineException, which names the field and the value and keeps the "
-                    + "NumberFormatException as its cause; and " + testsPassed + " test(s) passed, yours among them, "
+                    + "NumberFormatException as its cause; "
+                    + (jsonWritten ? "ReturnJson keeps money as plain digits and your JSON test passed; " : "")
+                    + "and " + testsPassed + " test(s) passed, yours among them, "
                     + "each wrong version of fromLine failing one of yours.");
             return;
         }
@@ -144,6 +152,25 @@ public class Check {
         }
     }
 
+    /** Step 5: where the catch is, and one sentence on why. */
+    static void checkDecisions(Path file) throws Exception {
+        if (!Files.isRegularFile(file)) {
+            left.add("decisions.txt is missing. Get it back with: git restore decisions.txt (step 5).");
+            return;
+        }
+        List<String> text = Files.readAllLines(file);
+        String where = value(text, "catch is in");
+        if (where == null || where.isEmpty()) {
+            left.add("decisions.txt, \"catch is in\": write the method where you catch the NumberFormatException "
+                    + "(step 5).");
+        }
+        String why = value(text, "why");
+        if (why == null || why.split("\\s+").length < 6) {
+            left.add("decisions.txt, \"why\": write one sentence, six words or more, on why the catch is there and "
+                    + "not in the other two places (step 5).");
+        }
+    }
+
     /** The text after "label:" on its line, or null when no line starts with the label. */
     static String value(List<String> text, String label) {
         for (String line : text) {
@@ -153,6 +180,96 @@ public class Check {
             }
         }
         return null;
+    }
+
+    // ---- ReturnJson -------------------------------------------------------------------------------
+
+    static final List<String> JSON_PARTS = List.of("id", "name", "status", "income", "balanceDue", "received");
+
+    /** "Finished early?" item 2, when ReturnJson exists: a record of six String parts whose of keeps money as plain digits. */
+    static void checkJson(ClassLoader loader) throws Exception {
+        Class<?> rj;
+        try {
+            rj = loader.loadClass(P + "ReturnJson");
+        } catch (ClassNotFoundException e) {
+            return;   // "Finished early?" item 2 is not started: nothing to check
+        }
+        if (!Modifier.isPublic(rj.getModifiers())) {
+            left.add("ReturnJson is not public. Write public record ReturnJson(...): the check is outside package "
+                    + "returns and can only call a public record (Finished early?, item 2).");
+            return;
+        }
+        if (!rj.isRecord()) {
+            left.add("ReturnJson is a class, not a record. Write it as public record ReturnJson(String id, String name, "
+                    + "String status, String income, String balanceDue, String received) (Finished early?, item 2).");
+            return;
+        }
+        List<String> names = new ArrayList<>();
+        boolean allStrings = true;
+        for (var c : rj.getRecordComponents()) {
+            names.add(c.getName());
+            allStrings &= c.getType() == String.class;
+        }
+        if (!names.equals(JSON_PARTS) || !allStrings) {
+            left.add("ReturnJson's parts are " + names + ". Give it six String parts, in this order: " + JSON_PARTS
+                    + ", so money stays a string (Finished early?, item 2).");
+            return;
+        }
+        Class<?> tr = loader.loadClass(P + "TaxReturn");
+        Method of;
+        try {
+            of = rj.getMethod("of", tr);
+        } catch (NoSuchMethodException e) {
+            of = null;
+        }
+        if (of == null || !Modifier.isStatic(of.getModifiers()) || of.getReturnType() != rj) {
+            left.add("ReturnJson: write public static ReturnJson of(TaxReturn r). The check calls it (Finished early?, item 2).");
+            return;
+        }
+        // A return the README does not show. Its income, 1E+3, is 1000 written as a power of ten:
+        // toPlainString gives 1000, and toString gives it back as 1E+3.
+        Object r;
+        try {
+            r = loader.loadClass(P + "ReturnFile").getMethod("fromLine", String.class)
+                    .invoke(null, "R-4105|Kai Lund|J|1E+3|0.50|2027-04-15");
+        } catch (ReflectiveOperationException e) {
+            return;   // the read's own lines above say what is wrong with fromLine
+        }
+        Object made;
+        try {
+            made = of.invoke(null, r);
+        } catch (InvocationTargetException e) {
+            left.add("ReturnJson.of stopped with " + e.getCause() + " (Finished early?, item 2).");
+            return;
+        }
+        List<String> want = List.of("R-4105", "Kai Lund", "J", "1000", "0.50", "2027-04-15");
+        for (int i = 0; i < JSON_PARTS.size(); i++) {
+            Object got = rj.getMethod(JSON_PARTS.get(i)).invoke(made);
+            if (!want.get(i).equals(got)) {
+                String hint = switch (JSON_PARTS.get(i)) {
+                    case "income", "balanceDue" -> "Write each amount with toPlainString(), which gives plain digits "
+                            + "and never a power of ten";
+                    case "status" -> "Write the status with r.status().name()";
+                    case "received" -> "Write the date with r.received().toString()";
+                    default -> "Copy it from the return";
+                };
+                left.add("ReturnJson.of on a return you were not shown, income 1E+3 (1000): " + JSON_PARTS.get(i) + " is "
+                        + quote(got) + ", not \"" + want.get(i) + "\". " + hint + " (Finished early?, item 2).");
+                return;
+            }
+        }
+    }
+
+    /** "Finished early?" item 2, when ReturnJsonTest.java exists: the JSON test goes through Jackson both ways; checkTests sees that it passed. */
+    static void checkJsonTestSource(Path file) throws Exception {
+        if (!Files.isRegularFile(file)) {
+            return;   // "Finished early?" item 2 is not started: nothing to check
+        }
+        String src = Files.readString(file);
+        if (!src.contains("writeValueAsString") || !src.contains("readValue")) {
+            left.add("ReturnJsonTest.java: write the return with writeValueAsString and read it back with readValue, "
+                    + "so the test goes through Jackson both ways (Finished early?, item 2).");
+        }
     }
 
     static boolean givenFileIntact(Path file) throws Exception {
@@ -209,15 +326,15 @@ public class Check {
         Method field;
         Method value;
         try {
-            field = c.getMethod("field");
-            value = c.getMethod("value");
+            field = c.getMethod("getField");
+            value = c.getMethod("getValue");
         } catch (NoSuchMethodException e) {
             field = null;
             value = null;
         }
         if (make == null || field == null) {
             left.add("MalformedLineException: keep the constructor public MalformedLineException(String field, String "
-                    + "value, Throwable cause) and the methods public String field() and public String value(), as the "
+                    + "value, Throwable cause) and the methods public String getField() and public String getValue(), as the "
                     + "supplied file has them. The check calls them (step 3).");
             return false;
         }
@@ -233,8 +350,8 @@ public class Check {
         Object f = field.invoke(e);
         Object v = value.invoke(e);
         if (!"income".equals(f) || !"48,200.00".equals(v)) {
-            left.add("new MalformedLineException(\"income\", \"48,200.00\", cause) gives field() " + quote(f)
-                    + " and value() " + quote(v) + ", not \"income\" and \"48,200.00\". In the constructor, set "
+            left.add("new MalformedLineException(\"income\", \"48,200.00\", cause) gives getField() " + quote(f)
+                    + " and getValue() " + quote(v) + ", not \"income\" and \"48,200.00\". In the constructor, set "
                     + "this.field = field; and this.value = value; in place of the two lines that set null (step 3).");
             return false;
         }
@@ -408,8 +525,8 @@ public class Check {
                             + "throw new MalformedLineException(field, text, e) there (step 5).");
                     return true;
                 }
-                Object f = mle.getMethod("field").invoke(thrown);
-                Object v = mle.getMethod("value").invoke(thrown);
+                Object f = mle.getMethod("getField").invoke(thrown);
+                Object v = mle.getMethod("getValue").invoke(thrown);
                 if (!b.field().equals(f)) {
                     left.add("ReturnFile.read on " + at + ": MalformedLineException names the field " + quote(f)
                             + ", not \"" + b.field() + "\". Name the field as the record names it: income or balanceDue "
@@ -574,13 +691,26 @@ public class Check {
                 given = c[2];
                 continue;
             }
+            if (c[0].equals(P + "ReturnJsonTest")) {
+                continue;   // "Finished early?" item 2's test: judged on its own below, not against the wrong versions
+            }
             switch (c[2]) {
                 case "skipped" -> ownSkipped.add(name);
                 case "failed" -> ownFailed.add(name);
                 default -> ownPassed.add(name);
             }
         }
-        testsPassed = ownPassed.size() + ("passed".equals(given) ? 1 : 0);
+        testsPassed = ownPassed.size() + ("passed".equals(given) ? 1 : 0)
+                + (int) cases.stream().filter(c -> c[0].equals(P + "ReturnJsonTest") && c[2].equals("passed")).count();
+        boolean jsonRan = cases.stream().anyMatch(c -> c[0].equals(P + "ReturnJsonTest"));
+        boolean jsonPassed = cases.stream().filter(c -> c[0].equals(P + "ReturnJsonTest"))
+                .allMatch(c -> c[2].equals("passed"));
+        if (jsonRan && !jsonPassed) {
+            left.add("./mvnw test: ReturnJsonTest did not pass. The lines below this list say what it expected "
+                    + "(Finished early?, item 2).");
+        } else if (!jsonRan && Files.isRegularFile(folder.resolve("src/test/java/returns/ReturnJsonTest.java"))) {
+            left.add("./mvnw test ran no test in ReturnJsonTest. Give it a method marked @Test (Finished early?, item 2).");
+        }
         if (given == null) {
             left.add("./mvnw test did not run the given test ReturnFileTest." + GIVEN_TEST + ". Get it back with: git "
                     + "restore src/test/java, then add your test beside it (step 4).");
@@ -600,7 +730,7 @@ public class Check {
                     + "fails until step 5 is written; after step 5 it must pass. The lines below this list say what it "
                     + "expected (step 5).");
         }
-        if (given != null && given.equals("failed") || !ownFailed.isEmpty()) {
+        if (given != null && given.equals("failed") || !ownFailed.isEmpty() || jsonRan && !jsonPassed) {
             test.output().lines().filter(l -> l.startsWith("[ERROR]   ")).distinct().limit(6).forEach(failures::add);
         }
         if (ownPassed.isEmpty() && ownSkipped.isEmpty() && ownFailed.isEmpty()) {
@@ -635,18 +765,18 @@ public class Check {
             new Wrong("lets NumberFormatException out",
                     "            if (e.getCause() instanceof NumberFormatException n) {\n"
                             + "                throw n;\n            }\n"
-                            + "            throw new NumberFormatException(e.value());\n",
+                            + "            throw new NumberFormatException(e.getValue());\n",
                     "Your tests all pass when fromLine lets NumberFormatException out for a balance due that is not a "
                             + "number, and never throws MalformedLineException. In your test, call ReturnFile.fromLine on "
                             + "a line whose balance due is not a number, inside assertThrows(MalformedLineException.class, "
                             + "...) (step 4)."),
             new Wrong("names the field \"amount\"",
-                    "            throw " + YOURS + "Copy(e, \"amount\", e.value());\n",
+                    "            throw " + YOURS + "Copy(e, \"amount\", e.getValue());\n",
                     "Your tests all pass when fromLine throws MalformedLineException naming the field \"amount\" for "
                             + "a balance due that is not a number, not balanceDue. After assertThrows, check the field the "
                             + "exception carries with assertEquals (step 4)."),
             new Wrong("names the whole line as the value",
-                    "            throw " + YOURS + "Copy(e, e.field(), line);\n",
+                    "            throw " + YOURS + "Copy(e, e.getField(), line);\n",
                     "Your tests all pass when fromLine throws MalformedLineException carrying the whole line as its "
                             + "value, not the field's text. After assertThrows, check the value the exception carries "
                             + "with assertEquals (step 4)."));
@@ -672,7 +802,7 @@ public class Check {
                 + "        try {\n"
                 + "            return " + YOURS + "(line);\n"
                 + "        } catch (MalformedLineException e) {\n"
-                + "            if (!\"balanceDue\".equals(e.field())) {\n"
+                + "            if (!\"balanceDue\".equals(e.getField())) {\n"
                 + "                throw e;\n            }\n"
                 + w.instead()
                 + "        }\n    }\n\n"

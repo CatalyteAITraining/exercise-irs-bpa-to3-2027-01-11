@@ -4,9 +4,11 @@
 
 **Scenario:** A batch of 20 returns waits for work. The team needs a work queue with the largest balance due first, the late balance due of each filing status, and a count of each status as a control total. One total is a loop now. The course made up every name, amount and date.
 
+**Errors are part of it.** You'll see build errors and wrong orders on the way. Reading what they say is the skill this exercise practices, so read each message before you change anything.
+
 **Where you work:** the folder `week-01/day-04/exercise-01-sort-total-and-group` in the course folder, opened in VS Code with **File** > **Open Folder**. Every path below starts there. Commands go in a VS Code terminal (**Terminal** > **New Terminal**). AI tools: none.
 
-**Start from:** the supplied project: `java Check.java` prints `Not yet: 5 left.` To get the files again, run this in the terminal in the exercise folder: `python3 ../../../reset.py exercise-01-sort-total-and-group`. It removes your changes here.
+**Start from:** the supplied project: `java Check.java` prints `Not yet: 6 left.` To get the files again, run this in the terminal in the exercise folder: `python3 ../../../reset.py week-01/day-04/exercise-01-sort-total-and-group`. It removes your changes here.
 
 **What you have:**
 
@@ -21,9 +23,17 @@
 
 **What you need to know first:**
 
+From COBOL, in one line each:
+
+- A sort by two keys is a sort step with two keys, such as DFSORT's `SORT FIELDS` with the balance descending, then the name ascending. In Java the comparator says the keys, and the sort runs inside the program.
+- `filter` is a record selection, like DFSORT's `INCLUDE COND`: it keeps the records that pass a test.
+- `reduce` is the running total you keep in a WORKING-STORAGE field and ADD to for each record, written as one step with a starting value.
+- `groupingBy` with `counting` is a control break on the filing status that counts each group, except that the records need not be sorted by status first.
+
+In Java:
+
 - `TaxReturn::balanceDue` is a method reference: the same as `r -> r.balanceDue()` (section 4).
-- Use the method reference inside `Comparator.comparing(...)` when `.reversed()` follows it. Once `.reversed()` is chained, Java cannot tell the lambda's type, so `r` becomes an `Object`: `Comparator.comparing(r -> r.balanceDue()).reversed()` stops the build with `cannot find symbol`, `symbol:   method balanceDue()`, `location: variable r of type java.lang.Object`.
-- `Comparator.comparing(TaxReturn::balanceDue)` orders by one key, smallest first. `reversed()` "Returns a comparator that imposes the reverse ordering of this comparator." `thenComparing` breaks ties (section 5).
+- `Comparator.comparing(TaxReturn::balanceDue)` orders by one key, smallest first. `reversed()` "Returns a comparator that imposes the reverse ordering of this comparator." `thenComparing` breaks ties (section 5). `comparing` is a static method of the interface `Comparator`, so you call it on the name `Comparator`. `reversed()` and `thenComparing` are **default methods** of `Comparator`: methods that an interface gives with their code written, so every comparator has them and you call them on a comparator you already have.
 - `returns.stream()` starts a pipeline. `filter` keeps the records a test accepts, `map` turns each into something else, and `reduce` folds what is left into one value. A stream "does not modify its source" (sections 6 and 7).
 - `reduce(BigDecimal.ZERO, BigDecimal::add)` adds `BigDecimal` values. The starting value "must be an identity for the accumulator function" (section 7).
 - `toList()` gathers a stream into a list you cannot change. `Collectors.groupingBy(KEY, Collectors.counting())`, where KEY gives each record's key, gives a map from each key to how many records have it (section 8). A key that no record has gets no entry.
@@ -33,7 +43,7 @@
 
 **Done when:** `java Check.java` prints a line that starts `Done:`.
 
-The check reads your three methods: none may hold a `for` or `while` loop or a `forEach`. It then calls them on the 20 given returns and on 6 returns you are not shown. Keep these names and parameters:
+The check reads `prediction.txt` and your three methods: none may hold a `for` or `while` loop or a `forEach`. It then calls them on the 20 given returns and on 6 returns you are not shown. Keep these names and parameters:
 
 | Method of `ReturnStreams` | What it gives |
 |---|---|
@@ -49,7 +59,7 @@ Terminal:
 java Check.java
 ```
 
-The first run downloads Maven (about a minute). You should see `Not yet: 5 left.` and one line for each thing left.
+The first run downloads Maven (about a minute). You should see `Not yet: 6 left.` and one line for each thing left.
 
 ### Step 1. See what the methods give now
 
@@ -70,15 +80,15 @@ Why: the team works the largest balance due first. Several returns owe the same 
 
 First, in **File:** `prediction.txt`, write after `predicted:` the id you expect first of `R-2001`, `R-2006` and `R-2010`. Any of the three is accepted.
 
-Then, in **File:** `src/main/java/returns/ReturnStreams.java`, in `byBalanceDueThenName`, replace `return List.of();` with one pipeline:
+Then, in **File:** `src/main/java/returns/ReturnStreams.java`, in `byBalanceDueThenName`, replace `return List.of();` with one pipeline that starts from `returns.stream()`, sorts largest balance due first and then by name, A to Z, and ends in a new list.
 
-| Part | What it holds | Why |
-|---|---|---|
-| The source | `returns.stream()` | A stream does not change the list it reads |
-| The order | `.sorted(` a comparator `)`: `Comparator.comparing(TaxReturn::balanceDue)`, then `.reversed()`, then `.thenComparing(TaxReturn::name)` | Largest first; `reversed()` before `thenComparing`, so names stay A to Z |
-| The end | `.toList()`. The method returns the result | A new list |
+<details><summary>Hint</summary>
 
-<details><summary>Stuck? One way to write it</summary>
+`sorted(...)` takes a comparator. Build it from `Comparator.comparing`, `reversed()` and `thenComparing`. Think about which keys `reversed()` reverses when you put it before or after `thenComparing`. `toList()` ends the pipeline.
+
+</details>
+
+<details><summary>Still stuck? One way to write it</summary>
 
 ```java
 return returns.stream()
@@ -96,7 +106,9 @@ Terminal:
 java -cp target/classes returns.Main
 ```
 
-You should see `Work queue: 20 returns. The first 8:`, then `R-2008  4980.75  Parker Doyle` first, and the three that owe 1875.00 as `R-2006` (Casey Nolan), `R-2001` (Morgan Hale), `R-2010` (Skyler Ruiz).
+You should see `Work queue: 20 returns. The first 8:`, then `R-2008  4980.75  Parker Doyle` first. Find the three that owe 1875.00 in the list, and compare their order with your prediction.
+
+If the build stops with `cannot find symbol`, `symbol:   method balanceDue()`, `location: variable r of type java.lang.Object`, read the last line: Java took `r` as an `Object`. That happens when a lambda, `r -> r.balanceDue()`, sits inside `Comparator.comparing(...)` with `.reversed()` after it: Java cannot tell the lambda's type. Write the method reference `TaxReturn::balanceDue` there instead.
 
 Then, in **File:** `prediction.txt`, write the first of the three after `seen:`. Leave `predicted:` as you wrote it: a wrong prediction is fine.
 
@@ -104,16 +116,15 @@ Then, in **File:** `prediction.txt`, write the first of the three after `seen:`.
 
 Why: the loop keeps a running total in a variable. A pipeline says the same as named steps: keep these returns, take each balance, add them up. The total must not change.
 
-File: `src/main/java/returns/ReturnStreams.java`. In `lateTotal`, replace the loop and its `total` variable with one pipeline:
+File: `src/main/java/returns/ReturnStreams.java`. In `lateTotal`, replace the loop and its `total` variable with one pipeline that keeps the returns of `status` received after `GivenReturns.DUE`, takes each balance due, and adds them up. No returns must give 0.
 
-| Part | What it holds | Why |
-|---|---|---|
-| The source | `returns.stream()` | |
-| Two tests | `.filter(r -> r.status() == status)` and a second `.filter` that keeps `r.received().isAfter(GivenReturns.DUE)` | Two small tests, one condition each. Lambdas written in the `filter`, as here, are fine; `Predicate` variables, as in section 4, work too. The check reads only the totals and that there is no loop |
-| The value | `.map(TaxReturn::balanceDue)` | Only the balance is added |
-| The total | `.reduce(BigDecimal.ZERO, BigDecimal::add)`. The method returns the total | Zero is the identity for add, so no returns gives 0 |
+<details><summary>Hint</summary>
 
-<details><summary>Stuck? One way to write it</summary>
+Two `filter` steps, one condition each, then `map` to the balance due, then `reduce` with a starting value. Which starting value gives 0 when nothing is left?
+
+</details>
+
+<details><summary>Still stuck? One way to write it</summary>
 
 ```java
 return returns.stream()
@@ -138,12 +149,15 @@ You should see the same three totals as in step 1: `2330.60`, `10925.75` and `18
 
 Why: a count of each status is a control total. The counts must add up to the 20 returns of the batch, or a return was lost.
 
-File: `src/main/java/returns/ReturnStreams.java`. In `countByStatus`, replace `return Map.of();` with one pipeline:
+File: `src/main/java/returns/ReturnStreams.java`. In `countByStatus`, replace `return Map.of();` with one pipeline that groups the returns by status and counts each group.
 
-| Part | What it holds | Why |
-|---|---|---|
-| The source | `returns.stream()` | |
-| The collector | `.collect(Collectors.groupingBy(TaxReturn::status, Collectors.counting()))`. The method returns the map | The key is the status; the downstream collector counts each group |
+<details><summary>Hint</summary>
+
+`collect` with `Collectors.groupingBy`: its first argument gives each return's key, and a second collector, `Collectors.counting()`, counts each group.
+
+</details>
+
+Then decide one thing, because the check accepts either answer. A batch with no `H` return gives a map with no `H` entry. `Main` prints `H 0` anyway, because it asks the map with `getOrDefault(status, 0L)`. Should `countByStatus` itself hold `H` with `0`, or is it the report's job, as `Main` does it? In `prediction.txt`, after `why:`, write your choice and one sentence on why. Either choice is fine; the reason is what counts.
 
 Terminal:
 
@@ -152,7 +166,7 @@ Terminal:
 java -cp target/classes returns.Main
 ```
 
-You should see `Count by status: S 7, J 8, H 5, 20 of 20 counted`.
+You should see `Count by status: S 7, J 8, H 5, 20 of 20 counted`, and `why:` in `prediction.txt` holds your sentence.
 
 ### Step 5. Run the check
 

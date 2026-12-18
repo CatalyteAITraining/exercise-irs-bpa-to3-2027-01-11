@@ -18,7 +18,7 @@ FOLDER = "exercise-01-clone-build-and-push"
 
 # The commit's id. It depends on the files in history/start and on the names and the date below;
 # Check.java names the same one.
-START_ID = "d515ebf541d0cf461284ac27ed2369ce46f50442"
+START_ID = "f0931200506efaaa1d57f1025c368a1a0594107c"
 AUTHOR = "Course Team"
 EMAIL = "course-team@example.com"
 DATE = "2027-01-11T14:00:00 +0000"
@@ -103,7 +103,7 @@ def main() -> None:
     if CLONE.exists() and (not CLONE.is_dir() or any(CLONE.iterdir())):
         stop("The folder practice is here already, so nothing was changed. If you did not mean to start again,\n"
              "go on with the next step. To start again, run this in the course folder. It removes your work here:\n"
-             f"  python3 reset.py {FOLDER}")
+             f"  python3 reset.py week-01/day-01/{FOLDER}")
     url = sys.argv[1] if len(sys.argv) == 2 else None
     if url:
         try:

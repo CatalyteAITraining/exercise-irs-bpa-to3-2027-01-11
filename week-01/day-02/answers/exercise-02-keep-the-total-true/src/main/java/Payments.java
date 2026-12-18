@@ -14,7 +14,7 @@ public class Payments {
     }
 
     /** @return the sum of the payments recorded */
-    public BigDecimal total() {
+    public BigDecimal getTotal() {
         return total;
     }
 }

@@ -27,7 +27,7 @@ class ReturnFileTest {
         MalformedLineException e = assertThrows(MalformedLineException.class,
                 () -> ReturnFile.fromLine(line));
 
-        assertEquals("balanceDue", e.field());
-        assertEquals("1,250.00", e.value());
+        assertEquals("balanceDue", e.getField());
+        assertEquals("1,250.00", e.getValue());
     }
 }

@@ -46,6 +46,50 @@ check. The session agreed these changes:
 - The stretch reads with `BufferedReader.readLine()`, one line at a time, and reads the saved JSON back
   from the file.
 
+## What changed after the learning-practice review (2026-12-16)
+
+The review against the TO3 learning-practices pilot asked for less hand-holding, one decision with a
+reason, and the day's JSON point in the core. These changed:
+
+- Steps 2 to 5 give a goal, then a collapsed hint, then one way to write it, in place of a table of
+  parts. The scenario no longer names a mainframe abend code (2026-12-17): the library has no IBM source for it.
+- Step 5 asks where to catch (`Main`, `read` or `fromLine`) and one sentence on why, in a new
+  `decisions.txt`. The check needs a method after `catch is in:` and six words or more after `why:`;
+  it does not judge the place, since only a catch where the field is known passes the rest.
+- New step 6: a record `ReturnJson` of six `String` parts with `of(TaxReturn)`, and `ReturnJsonTest`,
+  which writes R-3001 with Jackson, finds `"balanceDue":"0.00"` and reads it back equal. The check
+  calls `of` on a return you are not shown whose income is `1E+3`: `toString()` gives `1E+3` and is
+  refused, `toPlainString()` gives `1000`. "Finished early?" item 2 now builds on step 6's record.
+- The supplied start now prints `Not yet: 10 left.` The answer set below was recorded on 2026-12-15,
+  before these steps; each of its wrong cases still gives the lines shown, and each right case's
+  `Done:` line now also says that `ReturnJson` keeps money as plain digits, with one more test passed.
+- Checked 2026-12-16: the answer's `commands.sh` prints `Done:` ("3 test(s) passed"), and `ReturnJson`
+  with `income().toString()` gives `Not yet: 1 left.`: ReturnJson.of on a return you were not shown,
+  income 1E+3 (1000): income is "1E+3", not "1000". Write each amount with toPlainString(), which gives
+  plain digits and never a power of ten (step 6).
+
+## What changed after the Week 1 exercises review (2026-12-18)
+
+- The JSON step (step 6) is now "Finished early?" item 2: the afternoon held try-with-resources, an
+  exception of your own, a test first, a choice of where to catch, and JSON. The old item 2 (the JSON
+  file) is item 3 and builds on it; the research item is item 4. Step 7 is now step 6. The core
+  answer no longer holds `ReturnJson` and `ReturnJsonTest`; they are in `stretch/`.
+- `Check.java` checks `ReturnJson` and `ReturnJsonTest` only when the learner has written them, so
+  the supplied start prints `Not yet: 8 left.` and the core gives `Done:` with no JSON. Checked
+  2026-12-18 on the course team's Linux machine: the start prints `Not yet: 8 left.`; `commands.sh`
+  ends `Done: ... and 2 test(s) passed ...`; the answer with the stretch over it ends `Done: ...
+  ReturnJson keeps money as plain digits and your JSON test passed; and 4 test(s) passed ...`.
+- Step 5 no longer says that only one place knows both the field and the text, which gave the
+  choice away. It asks what each place has in hand when the exception reaches it, and says to open
+  the hint only after writing `decisions.txt`. "Afterwards, together" question 3 no longer asks which
+  other place could name the field; it compares two learners' choices.
+- "What you need to know first" defines superclass and subtype, and opens with four one-line COBOL
+  bridges: OPEN and CLOSE, an `IS NUMERIC` edit, an abend, a test deck.
+- The reset line gives the whole path, `week-01/day-04/exercise-02-refuse-a-broken-line`, for
+  Day 1's `reset.py`, which finds a folder by its day's path.
+
+The 2026-12-16 notes below describe step 6 as it was then.
+
 ## What the starting files do
 
 - `TaxReturn` and `FilingStatus` are the reading's anchor, made `public` in package `returns`. The
@@ -53,8 +97,8 @@ check. The session agreed these changes:
   `IllegalArgumentException`.
 - `ReturnFile.read` returns `List.of()`. `ReturnFile.fromLine` is section 17's `fromLine`, which
   "trusts every line" (line 711). The imports `read` needs are already in the file.
-- `MalformedLineException`: the class with no `extends`, its two `private final` fields, `field()` and
-  `value()`, and the constructor `public MalformedLineException(String field, String value, Throwable
+- `MalformedLineException`: the class with no `extends`, its two `private final` fields, `getField()` and
+  `getValue()`, and the constructor `public MalformedLineException(String field, String value, Throwable
   cause)` whose body sets both fields to `null` (a `final` field must be set, so the start builds).
 - `returns.txt`: 50 lines, `R-3001` to `R-3050`, made by a seeded script; line 27, `R-3027`, has the
   income `52,400.00`, a comma a mainframe's edited amount could carry. No line is negative or short.
@@ -88,7 +132,7 @@ without `java.lang.`).
 | `MalformedLineException extends RuntimeException`; the constructor `super(field + " is not a number: " + value, cause)`, then the two fields | The log's reader needs which field and which value; fields let a test read them without parsing the message; the cause keeps what `new BigDecimal` said | § 12, line 447: "the log's reader needs which return, which rule, and what value broke it"; line 490: "The fields let a caller or test read the parts without parsing the message."; § 13, line 521: wrap "keeping the original as its *cause*", and lines 526 to 527, `super(message, cause)` |
 | Unchecked | The code that parses the line cannot repair it; and a checked one cannot leave the lambda in `lines.map(...)` (seen: `incompatible thrown types returns.MalformedLineException in functional expression`) | § 11, line 441: "A broken rule can't be fixed by the code that ran the check, so today's rule exception is unchecked"; The trade-off, line 786: "A checked exception that can be thrown in the body of the lambda expression may cause a compile-time error" |
 | The test before `amount`, and seen to fail | Test first: the failure shows the test can see the fault | Day 3, section 1, line 90: "write a test for the next behavior and see it fail before the code for it exists" |
-| The test: `assertThrows(MalformedLineException.class, () -> ReturnFile.fromLine(line))`, then `assertEquals` on `field()` and `value()` | `assertThrows` passes on the type alone; the two asserts pin the parts | § 15, lines 603 and 605: "Today's tests check that the right exception is thrown, carrying the right parts."; "The user guide's example checks the returned exception with `assertEquals`" |
+| The test: `assertThrows(MalformedLineException.class, () -> ReturnFile.fromLine(line))`, then `assertEquals` on `getField()` and `getValue()` | `assertThrows` passes on the type alone; the two asserts pin the parts | § 15, lines 603 and 605: "Today's tests check that the right exception is thrown, carrying the right parts."; "The user guide's example checks the returned exception with `assertEquals`" |
 | `amount(field, text)`: catch `NumberFormatException e`, throw `MalformedLineException(field, text, e)` | Catch where the code knows the field's name and text, the narrowest type; pass the caught exception as the cause | § 13, line 498: "catch the most specific exception class possible" |
 
 The test's line breaks `balanceDue`, not `income`, so the test covers the field line 27 does not. The
@@ -120,7 +164,7 @@ answer's balance due is `1,250.00`; any text `new BigDecimal` refuses is right.
 | Step 2: the file closed | `checkRead`, `leftOpen`: after `read` returns, and after a broken line stops it, no entry of `/proc/self/fd` points to the file |
 | Step 2: a missing file gives `IOException` | `checkRead`: `read` on a file that does not exist; a list returned, and another exception type, each get their own line |
 | Step 2: try-with-resources, the encoding named | `checkSource`: `ReturnFile.java`, comments taken out, holds `try (`; with none, `Files.readAllLines`, an opened stream, and nothing each get their own line. It mentions `UTF_8` or `"UTF-8"`; with neither, another `StandardCharsets` constant and no encoding each get their own line |
-| Step 3: unchecked; the constructor and the two methods; the parts and the cause kept; the message | `checkException`: extends `RuntimeException` (no exception yet, and a checked one, each get their own line); a public constructor `(String, String, T)` that takes a `NumberFormatException`, `field()`, `value()`; `("income", "48,200.00", cause)` gives both parts back and `getCause()` is that cause; the message holds both |
+| Step 3: unchecked; the constructor and the two methods; the parts and the cause kept; the message | `checkException`: extends `RuntimeException` (no exception yet, and a checked one, each get their own line); a public constructor `(String, String, T)` that takes a `NumberFormatException`, `getField()`, `getValue()`; `("income", "48,200.00", cause)` gives both parts back and `getCause()` is that cause; the message holds both |
 | Step 5: each broken amount refused with its field, its value and the cause | `checkRead`: `returns.txt` (line 27, `income`, `52,400.00`), 3 lines not shown (line 2, `balanceDue`, `3400.5O`, a letter O), 2 lines not shown (line 1, `income`, blank). A list returned (skipped or let through), an exception that is not a `MalformedLineException` or a subtype, a wrong field, a wrong value, a cause that is not the `NumberFormatException`: each its own line |
 | Step 4: the given test and the learner's tests run and pass | `checkTests`: Surefire reports; the given test missing, skipped or failed; the learner's tests skipped or failed (the line says step 4's test fails until step 5 is written); no test of the learner's own |
 | Step 4: the test pins the type, the field and the value | `runAgainst`: the project copied; in `ReturnFile.java`, the learner's `fromLine` renamed `fromLineBeforeTheCheck` and a `fromLine` added that calls it and changes one thing for a broken balance due: lets the `NumberFormatException` cause out; names the field `amount`; carries the whole line as the value. The last two keep the learner's exception type and cause, made with the learner's three-part constructor. A good line and a broken income go through as the learner's code gives them, and every other method of the learner's stays, so each of the learner's tests builds. On each, one of the learner's own tests that passed on the learner's code must fail; the given test does not count. As only the refusal of a broken balance due changes, a test that fails is one that tests that refusal |
@@ -138,7 +182,7 @@ Each case is a fresh copy of the exercise folder with the change named, run with
 | The answer | `Done: ReturnFile.read reads a file you were not shown inside try-with-resources, as UTF-8, and closes it; it refuses line 27 of returns.txt and two broken lines you were not shown with MalformedLineException, which names the field and the value and keeps the NumberFormatException as its cause; and 2 test(s) passed, yours among them, each wrong version of fromLine failing one of yours.` |
 | Reader skips a broken line (a filter that drops each line fromLine throws on) | `Not yet: 1 left.`: ReturnFile.read gives 49 returns for src/main/resources/returns.txt (line 27, R-3027: the income "52,400.00", not a number), and no exception: the broken line was let through or skipped. Refuse it with MalformedLineException (step 5). |
 | amount throws a plain IllegalArgumentException with the same message | `Not yet: 2 left.`: ReturnFile.read on src/main/resources/returns.txt (line 27, R-3027: the income "52,400.00", not a number) stopped with java.lang.IllegalArgumentException, not MalformedLineException. Your own exception carries the field and the value: throw new MalformedLineException(field, text, e) there (step 5).; ./mvnw test: your test ReturnFileTest.fromLine_refusesABalanceDueThatIsNotANumber failed on your own code. Step 4's test fails until step 5 is written; after step 5 it must pass. The lines below this list say what it expected (step 5). |
-| The constructor left setting null (step 3 not finished, the rest done) | `Not yet: 2 left.`: new MalformedLineException("income", "48,200.00", cause) gives field() null and value() null, not "income" and "48,200.00". In the constructor, set this.field = field; and this.value = value; in place of the two lines that set null (step 3).; ./mvnw test: your test ReturnFileTest.fromLine_refusesABalanceDueThatIsNotANumber failed on your own code. Step 4's test fails until step 5 is written; after step 5 it must pass. The lines below this list say what it expected (step 5). |
+| The constructor left setting null (step 3 not finished, the rest done) | `Not yet: 2 left.`: new MalformedLineException("income", "48,200.00", cause) gives getField() null and getValue() null, not "income" and "48,200.00". In the constructor, set this.field = field; and this.value = value; in place of the two lines that set null (step 3).; ./mvnw test: your test ReturnFileTest.fromLine_refusesABalanceDueThatIsNotANumber failed on your own code. Step 4's test fails until step 5 is written; after step 5 it must pass. The lines below this list say what it expected (step 5). |
 | The constructor passes only the message to super, no cause | `Not yet: 1 left.`: new MalformedLineException("income", "48,200.00", cause).getCause() is null. Pass the cause to super(...) after the message: super(message, cause), as section 13's BatchFailedException does (step 3). |
 | amount passes null as the cause | `Not yet: 1 left.`: ReturnFile.read on src/main/resources/returns.txt (line 27, R-3027: the income "52,400.00", not a number): MalformedLineException's getCause() is null, not the NumberFormatException that new BigDecimal threw. In the catch, pass e as the third part: throw new MalformedLineException(field, text, e) (step 5). |
 | amount passes value and field the other way round | `Not yet: 2 left.`: ReturnFile.read on src/main/resources/returns.txt (line 27, R-3027: the income "52,400.00", not a number): MalformedLineException names the field "52,400.00", not "income". Name the field as the record names it: income or balanceDue (step 5).; ./mvnw test: your test ReturnFileTest.fromLine_refusesABalanceDueThatIsNotANumber failed on your own code. Step 4's test fails until step 5 is written; after step 5 it must pass. The lines below this list say what it expected (step 5). |

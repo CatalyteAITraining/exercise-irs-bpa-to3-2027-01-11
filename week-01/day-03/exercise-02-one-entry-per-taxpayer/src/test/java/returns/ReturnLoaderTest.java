@@ -22,6 +22,6 @@ class ReturnLoaderTest {
         TaxReturn found = byTaxpayer.get(new TaxpayerYear("TP-0104", 2026));
 
         assertNotNull(found, "a lookup with a new key for TP-0104, 2026 found no entry");
-        assertEquals("R-2007", found.returnId());
+        assertEquals("R-2007", found.getReturnId());
     }
 }
