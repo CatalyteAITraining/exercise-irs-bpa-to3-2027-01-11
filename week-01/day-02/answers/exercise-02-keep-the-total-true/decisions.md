@@ -73,10 +73,18 @@ Finished early, also in the answer (the check never requires it): the constructo
 id and a status other than `S`, `J` or `H` ("Refuse an invalid object in the constructor").
 
 `placement.txt`: `balance: BalanceCalculator.amountOwed`, `refund: BalanceCalculator.refund`,
-`penalty: BalanceCalculator.penalty`, `later payment counted: yes` (`amountOwed` reads the `Payments` total
-on each call, so a payment recorded later is counted; `other-split/`'s `Balance` works out its difference
-when it is made, so its answer is `no`). The starting project has no `Payments` class and `report` gets a
+`penalty: BalanceCalculator.penalty`. The starting project has no `Payments` class and `report` gets a
 `BigDecimal[]`: adding `Payments` is this answer's decision, not the reading's sketch pasted in.
+
+## The later payment, now a debrief question (2026-12-18)
+
+Step 5 used to ask, as a checked `yes` or `no` in `placement.txt`, whether a payment that arrives after the
+balance rule's object is made is counted. That asks about an object's state over time, which the day has not
+taught, so it is now question 4 of "Afterwards, together", and the check no longer reads it. The answer, to
+show with the two splits side by side: `BalanceCalculator` reads the `Payments` total on each call, so a payment
+recorded later is counted; `other-split/`'s `Balance` works out its difference when it is made, so it is not.
+Neither is wrong; the point is that the choice decides it. The deck's notes for exercise 2 still mention the
+yes or no answer and need the same change.
 
 ## What else the check accepts
 
@@ -91,7 +99,6 @@ when it is made, so its answer is `no`). The starting project has no `Payments` 
 - `Class.method()` with the brackets in `placement.txt`; a method with any parameters and return type,
   `static` or called on an object (the check looks for a declared method of that name, called from `ReturnReport`). All-static
   `BalanceCalculator` methods passed, as did `other-split/`'s object `Balance` with a static `LatePenalty.of`.
-- `yes` or `no` on `later payment counted`, in any capitals: the check reads only that it is one of the two.
 - The learner's own test in any class and file under `src/test/java`, the given `ReturnReportTest` included,
   with any name; more than one; any assertion whose name starts `assert`; a test that passes beside
   one that is skipped. The penalty method called as `calculator.penalty(...)` or `LatePenalty.of(...)`.
@@ -110,7 +117,6 @@ when it is made, so its answer is `no`). The starting project has no `Payments` 
 | Step 5: each rule in a class outside the report routine | `checkPlacement`: `Class.method`, the class built, a method (not a field) declared, three different methods, each called from `ReturnReport`, the class not a given one |
 | Step 6: a test of the learner's own ran and passed | `checkOwnTest`: every Surefire report under `target/surefire-reports`; a test case other than the given one, with no `skipped`, `failure` or `error`. None at all, one only skipped (`@Disabled`), and one failed each get their own line |
 | Step 6: it calls the penalty method and checks the amount | `checkOwnTest`: the source file of a passing test class of the learner's own, comments and strings left out, holds a call to the method `placement.txt` names for the penalty and a call whose name starts `assert` |
-| Step 5: `later payment counted`, `yes` or `no` | `checkPlacement`: blank, and a word off the list, each get their own line; both words pass |
 | The wrapper is there | `main`: names a missing `mvnw` or `.mvn/wrapper/maven-wrapper.properties` before it builds |
 
 The check deletes `target/` before it builds, so it reads only what this build makes.
@@ -127,7 +133,7 @@ learner's own test, joined the core; the other rows are as before.
 
 | Case | What the check printed |
 |---|---|
-| The start † | `Not yet: 11 left.`: three `numbers.txt` lines, the five fields not private, the constructor making the six invalid returns, `syn0042()`'s stale total, four `placement.txt` lines, and "src/test/java: ./mvnw test ran no test of your own beside the given one ... (step 6)." |
+| The start † | `Not yet: 10 left.`: three `numbers.txt` lines, the five fields not private, the constructor making the six invalid returns, `syn0042()`'s stale total, three `placement.txt` lines, and "src/test/java: ./mvnw test ran no test of your own beside the given one ... (step 6)." |
 | The answer † | `Done:` ... `all 10 returns, and 2 test(s) passed, the given refund test among them.` |
 | After `reset.py` | `Not yet: 9 left.` again (before step 6 joined the core; not rerun) |
 | Fields private, nothing else changed | `Not yet: the project does not build.` and the 13 errors above |
@@ -167,9 +173,6 @@ learner's own test, joined the core; the other rows are as before.
 | `other-split/`, with its `LatePenaltyTest` (right) † | `Done:` ... `2 test(s) passed` |
 | The core only, no stretch (right) | `Done:` ... `1 test(s) passed` (before step 6 joined the core; the core now has two tests) |
 | Every `BalanceCalculator` method `static`, called on the class (right) | `Done:` |
-| `later payment counted: no` (right) | `Done:` |
-| `later payment counted: maybe` | 1 left: `"maybe" is not one of yes, no (step 5).` |
-| `later payment counted:` left blank | 1 left: `type yes or no after the colon (step 5).` |
 
 **Known limit of step 6.** The check does not run the learner's test against a wrong penalty rule, so it cannot
 tell a test that would catch a wrong rule from one that asserts only what the rule happens to give: the rule

@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
  * The exercise's check. Run it in the exercise folder: java Check.java
  *
  * It builds the project with the Maven wrapper and then runs what you made. It reads numbers.txt and
- * placement.txt (the yes or no answer only for being one of the two), looks at TaxReturn's fields, asks TaxReturn and SampleReturns.syn0042() for their
+ * placement.txt, looks at TaxReturn's fields, asks TaxReturn and SampleReturns.syn0042() for their
  * totals, compares what ReturnReport.report returns with what the given routine returned for ten
  * made-up returns (most of them not shown in the README), checks that each rule in placement.txt is a
  * method of its own that ReturnReport.java calls, and runs the project's tests with ./mvnw test, where
@@ -452,12 +452,6 @@ public class Check {
                     + p.methodName() + ". Make report in src/main/java/ReturnReport.java call it for the " + p.rule()
                     + " amount, in place of the rule's own lines (step 4).");
             }
-        }
-        String later = value(text, "later payment counted");
-        if (later == null || later.isEmpty()) {
-            left.add("placement.txt, \"later payment counted\": type yes or no after the colon (step 5).");
-        } else if (!later.equalsIgnoreCase("yes") && !later.equalsIgnoreCase("no")) {
-            left.add("placement.txt, \"later payment counted\": \"" + later + "\" is not one of yes, no (step 5).");
         }
     }
 
