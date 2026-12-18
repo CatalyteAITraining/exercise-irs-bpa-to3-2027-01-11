@@ -22,6 +22,10 @@ did in another exercise.
 
 ## Where you work
 
+[WORKSTATION.md](WORKSTATION.md) is a short guide to the workstation: opening the course folder,
+getting each day's files, reading a README, running checks, and the usual surprises. Keep it open in
+week 1.
+
 - **VS Code on the Google Cloud Workstation:** open the course folder, or one exercise's folder, with
   **File** > **Open Folder**. Type each command in a VS Code terminal (**Terminal** > **New Terminal**).
   The terminal starts in the folder you opened: `pwd` prints which one it is in.

@@ -146,6 +146,8 @@ Terminal, in `practice`:
 java ../Check.java
 ```
 
+Type it in the terminal. Do not use a **Run** button (▶) or the **Run | Debug** links in the editor: they run the check from another folder, where it cannot see your work and prints `Not yet:`.
+
 `..` means the folder above this one. You should see, after some seconds, a line that starts `Done:`. If you see `Not yet:`, each line below it says what is left and which step fixes it. `Almost:` means that the check could not see your push: do what the line below it says.
 
 <details><summary>What the check looks at</summary>
@@ -162,6 +164,7 @@ It changes nothing, and looks at what you pushed:
 
 ### If you are stuck
 
+- **`cd: practice: No such file or directory`.** You have not made your clone yet. Do step 1 from `python3 start.py`.
 - **`No such file or directory` or `file not found`.** Look at two things, in this order:
   1. The folder. Run `pwd`.
      - In step 1, before `cd`, it must end in `irs-bpa-to3-2027-01-11-exercises`. If not, open the course folder with **File** > **Open Folder...**, open a new terminal, and start step 1 again.
