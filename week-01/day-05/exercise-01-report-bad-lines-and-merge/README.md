@@ -338,7 +338,8 @@ Work in `work`, on the same branch.
    4. Run `git add returns.txt`, then both diffs again. You should see nothing in the first and `returns.txt` in the second.
    5. Commit it: `git commit -m "Add a short line to the sample file"`. Then run `git push`.
 
-Run the check only when everything is committed and pushed. It prints one more line for the new rule.
+   Run the check only when everything is committed and pushed. It prints one more line for the new rule.
+
 3. Research, nothing to run: how does `git rebase` differ from `git merge`? Why do teams avoid rebasing a branch they have already pushed? Write two sentences for yourself.
 4. Run `git log --oneline --graph --all`. Which commit has two parents? Which commit does `origin/main` point at, and which does `origin/report-bad-lines`?
 
