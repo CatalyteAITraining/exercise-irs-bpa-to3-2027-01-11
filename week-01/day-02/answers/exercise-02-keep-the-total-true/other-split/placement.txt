@@ -1,8 +1,7 @@
-# Step 4. For each rule, write the class and the method that now hold it, as Class.method,
+# Step 5. For each rule, write the class and the method that now hold it, as Class.method,
 # such as Penalties.lateCharge, after the colon. One class may hold more than one rule.
 balance: Balance.owed
 refund: Balance.refund
 penalty: LatePenalty.of
-# If another payment arrives after your balance rule's object is made, does its next balance
-# include it? Write yes or no. With no object, answer for the method's next call.
-later payment counted: no
+# Why did you put the penalty rule in that class? One sentence; any reason is accepted.
+why: the penalty rule will change on its own, so it has a class of its own that a test can call alone

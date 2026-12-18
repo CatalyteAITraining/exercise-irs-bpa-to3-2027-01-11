@@ -32,12 +32,12 @@ public class TaxReturn {
     }
 
     /** @return the filer's identifier */
-    public String filerId() {
+    public String getFilerId() {
         return filerId;
     }
 
     /** @return the filing status code */
-    public String filingStatus() {
+    public String getFilingStatus() {
         return filingStatus;
     }
 
@@ -62,12 +62,12 @@ public class TaxReturn {
     }
 
     /** @return the income total, always the sum of the lines */
-    public BigDecimal incomeTotal() {
+    public BigDecimal getIncomeTotal() {
         return incomeTotal;
     }
 
     /** @return a copy of the income lines, never the array itself */
-    public BigDecimal[] incomeLines() {
+    public BigDecimal[] getIncomeLines() {
         return Arrays.copyOf(incomeLines, lineCount);
     }
 }
