@@ -40,9 +40,23 @@ def find(given: str) -> str:
               "exercise again, give the exercise's folder, which also removes the repositories made in it.\n"
               "Usage: python3 reset.py <folder>, one of:\n  " + "\n  ".join(places))
         sys.exit(1)
-    # A name alone, when only one day has a folder of that name.
+    # A name alone. Typed inside an exercise, it may name only that exercise: a name such as practice
+    # there means the exercise's own folder, so it must not reach into another day. From the course
+    # folder, a week or a day, it works when only one day has a folder of that name.
     named = [p for p in places if p.rsplit("/", 1)[-1] == given]
-    if len(named) == 1:
+    try:
+        here = pathlib.Path.cwd().resolve().relative_to(KIT).parts
+    except ValueError:
+        here = ()
+    if len(here) > 2:
+        own = "/".join(here[:3])
+        if own in named:
+            return own
+        if named:
+            print(f"{given} is not a folder of this exercise, so nothing was changed. To reset a day's folder, "
+                  f"give its path from the course folder, for example:\n  python3 {KIT / 'reset.py'} {named[0]}")
+            sys.exit(1)
+    elif len(named) == 1:
         return named[0]
     if named:
         print(f"More than one day has a folder named {given}, so nothing was changed:\n  "
