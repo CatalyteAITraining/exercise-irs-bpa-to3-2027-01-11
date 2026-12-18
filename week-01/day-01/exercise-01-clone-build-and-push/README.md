@@ -165,7 +165,7 @@ It changes nothing, and looks at what you pushed:
 ### If you are stuck
 
 - **`cd: practice: No such file or directory`.** You have not made your clone yet. Do step 1 from `python3 start.py`.
-- **`No such file or directory` or `file not found`.** Look at two things, in this order:
+- **`No such file or directory`, `file not found`, or `Could not find or load main class ...Check.java`.** Look at two things, in this order:
   1. The folder. Run `pwd`.
      - In step 1, before `cd`, it must end in `irs-bpa-to3-2027-01-11-exercises`. If not, open the course folder with **File** > **Open Folder...**, open a new terminal, and start step 1 again.
      - In steps 2 to 6, it must end in `exercise-01-clone-build-and-push/practice`. If it ends in `day-01/practice`, you are in the slides' practice folder: open the clone inside the exercise folder as step 1 says. Otherwise, go to the window that has the clone open, and open a new terminal there.
