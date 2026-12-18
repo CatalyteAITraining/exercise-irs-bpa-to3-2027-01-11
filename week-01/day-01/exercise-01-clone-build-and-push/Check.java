@@ -28,7 +28,7 @@ public class Check {
     static final String START_ID = "f0931200506efaaa1d57f1025c368a1a0594107c";
     static final String START = START_ID.substring(0, 7);
     static final String FOLDER = "exercise-01-clone-build-and-push";
-    static final String RESET = "To start the exercise again, run this in the course folder: python3 reset.py " + FOLDER;
+    static final String RESET = "To start the exercise again, run this in the course folder: python3 reset.py week-01/day-01/" + FOLDER;
     static final String NOTES = "notes.txt";
     static final String PROGRAM = "src/main/java/ShowReturn.java";
     static final String LINE = "Return SYN-0042: tax 6584.25, payments 5350.00";

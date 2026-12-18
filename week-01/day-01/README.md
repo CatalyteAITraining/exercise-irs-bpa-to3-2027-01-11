@@ -2,7 +2,7 @@
 
 One exercise, at the end of the afternoon's session. Do this morning's "Set up once" in the course folder's [README.md](../../README.md) first. Open the course folder in VS Code and follow the exercise's `README.md`. The return in it is made up.
 
-Two folders here are for the "Your turn" slides during the day, not for the exercise: [practice/](practice/) holds `ReturnLine.java` to compile and run, and [practice-project/](practice-project/) is a small Maven project with one test, for the editor and `./mvnw test`. To put either back as it was, run `python3 reset.py practice` or `python3 reset.py practice-project` in the course folder.
+Two folders here are for the "Your turn" slides during the day, not for the exercise: [practice/](practice/) holds `ReturnLine.java` to compile and run, and [practice-project/](practice-project/) is a small Maven project with one test, for the editor and `./mvnw test`. To put either back as it was, run `python3 reset.py week-01/day-01/practice` or `python3 reset.py week-01/day-01/practice-project` in the course folder. Give the whole path: other days have folders with these names too.
 
 | Session | Exercise | What you do | Done when |
 |---|---|---|---|

@@ -134,10 +134,12 @@ when the copy is made, and it keeps a copy you saved there earlier. If `git pull
 To discard your work in one exercise, run its reset from the course folder:
 
 ```sh
-python3 reset.py <exercise folder>
+python3 reset.py <folder>
 ```
 
-In place of `<exercise folder>`, type the folder's name, without `<` or `>`.
+In place of `<folder>`, type the folder's path from the course folder, without `<` or `>`. For
+example: `python3 reset.py week-01/day-01/practice`. The path matters because several days have a
+folder named `practice` or `practice-project`. An exercise's README gives you its whole line.
 
 Reset puts that folder back as it was supplied: your edits in it are removed, and its starting files
 are made again. It also removes every repository made inside the folder, with all that you committed and

@@ -103,7 +103,7 @@ def main() -> None:
     if CLONE.exists() and (not CLONE.is_dir() or any(CLONE.iterdir())):
         stop("The folder practice is here already, so nothing was changed. If you did not mean to start again,\n"
              "go on with the next step. To start again, run this in the course folder. It removes your work here:\n"
-             f"  python3 reset.py {FOLDER}")
+             f"  python3 reset.py week-01/day-01/{FOLDER}")
     url = sys.argv[1] if len(sys.argv) == 2 else None
     if url:
         try:

@@ -182,7 +182,7 @@ It changes nothing, and looks at what you pushed:
 - **You want to start again.** Close the window that has `practice` open. In a new terminal in the first window, run the command below. It removes your clone, `practice`, and also `practice.git`, the stand-in for GitHub, with all that you pushed to it. First copy what you want to keep to a folder outside the exercise folder. The command also runs `start.py` for you. Then do step 1 again, without `python3 start.py`.
 
   ```sh
-  python3 reset.py exercise-01-clone-build-and-push
+  python3 reset.py week-01/day-01/exercise-01-clone-build-and-push
   ```
 
 ### If your practice repository is on GitHub
