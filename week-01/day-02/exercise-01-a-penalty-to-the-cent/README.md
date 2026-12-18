@@ -30,7 +30,7 @@ The course made up every name, line and amount.
 - `java Check.java` compiles and runs one Java source file in one command, with no `javac` step. `java src/main/java/PenaltyByDouble.java` in step 1 works the same way. A project of several files is still compiled first, as on Monday.
 - A switch expression is a `switch` that gives back a value. In COBOL terms, it does the job of EVALUATE, and its `default` is WHEN OTHER.
 - An instance field is a variable each object has its own copy of. In COBOL terms, a class is like a copybook layout, and each object is one record made from it, with its own copy of every field.
-- `==` compares references, and `equals` compares content. In COBOL terms, `IF CODE-A = CODE-B` on two PIC X fields compares the characters, which is what `equals` does; COBOL has nothing like `==` on objects.
+- `==` compares references, and `equals` compares content. In COBOL terms, `IF CODE-A = CODE-B` on two PIC X fields compares the characters, which is what `equals` does; procedural COBOL has no object references, so it has nothing like `==`.
 - The old program uses `split`, `Double.parseDouble`, `Integer.parseInt` and `Math.round`, which the reading does not teach. A comment in the file says what each does.
 
 **Done when:** `java Check.java` prints `Done:`.

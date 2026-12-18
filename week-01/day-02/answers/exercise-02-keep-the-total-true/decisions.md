@@ -135,7 +135,7 @@ learner's own test, joined the core; the other rows are as before.
 |---|---|
 | The start † | `Not yet: 10 left.`: three `numbers.txt` lines, the five fields not private, the constructor making the six invalid returns, `syn0042()`'s stale total, three `placement.txt` lines, and "src/test/java: ./mvnw test ran no test of your own beside the given one ... (step 6)." |
 | The answer † | `Done:` ... `all 10 returns, and 2 test(s) passed, the given refund test among them.` |
-| After `reset.py` | `Not yet: 9 left.` again (before step 6 joined the core; not rerun) |
+| After `reset.py` | `Not yet: 10 left.` again (rerun 2026-12-18) |
 | Fields private, nothing else changed | `Not yet: the project does not build.` and the 13 errors above |
 | Penalty rounded half-down | 1 left: `SYN-0051 ... line 11: ... "Penalty: 24.70", yours returns "Penalty: 24.69"` |
 | Penalty rounded half-up † | 4 left: `SYN-0042` at 45, 30 and 400 days (24.69, 24.69, 320.91), and the answer's own 45-day test: "1 of 2 test(s) failed: BalanceCalculatorTest.penalty_isOnePeriod_at45DaysLate ... (step 6: fix the test, or the rule it tests, step 4)." |

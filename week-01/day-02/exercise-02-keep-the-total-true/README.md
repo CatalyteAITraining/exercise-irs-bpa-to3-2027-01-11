@@ -204,34 +204,14 @@ In `report`, the penalty's three lines become one:
 
 </details>
 
-<details><summary>Stuck? One way to move the balance and the refund</summary>
+<details><summary>Stuck? Moving the balance and the refund</summary>
 
-A new file, `src/main/java/Balance.java`:
+Do what the penalty move did, with no code given here, so your split stays your own:
 
-```java
-import java.math.BigDecimal;
-
-/** The balance rules: what is owed and what is refunded, each zero or more. */
-public class Balance {
-
-    public static BigDecimal owed(BigDecimal tax, BigDecimal paid) {
-        return tax.subtract(paid).max(BigDecimal.ZERO);
-    }
-
-    public static BigDecimal refund(BigDecimal tax, BigDecimal paid) {
-        return tax.subtract(paid).negate().max(BigDecimal.ZERO);
-    }
-}
-```
-
-In `report`, after `paid` is added up:
-
-```java
-        BigDecimal owed = Balance.owed(tax, paid);
-        BigDecimal refund = Balance.refund(tax, paid);
-```
-
-The `if` on `difference` then sets only `outcome`.
+1. Choose where the two rules live: a class of their own, the penalty's class, or `TaxReturn`. Each needs the tax and the payments total, and `report` already adds the payments up into `paid`.
+2. Write one method for each rule. Each returns an amount that is zero or more: `a.max(BigDecimal.ZERO)` gives zero in place of a negative `a`, and `a.negate()` flips its sign for the refund.
+3. In `report`, set `owed` and `refund` from calls to your two methods. The `if` on `difference` then sets only `outcome`.
+4. Run `./mvnw test` after each move.
 
 </details>
 
