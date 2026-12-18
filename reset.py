@@ -33,10 +33,20 @@ def find(given: str) -> str:
             continue
         if path in places:
             return path
-    # A name alone, when only one day has a folder of that name.
+    # A name alone, when only one day has a folder of that name, and only from the course folder, a
+    # week or a day: typed inside an exercise, a name such as practice means that exercise's own
+    # folder, so it must not reach into another day.
     named = [p for p in places if p.rsplit("/", 1)[-1] == given]
-    if len(named) == 1:
+    try:
+        inside = len(pathlib.Path.cwd().resolve().relative_to(KIT).parts) > 2
+    except ValueError:
+        inside = False
+    if len(named) == 1 and not inside:
         return named[0]
+    if named and inside:
+        print(f"{given} is not a folder of this exercise, so nothing was changed. To reset a day's folder, "
+              f"give its path from the course folder, for example:\n  python3 {KIT / 'reset.py'} {named[0]}")
+        sys.exit(1)
     if named:
         print(f"More than one day has a folder named {given}, so nothing was changed:\n  "
               + "\n  ".join(named)

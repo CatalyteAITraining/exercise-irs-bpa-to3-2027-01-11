@@ -17,7 +17,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LINK = re.compile(r"\]\(([^)\s#]+)(?:#[^)]*)?\)")
-NOT_EXERCISES = {"answers", "figures"}           # a day's folders that hold no exercise
+NOT_EXERCISES = {"answers", "figures", "practice", "practice-project"}   # a day's folders that hold no exercise
 
 
 def tracked() -> list[pathlib.Path]:

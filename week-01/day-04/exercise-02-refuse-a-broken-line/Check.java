@@ -194,6 +194,11 @@ public class Check {
         } catch (ClassNotFoundException e) {
             return;   // "Finished early?" item 2 is not started: nothing to check
         }
+        if (!Modifier.isPublic(rj.getModifiers())) {
+            left.add("ReturnJson is not public. Write public record ReturnJson(...): the check is outside package "
+                    + "returns and can only call a public record (Finished early?, item 2).");
+            return;
+        }
         if (!rj.isRecord()) {
             left.add("ReturnJson is a class, not a record. Write it as public record ReturnJson(String id, String name, "
                     + "String status, String income, String balanceDue, String received) (Finished early?, item 2).");

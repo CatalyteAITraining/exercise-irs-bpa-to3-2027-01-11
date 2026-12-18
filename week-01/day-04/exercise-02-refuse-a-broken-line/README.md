@@ -63,7 +63,7 @@ Terminal:
 java Check.java
 ```
 
-The first run downloads Maven and the project's libraries (about a minute). You should see `Not yet: 10 left.` and one line for each thing left.
+The first run downloads Maven and the project's libraries (about a minute). You should see `Not yet: 8 left.` and one line for each thing left.
 
 ### Step 1. See what Main reads now
 
