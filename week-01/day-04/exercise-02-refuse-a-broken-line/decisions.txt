@@ -1,0 +1,7 @@
+Step 5. Write after each colon.
+
+The method where you catch the NumberFormatException: Main, read or fromLine (or a method fromLine calls).
+catch is in:
+
+One sentence on why that place, and not the other two:
+why:

@@ -22,12 +22,12 @@ public class MalformedLineException extends RuntimeException {
     }
 
     /** @return the field's name, as the record names it, such as income */
-    public String field() {
+    public String getField() {
         return field;
     }
 
     /** @return the field's text, as the line holds it */
-    public String value() {
+    public String getValue() {
         return value;
     }
 }

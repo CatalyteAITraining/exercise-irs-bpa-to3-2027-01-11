@@ -1,0 +1,7 @@
+Step 5. Write after each colon.
+
+The method where you catch the NumberFormatException: Main, read or fromLine (or a method fromLine calls).
+catch is in: amount, which fromLine calls for each amount
+
+One sentence on why that place, and not the other two:
+why: Only there does the code still know which field it is reading and its text; read and Main see only a failed stream.

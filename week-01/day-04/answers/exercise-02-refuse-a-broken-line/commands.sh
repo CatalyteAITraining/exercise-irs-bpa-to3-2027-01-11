@@ -18,7 +18,7 @@ else
 fi
 cp "$answer"/src/main/java/returns/*.java "$work/src/main/java/returns/"
 cp "$answer"/src/test/java/returns/*.java "$work/src/test/java/returns/"
-cp "$answer"/prediction.txt "$work/"
+cp "$answer"/prediction.txt "$answer"/decisions.txt "$work/"
 cd "$work"
 ./mvnw -q compile
 java -cp target/classes returns.Main || true

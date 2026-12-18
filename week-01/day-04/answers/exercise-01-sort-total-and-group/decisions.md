@@ -4,6 +4,17 @@ For the trainer, and for a learner after trying. The quotes are from the day's r
 `curated.md`, by section and line. Every name, amount and date is made up for the course; none is a real
 taxpayer, figure, date or rule.
 
+
+## What changed after the Week 1 exercises review (2026-12-18)
+
+- Step 2's "You should see" no longer prints the order of the three returns that owe 1875.00 right
+  after the prediction prompt; learners read the order from their own run. The order is below.
+- "What you need to know first" defines a default method (`reversed()`, `thenComparing`) beside the
+  static `Comparator.comparing`, and opens with four one-line COBOL bridges: a two-key sort, record
+  selection, a running total, a control break.
+- The reset line gives the whole path, `week-01/day-04/exercise-01-sort-total-and-group`, for
+  Day 1's `reset.py`.
+
 ## Run it
 
 In a terminal in the exercise folder, `week-01/day-04/exercise-01-sort-total-and-group`:
