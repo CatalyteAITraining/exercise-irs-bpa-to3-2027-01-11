@@ -95,7 +95,8 @@ Exercise folder names follow the SOP's setting `folderNames` (default: numbered,
 path from the terminal's folder, so a name such as `practice` may recur from day to day. A name alone
 works only when one day has it; when two do, `reset.py` lists both and changes nothing. Every reset
 line a learner sees (README, `Check.java`, `start.py`) gives the whole path. `python3 .github/check_repository.py` accepts a folder with `exercise.ipynb` or
-`README.md`.
+`README.md`. A day's `practice` and `practice-*` folders hold the files for the slides' "Your turn"
+steps, not an exercise: the check skips them, so they need no README of their own and no answer.
 
 ## Answers
 

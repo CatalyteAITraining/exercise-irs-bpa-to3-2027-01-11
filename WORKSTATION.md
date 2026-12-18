@@ -87,7 +87,8 @@ README names, with the exact command the README gives. For day 1 that is:
 java ../Check.java
 ```
 
-run in the folder `practice`.
+run in your clone, the folder `practice` inside `exercise-01-clone-build-and-push`. The folder
+`week-01/day-01/practice` is a different one, for the slides' "Your turn" steps, and has no check.
 
 Do not run a check, or any other file, with a **Run** button (▶) at the top right of the editor, or
 the **Run | Debug** links above `main`, if you see them (they come with an extra extension, Debugger
@@ -97,7 +98,8 @@ in; the README says which folder it must be.
 
 ## 7. Day 1: make the practice repository first
 
-The folder `practice` in day 1's exercise does not come with the course. The exercise's step 1 makes it:
+The folder `practice` inside day 1's exercise folder does not come with the course. (The folder
+`week-01/day-01/practice` beside the exercise is another one, for the slides.) The exercise's step 1 makes it:
 
 ```sh
 cd week-01/day-01/exercise-01-clone-build-and-push
@@ -106,7 +108,7 @@ git clone practice.git
 cd practice
 ```
 
-Steps 2 to 6 all happen inside `practice`. Day 5 works the same way with its folder `work`.
+Steps 2 to 6 all happen inside that clone: `pwd` ends in `exercise-01-clone-build-and-push/practice`. Day 5 works the same way with its folder `work`.
 
 ## Quick fixes
 
@@ -115,7 +117,7 @@ Steps 2 to 6 all happen inside `practice`. Day 5 works the same way with its fol
 | The course folder is not in **Open Folder** | Do "Set up once" in [README.md](README.md), then open the folder. |
 | A README shows `#` and `**` marks | Click into it and press **Ctrl+Shift+V**. |
 | VS Code marks nothing in a Java file with a mistake | Add the Java extension (section 4), and wait for `Java: Ready`. |
-| Red marks in a Java file that builds | Open the exercise's own folder with **File** > **Open Folder** (on day 1, `practice`). |
+| Red marks in a Java file that builds | Open the exercise's own folder with **File** > **Open Folder** (on day 1, the clone `practice` inside `exercise-01-clone-build-and-push`). |
 | A check prints `Not yet:` after you did the step | Run it from the terminal, in the README's folder (section 6). Then read each line under `Not yet:`: it names the step that fixes it. |
 | `No such file or directory` or `Could not find or load main class` | Run `pwd`. The terminal is in another folder: `cd` into the one the README names. |
 | `cd: practice: No such file or directory` on day 1 | Run `python3 start.py` and `git clone practice.git` first (section 7). |

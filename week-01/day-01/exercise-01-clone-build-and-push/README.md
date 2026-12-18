@@ -51,7 +51,7 @@ git clone practice.git
 Now open your clone. This window only keeps these instructions open.
 
 1. Select **File** > **New Window**.
-2. In the new window, select **File** > **Open Folder...** and choose the folder `practice`, inside the exercise folder. If it asks whether you trust the authors, select **Yes**.
+2. In the new window, select **File** > **Open Folder...** and choose the folder `practice` inside `exercise-01-clone-build-and-push`. Not the `practice` folder one level up, beside the exercise folder: that one is for the slides. If it asks whether you trust the authors, select **Yes**.
 3. In the new window, select **Terminal** > **New Terminal**. It starts in `practice`.
 
 You should see `notes.txt`, `pom.xml` and `src` in the list on the left.
@@ -168,7 +168,7 @@ It changes nothing, and looks at what you pushed:
 - **`No such file or directory` or `file not found`.** Look at two things, in this order:
   1. The folder. Run `pwd`.
      - In step 1, before `cd`, it must end in `irs-bpa-to3-2027-01-11-exercises`. If not, open the course folder with **File** > **Open Folder...**, open a new terminal, and start step 1 again.
-     - In steps 2 to 6, it must end in `/practice`. If not, go to the window that has `practice` open, and open a new terminal there.
+     - In steps 2 to 6, it must end in `exercise-01-clone-build-and-push/practice`. If it ends in `day-01/practice`, you are in the slides' practice folder: open the clone inside the exercise folder as step 1 says. Otherwise, go to the window that has the clone open, and open a new terminal there.
   2. The spelling. Compare your line with the one here, letter by letter.
 - **`destination path 'practice' already exists`.** You have your clone already. Go on with step 1's new window.
 - **`nothing to commit` or `no changes added to commit`.** Git does not see your change yet. Save `notes.txt` with Ctrl+S, then run `git status`. You should see `modified:   notes.txt`. Then `git add notes.txt` and commit again.
