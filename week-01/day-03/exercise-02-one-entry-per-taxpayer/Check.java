@@ -31,6 +31,8 @@ public class Check {
 
     static final String P = "returns.";
     static final List<String> left = new ArrayList<>();
+    /** True once prediction.txt holds the count from step 2, so no message tells the count before then. */
+    static boolean countSeen = false;
     /** The test runner's own lines for each failed test, printed after the list. */
     static final List<String> failures = new ArrayList<>();
 
@@ -141,7 +143,9 @@ public class Check {
                     + "step 2, with the given key class (step 2).");
         } else if (!entries.matches("\\d+")) {
             left.add("prediction.txt, \"entries\": \"" + entries + "\" is not a whole number, such as 5 (step 2).");
-        } else if (!entries.equals("7")) {
+        } else if (entries.equals("7")) {
+            countSeen = true;
+        } else {
             left.add("prediction.txt, \"entries\": " + entries + " is not what Main prints at the end of step 2, with the "
                     + "given key class. Step 3's record changes the count; write the count from before it (step 2).");
         }
@@ -184,8 +188,10 @@ public class Check {
             Object otherYear = makeKey.newInstance("TP-0104", 2025);
             Object otherTaxpayer = makeKey.newInstance("TP-0105", 2026);
             if (!a.equals(b)) {
-                left.add("TaxpayerYear: two keys made from TP-0104 and 2026 are not equal, so a map holds them as two "
-                        + "taxpayers. Write TaxpayerYear as a record (step 3).");
+                left.add(countSeen
+                        ? "TaxpayerYear: two keys made from TP-0104 and 2026 are not equal, so a map holds them as two "
+                                + "taxpayers. Write TaxpayerYear as a record (step 3)."
+                        : "TaxpayerYear is not a record yet. Write TaxpayerYear as a record (step 3).");
                 works = false;
             } else if (a.hashCode() != b.hashCode()) {
                 left.add("TaxpayerYear: two equal keys made from TP-0104 and 2026 give different hash codes (" + a.hashCode()
@@ -294,6 +300,11 @@ public class Check {
         }
         if (map.size() != kept.size()) {
             boolean keyFault = map.size() > kept.size() && !keyWorks;
+            if (keyFault && !countSeen) {
+                left.add("ReturnLoader.byTaxpayer on " + which + ": finish step 2 (run Main and fill in "
+                        + "prediction.txt), then make TaxpayerYear a record (step 3).");
+                return false;
+            }
             left.add("ReturnLoader.byTaxpayer holds " + map.size() + " entries for " + which + ", not " + kept.size()
                     + ": " + why + "." + (keyFault
                             ? " The keys of one taxpayer and year are not equal yet: make TaxpayerYear a record (step 3)."

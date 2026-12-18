@@ -24,11 +24,13 @@ You'll see failing tests and build errors on purpose here. Reading them is the s
 
 **What you need to know first:**
 
-- `Map<TaxpayerYear, TaxReturn>` has `TaxpayerYear` keys and `TaxReturn` values. Read `List<TaxReturn>` as "a list of returns".
-- `put(key, value)` adds an entry: "If the map previously contained a mapping for the key, the old value is replaced." `get(key)` gives the value, or `null` when there is no entry.
-- "A hash map uses the key's `hashCode` to pick a slot, then `equals` to find the match." The versions a class gets from `Object` compare identity.
-- A record gets a private final field and a public accessor for each part, named like the part with no `get` (`taxpayerId()`), and `equals`, `hashCode` and `toString`. Section 13 shows one in one line: `public record EmployerYear(String employerId, int taxYear) { }`. A compact constructor checks the values: section 10's `Payment` has one.
-- An enum's constants are its only values, and "The enum class body can include methods and other fields." Section 9's `IncomeKind` gives each constant a code, and its `fromCode` finds the constant for a code or refuses it.
+- `Map<TaxpayerYear, TaxReturn>` has `TaxpayerYear` keys and `TaxReturn` values. Read `List<TaxReturn>` as "a list of returns". *In COBOL:* a `List` is an `OCCURS` table that grows as you add, with no size to declare.
+- `put(key, value)` adds an entry: "If the map previously contained a mapping for the key, the old value is replaced." `get(key)` gives the value, or `null` when there is no entry. *In COBOL:* `get` is a KSDS `READ` by key, held in memory for one run; a missing key gives `null`, not `INVALID KEY`, and a `put` of a key that is there replaces, where a KSDS `WRITE` gives a duplicate-key status.
+- An **enhanced `for`**, such as `for (TaxReturn r : returns) { ... }`, runs its body once for each item in `returns`, with `r` holding that item. *In COBOL:* a `PERFORM VARYING` over a table, with no subscript to keep.
+- A **hash code** is a whole number worked out from an object's `hashCode` method. "A hash map uses the key's `hashCode` to pick a slot, then `equals` to find the match." The versions a class gets from `Object` compare **identity**: whether two references point to the same object in memory, not whether two objects hold the same values. *In COBOL:* a KSDS compares the bytes of the key field; a Java map asks the key's own `equals` and `hashCode`.
+- A record gets a private final field and a public accessor (the method that reads a part) for each part, named like the part with no `get` (`taxpayerId()`), and `equals`, `hashCode` and `toString`. Section 13 shows one in one line: `public record EmployerYear(String employerId, int taxYear) { }`. A **compact constructor** is a record's constructor written with no parameter list, such as `public Payment { ... }`: it runs on the values before the fields are set, so it can refuse one. Section 10's `Payment` has one. *In COBOL:* a record is a copybook record layout that Java writes the code for, and its parts can't be changed after it is made.
+- `throw new IllegalArgumentException("...")` stops the method and hands the caller an error that names a bad value. *In COBOL:* the edit check that rejects a record, except that the program stops unless the caller handles the error.
+- An enum's constants are its only values, and "The enum class body can include methods and other fields." Section 9's `IncomeKind` gives each constant a code, and its `fromCode` finds the constant for a code or refuses it. *In COBOL:* an enum is like 88-level condition names on a `PIC X` code, except that a `FilingStatus` variable can hold only its constants, where the `PIC X` field can still hold any letter.
 - `./mvnw -q compile` builds the project (`-q`: print only errors). `java -cp target/classes returns.Main` runs `Main` of package `returns` from `target/classes`, where Maven puts built classes. `./mvnw test` runs the tests.
 
 **Done when:** `java Check.java` prints a line that starts `Done:`.
@@ -73,9 +75,9 @@ You should see `Returns given: 7`, `Entries in the map: 0` and `TP-0104 for 2026
 
 ### Step 2. Predict, then put each return in the map
 
-Why: a lookup by taxpayer and year needs each return in the map under its key. When a key is in the map already, `put` replaces the old value, so the later return stays, as the scenario asks, once the key compares by value (step 3).
+Why: a lookup by taxpayer and year needs each return in the map under its key. When a key is in the map already, `put` replaces the old value.
 
-First, in **File:** `prediction.txt`, write after `predicted:` how many entries you expect the map to hold after this step, with the given key class. Any whole number is accepted.
+First, in **File:** `prediction.txt`, write after `predicted:` how many entries you expect the map to hold after this step, with the given key class. Reason it out from "What you need to know first": what `put` does with a key already in the map, and how keys of a class with no `equals` or `hashCode` of its own compare. `GivenReturns` holds seven returns, two of them from `TP-0104` for 2026. Any whole number is accepted.
 
 Then, in **File:** `src/main/java/returns/ReturnLoader.java`, in `byTaxpayer`, write a loop in place of the comment `// Step 2: ...`:
 
@@ -102,7 +104,13 @@ Terminal:
 java -cp target/classes returns.Main
 ```
 
-You should see `Entries in the map: 7` and `TP-0104 for 2026: no entry found`. Write `7` after `entries:` in `prediction.txt`. Leave `predicted:` as you wrote it: a wrong prediction is fine.
+Write the number `Main` prints on `Entries in the map` after `entries:` in `prediction.txt`. Leave `predicted:` as you wrote it: a wrong prediction is fine. Then compare the two numbers, and open the block below.
+
+<details><summary>Ran it? What you should see, and why</summary>
+
+`Entries in the map: 7` and `TP-0104 for 2026: no entry found`. Each `new TaxpayerYear(...)` makes a new object, and the given class compares by identity, so `TP-0104`'s two returns go in under two keys that are not equal, and a fresh key for the lookup equals neither. Step 3 fixes that.
+
+</details>
 
 ### Step 3. Make the key a record
 
