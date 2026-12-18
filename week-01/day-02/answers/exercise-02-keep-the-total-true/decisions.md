@@ -16,8 +16,15 @@ the commands the steps give (`./mvnw -q compile`, `java -cp target/classes Main`
 with the check's `Done:` line. Your own folder is not touched.
 
 Last passed: 2026-12-14, on the course team's Linux machine (OpenJDK 21.0.13, Maven 3.9.12 through the
-wrapper), outside a workstation. **Trainer gap:** the run on the Google Cloud Workstation, where the
-learners work, has not been done. Run `java Check.java` once there before the day.
+wrapper), and on 2026-12-18 on the Google Cloud Workstation where the learners work (Temurin 25.0.5, Maven
+3.9.12 through the wrapper), from a fresh clone of the branch. There a learner's path through every step,
+using the README's "Stuck?" code and writing the balance and refund itself, gave the README's counts in
+order: `Not yet: 10 left.` at the start, 7 after step 1, 13 compiler errors at step 2, 5 after it, `Main`
+stopping with `unknown filing status: X` at step 3, 4 after it, `Tests run: 1` and `BUILD SUCCESS` after
+each move in step 4, 1 after step 5, `Tests run: 2` after step 6, and `Done:` at step 7. `reset.py` put
+the folder back (`Not yet: 10 left.`), `commands.sh` ended with `Done:`, and two wrong answers gave the
+lines in the table below (half-up rounding; `lineCount` left package-private). Run `java Check.java` once
+on a workstation before the day anyway, so Maven is downloaded.
 
 ## What the starting files do
 
@@ -190,6 +197,5 @@ one field named three times; that now fails. The debrief's side-by-side splits c
 
 ## Not done here
 
-- The run on the workstation (trainer gap, above), with two wrong answers of the set tried there.
 - The asd-ste100 linter (`ste-lint.py`) is not installed on this machine, so the learner texts are not
   linted.
