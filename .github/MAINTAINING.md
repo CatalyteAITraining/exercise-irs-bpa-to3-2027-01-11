@@ -91,9 +91,12 @@ week-01/day-01/exercise-01-<name>/<starting files>
 ```
 
 Exercise folder names follow the SOP's setting `folderNames` (default: numbered,
-`exercise-01-<name>`); each name is unique in the repository, as `reset.py` finds a folder by its
-name alone. `python3 .github/check_repository.py` accepts a folder with `exercise.ipynb` or
-`README.md`.
+`exercise-01-<name>`); `reset.py` finds a folder by its path from the course folder (`week-NN/day-NN/<folder>`), or by its
+path from the terminal's folder, so a name such as `practice` may recur from day to day. A name alone
+works only when one day has it; when two do, `reset.py` lists both and changes nothing. Every reset
+line a learner sees (README, `Check.java`, `start.py`) gives the whole path. `python3 .github/check_repository.py` accepts a folder with `exercise.ipynb` or
+`README.md`. A day's `practice` and `practice-*` folders hold the files for the slides' "Your turn"
+steps, not an exercise: the check skips them, so they need no README of their own and no answer.
 
 ## Answers
 
@@ -133,7 +136,7 @@ an exercise with no answer beside it, and on a notebook exercise whose answer ha
    `week-NN/day-NN` folders after the two paths to build only those days. Each exercise, its answer
    and the shared files are written here by their author, by the exercise SOP.
 4. In the exercise repository: `python3 .github/check_repository.py` prints `OK`, and `python3 .github/check_exercise_self_contained.py .` prints a last line that starts `ok:`.
-5. Verify the exercises from a fresh clone: each one's `python3 reset.py <exercise folder>` restores
+5. Verify the exercises from a fresh clone: each one's `python3 reset.py week-NN/day-NN/<exercise folder>` restores
    it, its done check on the start does not print `Done:`, and with its answer from
    `answers/<exercise folder>/` in the same day's folder it does.
 6. Commit on a branch, open a pull request, merge when its checks are green.
