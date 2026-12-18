@@ -1,24 +1,28 @@
-# Exercise 1: Clone, build and push
+# Exercise 1: Clone, change, save and push
 
-**Goal:** After this exercise, you can build and test a Java project from a fresh clone, and push your commit of a one-line fix.
+**Goal:** After this exercise, you can clone a project, save a change to it with Git, push that change, and read what `git status` and the build tell you. Checked by: the check in step 6, and the three questions under "Afterwards, together".
 
-**Scenario:** A small Java project about an invented tax return does not build. One line holds text where a whole number belongs. You find the line, fix it, and send the result back. The course made up every name and number.
+**Scenario:** You join a small project about an invented tax return. Its file `notes.txt` asks for your name and one thing you want to build. You fill it in, save it with Git, send it back, and then build the project to see that it still passes its test. You change no Java code. The course made up every name and number.
 
-**Where you work:** the folder `week-01/day-01/exercise-01-clone-build-and-push` in the course folder. Step 1 opens your clone, `practice`, in a second VS Code window. Steps 2 to 7 all happen there. AI tools: none.
+**Where you work:** the folder `week-01/day-01/exercise-01-clone-build-and-push` in the course folder. Step 1 opens your clone, `practice`, in a second VS Code window. Steps 2 to 6 all happen there. AI tools: none.
 
 **Start from:** the supplied folder. To start again later, see "If you are stuck".
 
 **What you have:**
 
 - `start.py`: makes the repository you clone, `practice.git`. It stands in for your own practice repository on GitHub.
-- `Check.java`: the check. You do not need `given` or `history` now.
+- `Check.java`: the check. You do not need `history` now.
 
-**What you need to know first:**
+**What you need to know first** (all from today's slides). Each line ends with the nearest mainframe idea, and what differs:
 
-- A terminal is always in one folder. `pwd` prints which one, and `cd` moves you to another.
-- A commit saves a snapshot on your machine. A push sends it to the repository you cloned from.
+- A terminal is always in one folder. `pwd` prints which one, and `cd` moves you to another. *From the mainframe:* like the data set level you type in ISPF option 3.4, it sets which files you see; unlike data sets, folders sit inside other folders.
+- `git status` tells you what Git sees. Run it before and after each Git command. *From the mainframe:* if your shop uses a library manager such as Endevor or ChangeMan, it is like listing the members you have changed and not yet signed back in; here it covers every file of the project at once.
+- `git add` chooses a change, and `git commit` saves it as a version on your machine. `git push` sends your commits to the repository you cloned from. *From the mainframe:* a commit is like signing a member back in with a comment, so it gets a level you can go back to, and a push is like promoting it to the shared stage; unlike a member's level, a commit records the whole project, and your clone keeps all its history on your machine.
+- `./mvnw test` compiles the project and runs its tests in one command. *From the mainframe:* like submitting a compile job with a test step and reading its return code; `BUILD SUCCESS` plays the part of return code 0, and you read the result in the terminal, not in the job's output.
 
 **Done when:** `java ../Check.java`, run in the folder `practice`, prints a line that starts `Done:`.
+
+**Errors are part of it.** You will probably make a few on the way. That is expected. Read the first line of each error before you ask: reading errors is the skill this exercise practises.
 
 Copy each command below and paste it into the terminal, one line at a time. Press Enter after each.
 
@@ -42,100 +46,63 @@ python3 start.py
 git clone practice.git
 ```
 
-`cd` prints nothing when it works. Then you should see `The practice repository is ready: practice.git, main at d515ebf.`, `Cloning into 'practice'...` and `done.`
+`cd` prints nothing when it works. Then you should see `The practice repository is ready: practice.git, main at f093120.`, `Cloning into 'practice'...` and `done.`
 
 Now open your clone. This window only keeps these instructions open.
 
 1. Select **File** > **New Window**.
-2. In the new window, select **File** > **Open Folder...** and choose the folder `practice`, inside the exercise folder. If it asks whether you trust the authors, select **Yes**.
+2. In the new window, select **File** > **Open Folder...** and choose the folder `practice` inside `exercise-01-clone-build-and-push`. Not the `practice` folder one level up, beside the exercise folder: that one is for the slides. If it asks whether you trust the authors, select **Yes**.
 3. In the new window, select **Terminal** > **New Terminal**. It starts in `practice`.
 
-You should see `pom.xml` and `src` in the list on the left.
+You should see `notes.txt`, `pom.xml` and `src` in the list on the left.
 
-### Step 2. Compile and run the program
+### Step 2. Add your lines to notes.txt
 
-**Why:** You see the two steps apart: the compiler writes a class file, and then the JVM runs it.
-
-Terminal, in `practice`. `javac` prints nothing when it works:
-
-```sh
-javac src/main/java/ShowReturn.java
-ls src/main/java
-java -cp src/main/java ShowReturn
-```
-
-`-cp` tells `java` which folder holds the class.
-
-You should see the new file `ShowReturn.class` in the list. Then the program prints its line:
-
-```text
-Return SYN-0042: tax 6584.25, payments 5350.00
-```
-
-The project still has an error, and this step printed none.
-
-### Step 3. Find the marked line and fix it
-
-**Why:** The editor reads the whole project, so it finds an error in a file you have not compiled.
-
-1. Select **View** > **Problems** to open the **PROBLEMS** panel. VS Code may need a minute to read the project.
-2. Select the error under `PenaltyRule.java`. Its words may differ from the reading's: look for `String` and `int`. It takes you to this line:
-
-   ```java
-       static int daysPerPeriod = "30";
-   ```
-
-3. `"30"` in quotation marks is text. Change it to the whole number 30. Keep the word `int`.
-4. Save the file with Ctrl+S.
-
-<details><summary>Stuck? The fixed line</summary>
-
-```java
-    static int daysPerPeriod = 30;
-```
-
-</details>
-
-You should see the error go away. If VS Code marks nothing, or many lines, open the file from the list on the left, under `src/main/java`. Fix the line there. Step 4's answer is the one that counts.
-
-### Step 4. Build and test the project
-
-**Why:** One command compiles every class and runs the test. Your colleagues can run the same one.
+**Why:** A change to save. It is text, so nothing in it can break the build.
 
 Terminal, in `practice`:
 
 ```sh
-./mvnw test
+git status
 ```
 
-The first run downloads Maven, which can take a minute or more. Skip every line until `T E S T S`. If `BUILD FAILURE` comes first, go to that line in "If you are stuck".
+You should see `On branch main`, `Your branch is up to date with 'origin/main'.` and `nothing to commit, working tree clean`. You have changed nothing yet.
 
-You should see two lines that hold `Tests run: 1`. The first is for one test class and says more. The second is the total:
+Open `notes.txt` from the list on the left. Write your name after `My name:`, and one thing you want to build after `One thing I want to build:`. Save the file with Ctrl+S.
+
+You should see:
 
 ```text
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
-[INFO] BUILD SUCCESS
+My notes for week 1
+
+My name: <your name>
+One thing I want to build: <your goal>
 ```
 
-### Step 5. Commit the fixed file
+Change only `notes.txt`.
 
-**Why:** A commit saves this working state with a message, so you can always come back to it.
+### Step 3. Save your change in a commit
+
+**Why:** A commit saves this version of the whole project with a message, so you can always come back to it. Like a save point in a game.
 
 Terminal, in `practice`. `git add` prints nothing when it works:
 
 ```sh
 git status
-git add src/main/java/PenaltyRule.java
-git commit -m "Hold the penalty period as a number"
+git add notes.txt
+git status
+git commit -m "Add my name and goal to the notes"
+git status
 ```
 
-You should see one changed file: `modified:   src/main/java/PenaltyRule.java`. `no changes added to commit` is normal before `git add`. The project's `.gitignore` keeps the class files out of the list. The commit ends with:
+You should see, in order:
 
-```text
- 1 file changed, 1 insertion(+), 1 deletion(-)
-```
+1. `modified:   notes.txt` in red, under `Changes not staged for commit`. Git sees the change, and it is not chosen yet.
+2. `modified:   notes.txt` in green, under `Changes to be committed`. `git add` chose it.
+3. The commit ends with `1 file changed, 2 insertions(+), 2 deletions(-)`.
+4. `Your branch is ahead of 'origin/main' by 1 commit.` The commit is saved on this machine only.
 
-### Step 6. Push the commit
+### Step 4. Push the commit
 
 **Why:** Until you push, the commit is only in your clone, and nobody else can get it.
 
@@ -148,15 +115,38 @@ git status
 
 You should see a line that ends `main -> main`. Then `git status` says `Your branch is up to date with 'origin/main'.` and `nothing to commit, working tree clean`.
 
-### Step 7. Run the check
+### Step 5. Build and test the project
 
-**Why:** The check builds a fresh copy of what you pushed, as a colleague would.
+**Why:** The build tells you the project still compiles and passes its test. Your colleagues run the same command.
+
+Terminal, in `practice`. Change no code:
+
+```sh
+./mvnw test
+```
+
+The first run downloads Maven, which can take a minute or more. Skip every line until `T E S T S`. Then find the line that starts `Tests run:`, and only then the last lines.
+
+You should see two lines that hold `Tests run: 1`. The first is for one test class and says more. The second is the total:
+
+```text
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+```
+
+Run `git status` once more. It still says `nothing to commit, working tree clean`: the build's output is in the folder `target`, which the project tells Git to leave alone.
+
+### Step 6. Run the check
+
+**Why:** The check looks at what you pushed, and builds a fresh copy of it, as a colleague would.
 
 Terminal, in `practice`:
 
 ```sh
 java ../Check.java
 ```
+
+Type it in the terminal. Do not use a **Run** button (▶) or the **Run | Debug** links in the editor: they run the check from another folder, where it cannot see your work and prints `Not yet:`.
 
 `..` means the folder above this one. You should see, after some seconds, a line that starts `Done:`. If you see `Not yet:`, each line below it says what is left and which step fixes it. `Almost:` means that the check could not see your push: do what the line below it says.
 
@@ -165,30 +155,34 @@ java ../Check.java
 It changes nothing, and looks at what you pushed:
 
 - `main` holds a commit of yours on top of the supplied one. Your last commit is pushed, and `git status` lists no change to a file that Git tracks. A new file that is in no commit gets a note, and does not count against you.
-- `daysPerPeriod` in `PenaltyRule` is an `int` and holds 30.
-- The supplied test is as it was, and a fresh copy of your commit builds and passes its tests with `./mvnw`.
-- `ShowReturn` still prints its line.
+- `notes.txt` in your commit holds lines of yours. A line left empty after `My name:` or `One thing I want to build:` gets a note.
+- Your commits change no file but `notes.txt`.
+- A fresh copy of your commit builds and passes its test with `./mvnw test`, and `ShowReturn` still prints its line.
 - No compiled file is in the commit: no `.class` file and no `target` folder.
 
 </details>
 
 ### If you are stuck
 
-- **`No such file or directory`, `file not found`, or `Could not find or load main class`.** Look at three things, in this order:
+- **`cd: practice: No such file or directory`.** You have not made your clone yet. Do step 1 from `python3 start.py`.
+- **`No such file or directory`, `file not found`, or `Could not find or load main class ...Check.java`.** Look at two things, in this order:
   1. The folder. Run `pwd`.
      - In step 1, before `cd`, it must end in `irs-bpa-to3-2027-01-11-exercises`. If not, open the course folder with **File** > **Open Folder...**, open a new terminal, and start step 1 again.
-     - In steps 2 to 7, it must end in `/practice`. If not, go to the window that has `practice` open, and open a new terminal there.
+     - In steps 2 to 6, it must end in `exercise-01-clone-build-and-push/practice`. If it ends in `day-01/practice`, you are in the slides' practice folder: open the clone inside the exercise folder as step 1 says. Otherwise, go to the window that has the clone open, and open a new terminal there.
   2. The spelling. Compare your line with the one here, letter by letter.
-  3. The compile. If `java` cannot find `ShowReturn`, run step 2's `javac` line again. It must print nothing.
 - **`destination path 'practice' already exists`.** You have your clone already. Go on with step 1's new window.
+- **`nothing to commit` or `no changes added to commit`.** Git does not see your change yet. Save `notes.txt` with Ctrl+S, then run `git status`. You should see `modified:   notes.txt`. Then `git add notes.txt` and commit again.
+- **`git status` lists a file other than `notes.txt`.** You changed it by mistake. Put it back with `git restore <file>`, using the name `git status` shows, and do not type `<` or `>`.
+- **Git asks who you are: `Please tell me who you are`.** Run the two lines it shows, with your own name and email in the quotation marks, then the commit again.
 - **The terminal shows only `>` and waits.** A quotation mark is missing. Press Ctrl+C, and paste the command again.
+- **An editor opens in the terminal after `git commit`.** The `-m "..."` part or a quotation mark was missing. Press Escape, type `:q` and press Enter. Then run the commit again with `-m`.
 - **`command not found`.** Compare your line with the one here, letter by letter. If they are the same, tell your trainer.
 - **`Permission denied` from `./mvnw`.** Run `chmod +x mvnw`, then the command again. If it fails again, tell your trainer.
-- **`BUILD FAILURE`.** Run `./mvnw clean test`. Read the first line that names a `.java` file. For the error of step 3 it ends in `PenaltyRule.java:[3,32] incompatible types: java.lang.String cannot be converted to int`. That means line 3, character 32. If no line names a `.java` file, tell your trainer: Maven may not have reached its download site.
+- **`BUILD FAILURE`.** You may have changed a Java file. Run `git status`, and put back each file it lists other than `notes.txt` with `git restore <file>`. If `git status` shows only `notes.txt`, or nothing, and the build still fails, tell your trainer: Maven may not have reached its download site.
 - **You want to start again.** Close the window that has `practice` open. In a new terminal in the first window, run the command below. It removes your clone, `practice`, and also `practice.git`, the stand-in for GitHub, with all that you pushed to it. First copy what you want to keep to a folder outside the exercise folder. The command also runs `start.py` for you. Then do step 1 again, without `python3 start.py`.
 
   ```sh
-  python3 reset.py exercise-01-clone-build-and-push
+  python3 reset.py week-01/day-01/exercise-01-clone-build-and-push
   ```
 
 ### If your practice repository is on GitHub
@@ -205,54 +199,18 @@ The `ready` line shows your address in place of `practice.git`. Git may ask who 
 
 To start again, you need a new empty repository. Run the reset under "If you are stuck", then the lines above with the new address.
 
-### Finished early?
+### Stretch goals, if you finish early
 
-`Done:` does not need these steps. Work in `practice`.
+None of these is checked, and `Done:` does not need them. Do them in `practice`, in any order. They go a little further than the slides, or ask you to find something out and explain it. Write your answers in `notes.txt` if you like, and commit and push them: the check still passes, as long as `notes.txt` is the only file you change.
 
-1. Declare a library for tests. With Hamcrest, a test reads like a sentence: `assertThat(PenaltyRule.daysPerPeriod, is(30));`.
-   1. `cp` copies a file. Copy in a test that holds that line, and build:
-
-      ```sh
-      cp ../given/PeriodReadsWellTest.java src/test/java/
-      ./mvnw test
-      ```
-
-      You should see `BUILD FAILURE` and `package org.hamcrest does not exist`.
-   2. In `pom.xml`, copy JUnit's `<dependency>` block, and paste it after JUnit's closing `</dependency>`. In the copy, the group is `org.hamcrest`, the artifact `hamcrest`, the version `3.0` and the scope `test`.
-   3. Run `./mvnw test`. You should see `Tests run: 2`.
-   4. Run `./mvnw dependency:tree`. You should see `org.hamcrest:hamcrest:jar:3.0:test`.
-   5. Commit and push:
-
-      ```sh
-      git add pom.xml src
-      git commit -m "Add hamcrest for tests"
-      git push
-      ```
-
-2. Move `PenaltyRule` into the package `gov.example.penalty`, with its tests. `ShowReturn` stays behind: it is no part of the rule.
-   1. Make the folders and move the files. `mkdir -p` makes a folder and those above it, `git mv` moves a file and tells Git, and `*.java` means every Java file there:
-
-      ```sh
-      mkdir -p src/main/java/gov/example/penalty src/test/java/gov/example/penalty
-      git mv src/main/java/PenaltyRule.java src/main/java/gov/example/penalty/
-      git mv src/test/java/*.java src/test/java/gov/example/penalty/
-      ```
-
-   2. Write `package gov.example.penalty;` as the first line of each moved file, and save it. There are three files, or two if you skipped the first stretch.
-   3. Run `./mvnw clean package`. You should see `BUILD SUCCESS`.
-   4. Run `ls target`. You should see `practice-1.0.jar`.
-   5. Commit and push:
-
-      ```sh
-      git add src
-      git commit -m "Move the penalty rule into its package"
-      git push
-      ```
-
-Then run the check again. It prints a line for each.
+1. **See the history.** Run `git log --oneline`. You should see two lines: your commit and the supplied one. Which is newer, and how can you tell? Each line starts with a short id. Find out what that id is, and why two people's commits never get the same one.
+2. **See a change before you save it.** Add one more line to `notes.txt` and save it. Run `git diff`, then `git add notes.txt`, then `git diff` again, then `git diff --staged`. What do the lines that start with `+` and `-` mean? Why does the plain `git diff` show nothing the second time? Commit and push the change.
+3. **Find out what Git ignores.** Open the file `.gitignore` in `practice`. After `./mvnw test`, the folder `target` exists, yet `git status` never lists it. Which line in `.gitignore` is the reason? Why would a team not want compiled files in its commits? Then find out what `git add .` does, and say when it could add a file you did not mean to.
+4. **Read the test report.** After `./mvnw test`, open `target/surefire-reports` in the list on the left, and open the `.txt` file. What does it record that the terminal also showed? Find out what the `.xml` file beside it is for. Hint: the check reads it.
+5. **Ask why the project carries its own Maven.** The project runs `./mvnw`, not `mvn`. Open `.mvn/wrapper/maven-wrapper.properties`, and find which Maven version its `distributionUrl` line names. Why might a team want every colleague's build to use exactly that version?
 
 ### Afterwards, together
 
-1. In step 2, `javac` said nothing about the error in `PenaltyRule`. Why not, and which two tools do report it?
-2. Suppose `PenaltyRule` also held the rule's rate, and someone typed the wrong number for it. What would `./mvnw test` say, and why?
+1. After your commit and before your push, which command told you the commit was only in your clone, `practice`, and not yet in the repository you cloned from? What did it say?
+2. In the build's last lines, how many tests ran, and how do you know they passed?
 3. Suppose your practice repository is on GitHub and your workstation is lost. What do you still have if it happens after the commit but before the push, and what if it happens after the push?

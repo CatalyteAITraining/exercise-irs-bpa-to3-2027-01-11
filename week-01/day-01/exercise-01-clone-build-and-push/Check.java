@@ -1,6 +1,4 @@
 import java.io.IOException;
-import java.io.PrintWriter;
-import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -10,10 +8,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.TreeSet;
 import java.util.concurrent.TimeUnit;
-import java.util.jar.JarFile;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.spi.ToolProvider;
 import java.util.stream.Stream;
 import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.Element;
@@ -23,22 +18,21 @@ import org.w3c.dom.Element;
  *
  * It reads your repository with Git and changes nothing in it. It looks at what main holds on the repository
  * you cloned from, copies the files of that commit into a temporary folder, and builds, tests and runs them there
- * with the commit's own ./mvnw. Where the supplied test is missing or changed, it uses its own copy. It prints "Not yet: N left." and one line for
+ * with the commit's own ./mvnw. It looks for your lines in notes.txt, and for no other file changed. It prints "Not yet: N left." and one line for
  * each thing left, or a "Done:" line. When all it could look at is right and it could not see whether the commit is
  * pushed, it prints an "Almost:" line and how to check again. You do not need to read this code.
  */
 public class Check {
 
     /** The supplied commit, as start.py makes it. */
-    static final String START_ID = "d515ebf541d0cf461284ac27ed2369ce46f50442";
+    static final String START_ID = "f0931200506efaaa1d57f1025c368a1a0594107c";
     static final String START = START_ID.substring(0, 7);
     static final String FOLDER = "exercise-01-clone-build-and-push";
-    static final String RESET = "To start the exercise again, run this in the course folder: python3 reset.py " + FOLDER;
-    static final String RULE = "src/main/java/PenaltyRule.java";
+    static final String RESET = "To start the exercise again, run this in the course folder: python3 reset.py week-01/day-01/" + FOLDER;
+    static final String NOTES = "notes.txt";
     static final String PROGRAM = "src/main/java/ShowReturn.java";
-    static final String TEST = "src/test/java/PenaltyRuleTest.java";
     static final String LINE = "Return SYN-0042: tax 6584.25, payments 5350.00";
-    static final String AGAIN = " Then commit (step 5) and push (step 6).";
+    static final String AGAIN = " Then commit (step 3) and push (step 4).";
 
     static final List<String> left = new ArrayList<>();
     static final List<String> details = new ArrayList<>();
@@ -61,14 +55,14 @@ public class Check {
         if (haveClone()) {
             checkRepository();
         } else {
-            left.add("The type error in PenaltyRule.java is not fixed yet (step 3).");
-            left.add("There is no commit of yours yet (step 5).");
-            left.add("Nothing of yours is pushed yet (step 6).");
+            left.add("notes.txt has none of your lines yet (step 2).");
+            left.add("There is no commit of yours yet (step 3).");
+            left.add("Nothing of yours is pushed yet (step 4).");
         }
         boolean done = left.isEmpty() && unseen == null;
         if (done) {
-            System.out.println("Done: your commit is on main at the repository you cloned from, and a fresh copy of it builds, "
-                    + "passes its tests and runs.");
+            System.out.println("Done: your commit of notes.txt is on main at the repository you cloned from, and a fresh copy of it "
+                    + "builds, passes its test and runs.");
         } else if (left.isEmpty()) {
             System.out.println("Almost: a fresh copy of your commit builds, passes its tests and runs. The check could not see "
                     + "whether the commit is pushed.");
@@ -83,7 +77,7 @@ public class Check {
         }
         if (left.isEmpty() && !untracked.isEmpty()) {
             System.out.println("Note: git status also lists " + some(untracked) + " as untracked, which means in no commit. The check "
-                    + "does not count that. If it belongs to your work, add and commit it (step 5), and push (step 6).");
+                    + "does not count that. If it belongs to your work, add and commit it (step 3), and push (step 4).");
         }
         notes.forEach(System.out::println);
         System.exit(done ? 0 : 1);
@@ -122,7 +116,7 @@ public class Check {
         return false;
     }
 
-    // ---- Steps 5 and 6: what is committed, and what is pushed -------------------------------------------
+    // ---- Steps 3 and 4: what is committed, and what is pushed -------------------------------------------
 
     /** Why the check could not see whether the commit is pushed, and how to check again; null when it could. */
     static String unseen;
@@ -145,34 +139,34 @@ public class Check {
         }
         if (!changed.isEmpty()) {
             left.add("git status lists " + some(changed) + ", whose changes are in no commit. Run git add and git commit for a "
-                    + "change you want (step 5), and git restore for one you do not.");
+                    + "change you want (step 3), and git restore for one you do not.");
         }
         String shared = Files.isDirectory(folder.resolve("practice.git")) ? "../practice.git" : "<your repository's address>";
         if (remote == null) {
             left.add("Your clone no longer knows the repository it came from. Run: git remote add origin " + shared
-                    + ". Then run: git push -u origin main (step 6).");
+                    + ". Then run: git push -u origin main (step 4).");
         } else if (itself) {
             left.add("In your clone, " + remote + " is the clone itself, so git push sends your commit nowhere. Run: git remote set-url "
-                    + remote + " " + shared + ". Then run: git push (step 6).");
+                    + remote + " " + shared + ". Then run: git push (step 4).");
         } else if (pushed == null && unseen == null) {
             left.add("The repository you cloned from, " + remote + ", has no branch main. Your own commit is safe in your clone. Run: "
-                    + "git push " + remote + " main (step 6).");
+                    + "git push " + remote + " main (step 4).");
         } else if (pushed != null && !local) {
             movedOn(head);
         } else if (pushed != null && !isAncestor(START_ID, pushed)) {
             left.add("main on " + remote + " no longer holds the supplied commit " + START + ", so its history was rewritten. "
                     + (isAncestor(START_ID, head) ? "Your clone still holds it. Run: " : "Run git reset --soft " + START
-                            + ": your files stay as they are. Then run git commit (step 5), and then: ")
-                    + "git push --force " + remote + " main (step 6). Use --force only in a repository that is yours alone.");
+                            + ": your files stay as they are. Then run git commit (step 3), and then: ")
+                    + "git push --force " + remote + " main (step 4). Use --force only in a repository that is yours alone.");
         } else if (!isAncestor(START_ID, head)) {
             left.add("The supplied commit " + START + " is no longer under yours, as after git commit --amend. Run git reset --soft "
-                    + START + ": your files stay as they are. Then run git commit (step 5) and git push (step 6).");
+                    + START + ": your files stay as they are. Then run git commit (step 3) and git push (step 4).");
         } else if (pushed != null && !isAncestor(head, pushed)) {
             left.add("main".equals(branch)
-                    ? "Your last commit, " + head.substring(0, 7) + ", is not pushed. Run: git push (step 6)."
+                    ? "Your last commit, " + head.substring(0, 7) + ", is not pushed. Run: git push (step 4)."
                     : "Your last commit, " + head.substring(0, 7) + ", is " + (branch == null ? "on no branch" : "on the branch "
                             + branch) + ", and main on " + remote + " does not have it. Run git switch main, then git merge "
-                            + (branch == null ? head.substring(0, 7) : branch) + ", then git push (step 6).");
+                            + (branch == null ? head.substring(0, 7) : branch) + ", then git push (step 4).");
         }
         if (own(head) == 0 && !local) {
             return;
@@ -185,16 +179,16 @@ public class Check {
     static void movedOn(String head) throws Exception {
         String newer = "main on " + remote + " holds a newer commit that your clone does not have";
         if (own(head) == 0) {
-            left.add(newer + ", and your clone holds no commit of yours. Run git pull, then this check again (step 6).");
+            left.add(newer + ", and your clone holds no commit of yours. Run git pull, then this check again (step 4).");
         } else if (!isAncestor(START_ID, head)) {
             left.add("The supplied commit " + START + " is no longer under yours, as after git commit --amend, and " + newer
-                    + ". Tell your trainer (step 6).");
+                    + ". Tell your trainer (step 4).");
         } else if (isAncestor(head, "refs/remotes/" + remote + "/main")) {
             unseen = "Your clone's own record says that you pushed it. But " + newer + ", so the check cannot see whether yours is still "
                     + "under it. Run git pull, then this check again.";
         } else {
             left.add("Your last commit, " + head.substring(0, 7) + ", is not pushed, and " + newer + ". Run: git pull --no-rebase "
-                    + "--no-edit. Then run: git push (step 6).");
+                    + "--no-edit. Then run: git push (step 4).");
         }
     }
 
@@ -203,23 +197,22 @@ public class Check {
             if (own(name) > 0) {
                 String other = name.substring("refs/heads/".length());
                 left.add("Your commit is on the branch " + other + ", and main does not have it. Run git switch main, then git "
-                        + "merge " + other + ", then git push (step 6).");
+                        + "merge " + other + ", then git push (step 4).");
                 return;
             }
         }
-        if (changed.stream().anyMatch(s -> s.endsWith("PenaltyRule.java"))) {
-            left.add("PenaltyRule.java is changed, and the change is in no commit. Run git add and git commit. The check then "
-                    + "builds it (step 5).");
+        if (changed.contains(NOTES)) {
+            left.add("notes.txt is changed, and the change is in no commit. Run git add notes.txt and git commit (step 3).");
         } else {
-            left.add("The type error in PenaltyRule.java is not fixed yet. If you fixed it, save the file (step 3).");
-            left.add("There is no commit of yours yet (step 5).");
+            left.add("notes.txt has none of your lines yet. If you wrote them, save the file (step 2).");
+            left.add("There is no commit of yours yet (step 3).");
         }
-        List<String> rest = changed.stream().filter(s -> !s.endsWith("PenaltyRule.java")).toList();
+        List<String> rest = changed.stream().filter(s -> !s.equals(NOTES)).toList();
         if (!rest.isEmpty()) {
-            left.add("git status lists " + some(rest) + " as changed too. If you did not mean to change it, run: git restore "
-                    + rest.get(0) + " (step 5).");
+            left.add("git status lists " + some(rest) + " as changed too. This exercise changes only notes.txt. Run: git restore "
+                    + rest.get(0) + " (step 3).");
         }
-        left.add("Nothing of yours is pushed yet (step 6).");
+        left.add("Nothing of yours is pushed yet (step 4).");
     }
 
     /** How many commits a commit or branch holds beyond the supplied one. */
@@ -307,35 +300,19 @@ public class Check {
             left.add("Your commit holds compiled files: " + some(made) + ". Others make these again from the source. Run: git rm -r "
                     + "--cached " + String.join(" ", compiledPlaces(made)) + "." + AGAIN);
         }
+        checkNotes(commit, files);
+        List<String> others = git("diff", "--name-only", START_ID, commit).output().lines()
+                .filter(f -> !f.equals(NOTES) && !made.contains(f)).toList();
+        if (!others.isEmpty()) {
+            left.add("Your commit changes " + some(others) + ". This exercise changes only notes.txt. Run: git restore --source="
+                    + START + " " + others.get(0) + ". Then run git add " + others.get(0) + "." + AGAIN);
+        }
         if (!files.contains("mvnw")) {
-            left.add("mvnw is not in your commit, so nobody can build it. Run: git restore --source=" + START + " mvnw. Then run "
-                    + "git add mvnw." + AGAIN);
             return;
         }
         if (!runnable) {
             left.add("mvnw is not executable in your commit, so ./mvnw stops with Permission denied in a fresh clone. Run: chmod +x "
                     + "mvnw. Then run: git update-index --chmod=+x mvnw." + AGAIN);
-        }
-        String supplied = git("show", START_ID + ":" + TEST).output();
-        List<String> tests = files.stream().filter(f -> f.startsWith("src/test/java/") && f.endsWith("/PenaltyRuleTest.java")).toList();
-        List<String> changed = new ArrayList<>();
-        for (String t : tests) {
-            if (!plain(git("show", commit + ":" + t).output()).equals(plain(supplied))) {
-                changed.add(t);
-                left.add("The supplied test PenaltyRuleTest.java is not as it was supplied in your commit. Fix PenaltyRule.java, "
-                        + "not the test. " + (t.equals(TEST) ? "Run: git restore --source=" + START + " " + t
-                                + ". Then run git add " + t + "." : "Put its lines back as they were; only a package line may be added.")
-                        + AGAIN);
-            }
-        }
-        if (tests.isEmpty()) {
-            left.add("The supplied test PenaltyRuleTest.java is not in your commit. Run: git restore --source=" + START + " " + TEST
-                    + ". Then run git add " + TEST + "." + AGAIN);
-        }
-        if (files.stream().noneMatch(f -> f.startsWith("src/main/java/") && f.endsWith("/PenaltyRule.java"))) {
-            left.add("PenaltyRule.java is not in your commit. The project needs the class, so fix it and keep it. Run: git restore "
-                    + "--source=" + START + " " + RULE + ". Then fix its line (step 3)." + AGAIN);
-            return;
         }
         Path copy = Files.createTempDirectory("check-practice").toRealPath();
         try {
@@ -344,13 +321,32 @@ public class Check {
             for (String f : made) {
                 Files.deleteIfExists(copy.resolve(f));
             }
-            for (String t : changed) {
-                Files.deleteIfExists(copy.resolve(t));
-            }
-            // A supplied test that is missing or changed has its line above. The check's own copy then shows the rest.
-            build(copy, files, changed.size() == tests.size() ? supplied : null);
+            build(copy);
         } finally {
             delete(copy);
+        }
+    }
+
+    /** Step 2: notes.txt holds the learner's own lines, and is committed. */
+    static void checkNotes(String commit, List<String> files) throws Exception {
+        if (!files.contains(NOTES)) {
+            left.add("notes.txt is not in your commit. Run: git restore --source=" + START + " notes.txt. Then add your lines to it "
+                    + "(step 2)." + AGAIN);
+            return;
+        }
+        String supplied = git("show", START_ID + ":" + NOTES).output();
+        String yours = git("show", commit + ":" + NOTES).output();
+        if (yours.replaceAll("\\s", "").equals(supplied.replaceAll("\\s", ""))) {
+            left.add("notes.txt in your commit is as it was supplied. Write your name and one thing you want to build after the "
+                    + "two lines that ask for them, and save the file (step 2)." + AGAIN);
+            return;
+        }
+        for (String ask : List.of("My name:", "One thing I want to build:")) {
+            boolean filled = yours.lines().anyMatch(l -> l.startsWith(ask) && !l.substring(ask.length()).isBlank());
+            if (yours.contains(ask) && !filled) {
+                notes.add("notes.txt is changed, but nothing follows \"" + ask + "\" on its line. The check counts your change; "
+                        + "you may want to finish that line too.");
+            }
         }
     }
 
@@ -363,11 +359,6 @@ public class Check {
             places.add(place.contains(" ") ? "\"" + place + "\"" : place);
         }
         return places;
-    }
-
-    /** A test's text with no package line and no white space, so that line endings and layout do not count. */
-    static String plain(String java) {
-        return java.replaceFirst("(?m)^\\s*package\\s+[\\w.]+\\s*;", "").replaceAll("[\\s\\uFEFF]", "");
     }
 
     /** The commit's files, written out through an index of the check's own. */
@@ -385,81 +376,27 @@ public class Check {
         }
     }
 
-    /** Builds, tests and runs the files; supplied is the test to put beside PenaltyRule, or null when the commit has it. */
-    static void build(Path copy, List<String> files, String supplied) throws Exception {
-        Run compiled = maven(copy, "-q", "compile");
-        if (!compiled.ok()) {
-            if (noDownload(compiled)) {
-                return;
-            }
-            if (compiled.output().equals(NO_START)) {
-                left.add("mvnw in your commit cannot start as a command, so ./mvnw fails in a fresh clone. Its first line is not as it "
-                        + "was supplied. Run: git restore --source=" + START + " mvnw. Then run git add mvnw." + AGAIN);
-                return;
-            }
-            boolean ours = Pattern.compile("PenaltyRule[.]java:\\[\\d+,\\d+\\] incompatible types: (java[.]lang[.])?String")
-                    .matcher(compiled.output()).find();
-            left.add(ours ? "The type error is still in PenaltyRule.java in your commit: text stands where a whole number belongs. "
-                            + "Fix the line and save the file (step 3)." + AGAIN
-                    : "The files of your commit do not build. The lines below name the file, the line and the place in it. Fix the "
-                            + "first one, and run ./mvnw test until it ends in BUILD SUCCESS (step 4)." + AGAIN);
-            errors(compiled, copy);
-            return;
-        }
-        Path classes = copy.resolve("target/classes");
-        List<Path> rules = find(classes, "PenaltyRule.class");
-        if (find(classes, null).isEmpty()) {
-            left.add("./mvnw compiles no class at all from the files of your commit, though they are there. " + settings(files) + AGAIN);
-            return;
-        }
-        if (rules.isEmpty()) {
-            left.add("PenaltyRule.java in your commit holds no class PenaltyRule. Keep the class and its line daysPerPeriod, and "
-                    + "fix the value (step 3)." + AGAIN);
-            return;
-        }
-        for (Path rule : rules) {
-            String type = typeOf(rule);
-            if (type == null) {
-                left.add("PenaltyRule in your commit has no daysPerPeriod any more. Keep the line, and fix its value (step 3)." + AGAIN);
-                return;
-            }
-            if (!type.equals("int")) {
-                left.add("daysPerPeriod in your commit is declared as " + type + ", not int. Put int back, and fix the value, not the "
-                        + "type (step 3)." + AGAIN);
-                return;
-            }
-            if (supplied == null) {
-                continue;
-            }
-            Path place = classes.relativize(rule.getParent());
-            Path test = copy.resolve("src/test/java").resolve(place).resolve("PenaltyRuleTest.java");
-            Files.createDirectories(test.getParent());
-            Files.writeString(test, (place.toString().isEmpty() ? "" : "package " + place.toString().replace('/', '.') + ";\n")
-                    + supplied);
-        }
+    /** Step 5: a fresh copy builds, its supplied test runs and passes, and the program prints its line. */
+    static void build(Path copy) throws Exception {
         Run tested = maven(copy, "test");
-        boolean given = givenTest(copy, files, tested);
-        List<String> failing = failing(copy);
-        if (given && (!tested.ok() || !failing.isEmpty())) {
-            left.add(tested.ok() ? "The supplied test passes on the files of your commit, but this does not: " + some(failing) + ". A "
-                            + "setting hides the failure, so ./mvnw test still says BUILD SUCCESS. " + settings(files) + AGAIN
-                    : "./mvnw test ends in BUILD FAILURE on the files of your commit, though the supplied test passes. The lines below "
-                            + "say why. Fix it and run ./mvnw test again (step 4)." + AGAIN);
+        if (noDownload(tested)) {
+            return;
+        }
+        if (tested.output().equals(NO_START)) {
+            left.add("mvnw in your commit cannot start as a command, so ./mvnw fails in a fresh clone. Run: git restore --source="
+                    + START + " mvnw. Then run git add mvnw." + AGAIN);
+            return;
+        }
+        List<Path> compiled = find(copy.resolve("target/test-classes"), "PenaltyRuleTest.class");
+        if (!tested.ok() || compiled.isEmpty() || !Files.isRegularFile(reportOf(copy, compiled.get(0)))
+                || !none(report(reportOf(copy, compiled.get(0))), "failures", "errors", "skipped")) {
+            left.add("./mvnw test does not end in BUILD SUCCESS, with the supplied test passing, on the files of your commit. This "
+                    + "exercise changes no code: put back each file the lines below name with git restore --source=" + START
+                    + " <file>, then run ./mvnw test (step 5)." + AGAIN);
             errors(tested, copy);
+            return;
         }
-        runProgram(copy, classes);
-        if (given && tested.ok() && failing.isEmpty()) {
-            library(copy, files);
-            ownPackage(copy, rules, classes, files);
-        }
-    }
-
-    /** Where a setting that stops or hides tests may be, and how to undo it. */
-    static String settings(List<String> files) {
-        return files.contains(".mvn/maven.config") ? "Your commit holds .mvn/maven.config, which was not supplied. Run: git rm "
-                + ".mvn/maven.config." : "Look at what you changed in pom.xml. To put the supplied file back, run: git restore --source="
-                + START + " pom.xml. It takes out a library you added too. Then run git add pom.xml. If you did not change pom.xml, "
-                + "this computer's own Maven settings do this: tell your trainer.";
+        runProgram(copy, copy.resolve("target/classes"));
     }
 
     static Element report(Path xml) throws Exception {
@@ -472,68 +409,6 @@ public class Check {
 
     static boolean none(Element suite, String... counts) {
         return Stream.of(counts).allMatch(c -> suite.getAttribute(c).equals("0"));
-    }
-
-    /** The test classes whose reports hold a failure or an error, whatever Maven said at its end. */
-    static List<String> failing(Path copy) throws Exception {
-        List<String> names = new ArrayList<>();
-        for (Path c : find(copy.resolve("target/test-classes"), null)) {
-            Path xml = reportOf(copy, c);
-            if (Files.isRegularFile(xml) && !none(report(xml), "failures", "errors")) {
-                names.add(className(copy.resolve("target/test-classes"), c));
-            }
-        }
-        return names;
-    }
-
-    /** True when the supplied test ran and passed; if not, one line that says what happened. */
-    static boolean givenTest(Path copy, List<String> files, Run tested) throws Exception {
-        List<Path> compiled = find(copy.resolve("target/test-classes"), "PenaltyRuleTest.class");
-        if (compiled.isEmpty() || !compiled.stream().allMatch(c -> Files.isRegularFile(reportOf(copy, c)))) {
-            if (noDownload(tested)) {
-                return false;
-            }
-            boolean broken = tested.output().contains("COMPILATION ERROR");
-            boolean library = broken && tested.output().contains("package org.hamcrest does not exist");
-            boolean missing = tested.output().contains("Could not resolve dependencies");
-            left.add(library ? "A test in your commit uses Hamcrest, and pom.xml in your commit does not declare it with the right "
-                            + "group and artifact. Add the dependency (Finished early, 1), or take the test out." + AGAIN
-                    : missing ? "Maven cannot find a library that pom.xml in your commit declares. The lines below give its group, "
-                            + "artifact and version. Compare them with the README, letter by letter (Finished early, 1)." + AGAIN
-                    : broken ? "The tests in your commit do not compile. The lines below name the file and the line. Keep the supplied "
-                            + "test and static int daysPerPeriod as they were, and fix only the value (step 3). If you moved PenaltyRule "
-                            + "into a package, each of its tests needs the same package line and the same folder (Finished early, 2)."
-                            + AGAIN
-                    : "./mvnw test does not run the supplied test on the files of your commit. " + settings(files) + AGAIN);
-            if (broken || missing) {
-                errors(tested, copy);
-            }
-            return false;
-        }
-        Path report = null;
-        for (Path c : compiled) {
-            Element suite = report(reportOf(copy, c));
-            if (!suite.getAttribute("tests").equals("1") || !none(suite, "failures", "errors", "skipped")) {
-                report = reportOf(copy, c);
-            }
-        }
-        if (report == null) {
-            return true;
-        }
-        Matcher m = Pattern.compile("expected: <(.*?)> but was: <(.*?)>").matcher(Files.readString(report).replace("&lt;", "<")
-                .replace("&gt;", ">"));
-        left.add("The supplied test does not pass on the files of your commit" + (m.find() ? ": daysPerPeriod is " + m.group(2)
-                + ", and the rule's period is " + m.group(1) + " days" : "") + ". Fix the value (step 3)." + AGAIN);
-        return false;
-    }
-
-    /** The type that daysPerPeriod is declared with in a compiled class, or null when there is no such field. */
-    static String typeOf(Path compiled) {
-        StringWriter said = new StringWriter();
-        ToolProvider.findFirst("javap").orElseThrow().run(new PrintWriter(said), new PrintWriter(new StringWriter()), "-p",
-                compiled.toString());
-        Matcher m = Pattern.compile("(?m)(\\S+) daysPerPeriod;").matcher(said.toString());
-        return m.find() ? m.group(1).replace("java.lang.", "") : null;
     }
 
     static void runProgram(Path copy, Path classes) throws Exception {
@@ -549,94 +424,6 @@ public class Check {
         if (!r.ok() || !r.output().strip().equals(LINE)) {
             left.add("The program ShowReturn in your commit does not print its line, \"" + LINE + "\". Run: git restore --source="
                     + START + " " + PROGRAM + ". Then run git add " + PROGRAM + "." + AGAIN);
-        }
-    }
-
-    // ---- Finished early? ------------------------------------------------------------------------------
-
-    /**
-     * Hamcrest, a dependency of the project itself with test scope, and used by a test that passed. Maven is asked for the version
-     * and the scope, so that one given through a property or dependencyManagement counts too.
-     */
-    static void library(Path copy, List<String> files) throws Exception {
-        if (!report(copy.resolve("pom.xml")).getTextContent().contains("hamcrest")) {
-            return;
-        }
-        Path tree = copy.resolve("target/check-tree.txt");
-        Run asked = maven(copy, "-q", "dependency:tree", "-DoutputFile=" + tree);
-        if (!asked.ok() || !Files.isRegularFile(tree)) {
-            notes.add("Finished early, not checked: ./mvnw dependency:tree did not run here, so the check cannot see the library. Run "
-                    + "this check again, and if it happens twice, tell your trainer.");
-            return;
-        }
-        Matcher m = Pattern.compile("(?m)^[+\\\\]- org[.]hamcrest:hamcrest:jar:([^:\\s]+):(\\w+)").matcher(Files.readString(tree));
-        if (!m.find()) {
-            return;
-        }
-        String unfinished = "Finished early, not complete: pom.xml declares hamcrest, but ";
-        String test = files.stream().filter(f -> f.startsWith("src/test/java/") && f.endsWith("/PeriodReadsWellTest.java"))
-                .findFirst().orElse(null);
-        List<Path> compiled = find(copy.resolve("target/test-classes"), "PeriodReadsWellTest.class");
-        if (!m.group(2).equals("test")) {
-            notes.add(unfinished + "its scope is " + m.group(2) + ", not test.");
-        } else if (!m.group(1).equals("3.0")) {
-            notes.add(unfinished + "its version is " + m.group(1) + ", not 3.0.");
-        } else if (test == null) {
-            notes.add(unfinished + "PeriodReadsWellTest.java is not in your commit.");
-        } else if (!plain(Files.readString(copy.resolve(test))).equals(plain(Files.readString(
-                folder.resolve("given/PeriodReadsWellTest.java"))))) {
-            notes.add(unfinished + "PeriodReadsWellTest.java is not as it was supplied in given.");
-        } else if (compiled.isEmpty() || !Files.isRegularFile(reportOf(copy, compiled.get(0)))
-                || !none(report(reportOf(copy, compiled.get(0))), "failures", "errors", "skipped")) {
-            notes.add(unfinished + "./mvnw test does not run PeriodReadsWellTest.");
-        } else {
-            notes.add("Finished early: hamcrest 3.0 is declared with test scope, and "
-                    + className(copy.resolve("target/test-classes"), compiled.get(0)) + " uses it and passes.");
-        }
-    }
-
-    /** PenaltyRule in a package, in the folder that matches it, and in the jar that Maven makes from the commit. */
-    static void ownPackage(Path copy, List<Path> rules, Path classes, List<String> files) throws Exception {
-        String unfinished = "Finished early, not complete: ";
-        List<String> places = rules.stream().map(r -> classes.relativize(r).toString().replace(".class", "")).toList();
-        String moved = places.stream().filter(p -> p.contains("/")).findFirst().orElse(null);
-        if (moved == null) {
-            if (files.stream().anyMatch(f -> f.matches("src/main/java/.+/PenaltyRule[.]java"))) {
-                notes.add(unfinished + "PenaltyRule.java is in a folder of its own, but it has no package line.");
-            }
-            return;
-        }
-        String test = files.stream().filter(f -> f.endsWith("/PenaltyRuleTest.java")).findFirst().orElse("");
-        String name = moved.replace('/', '.');
-        if (places.size() > 1) {
-            notes.add(unfinished + "PenaltyRule is in your commit twice. Move the file, and leave no copy behind.");
-        } else if (!moved.equals("gov/example/penalty/PenaltyRule")) {
-            notes.add(unfinished + "PenaltyRule is in the package " + name.substring(0, name.lastIndexOf('.'))
-                    + ", and the steps ask for gov.example.penalty.");
-        } else if (!files.contains("src/main/java/" + moved + ".java")) {
-            notes.add(unfinished + "PenaltyRule says it is in the package " + name.substring(0, name.lastIndexOf('.'))
-                    + ", but its file is not at src/main/java/" + moved + ".java.");
-        } else if (!test.equals("src/test/java/" + moved + "Test.java")) {
-            notes.add(unfinished + "PenaltyRule is in its package, but its test is not at src/test/java/" + moved + "Test.java.");
-        } else {
-            // The tests have passed on this copy. A jar in the learner's own target could be older than the commit, so it is not read.
-            Run packaged = maven(copy, "-q", "package", "-DskipTests");
-            boolean holds = false;
-            if (packaged.ok()) {
-                try (Stream<Path> all = Files.list(copy.resolve("target"))) {
-                    for (Path p : all.filter(q -> q.toString().endsWith(".jar")).toList()) {
-                        try (JarFile j = new JarFile(p.toFile())) {
-                            holds |= j.getEntry(moved + ".class") != null;
-                        }
-                    }
-                }
-            }
-            String both = name + " and its test are in their package, ";
-            notes.add(holds ? "Finished early: " + both + "and the jar that ./mvnw package makes from your commit holds the class."
-                    : packaged.ok() ? unfinished + both + "but ./mvnw package makes no jar that holds the class. Look at what you changed "
-                            + "in pom.xml."
-                    : "Finished early, not checked: " + both + "but ./mvnw package did not end in BUILD SUCCESS here. Run ./mvnw clean "
-                            + "package yourself, then this check again.");
         }
     }
 
