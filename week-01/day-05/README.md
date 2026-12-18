@@ -4,6 +4,6 @@ Two practice folders for the "Your turn" slides, then one exercise at the end of
 
 | Session | Exercise | What you do | Done when |
 |---|---|---|---|
-| Morning | [Exercise 1: Report the bad lines, then merge a teammate's change](exercise-01-report-bad-lines-and-merge/README.md) | Make a batch report each line whose amount cannot be read and finish its run, merge a teammate's change to the same lines so both survive, push your branch and write the pull request | `java ../Check.java`, in the folder `work`, prints `Done:` |
+| Morning | [Exercise 1: Report the bad lines, then merge a teammate's change](exercise-01-report-bad-lines-and-merge/README.md) | Make a batch report each line whose amount cannot be read and finish its run, merge a teammate's change to the same lines so both survive, push your branch and write the pull request | `java ../Check.java`, typed in the terminal in the folder `work`, prints `Done:` |
 
 The answer is in [answers/](answers/), in the folder of the same name. Try the exercise first.

@@ -4,9 +4,15 @@
 
 **Scenario:** A batch program reads a file of returns and stops at the first amount it cannot read. You make it report each bad line and finish its run. While you work, your teammate Noor Haddad changes the same lines: she adds a total. The course made up every name, line and amount. `teammate.py` plays Noor.
 
-**Where you work:** the folder `week-01/day-05/exercise-01-report-bad-lines-and-merge` in the course folder, opened in VS Code with **File** > **Open Folder**. Every path below starts there. Commands go in a VS Code terminal (**Terminal** > **New Terminal**). AI tools: none.
+**Where you work:** the folder `week-01/day-05/exercise-01-report-bad-lines-and-merge` in the course folder, opened in VS Code with **File** > **Open Folder**. Every path below starts there. Commands go in a VS Code terminal (**Terminal** > **New Terminal**): type them there rather than using the **Run** button VS Code shows above a Java file. The steps, and the check, expect each command typed in the terminal, in the folder the step names. AI tools: none.
 
-**Start from:** the supplied folder: `java Check.java` prints `Not yet: 5 left.` To start again, see "If you are stuck".
+**Start from:** the supplied folder. Type the check in the terminal, in the exercise folder, before step 1:
+
+```sh
+java Check.java
+```
+
+You should see `Not yet: 5 left.` From step 1 on you work in the folder `work`, one level down, so the same check is typed as `java ../Check.java`: `..` means the folder one up, the exercise folder, where `Check.java` is. Either way it is the same check. To start again, see "If you are stuck".
 
 **What you have:**
 
@@ -22,14 +28,18 @@
 
 **What you need to know first:**
 
-- A `try` block inside a loop deals with one line at a time. When its `catch` block ends, the loop goes on to the next line.
-- `in.getLineNumber()` gives the number of the line just read, counted from 1. `e.getMessage()` gives an exception's reason.
-- A branch is a movable pointer to a commit. `git switch -c` makes one and moves you onto it.
-- `origin` is the repository you cloned from. `git fetch` brings its new commits in and changes none of your files.
-- When two branches change the same lines differently, `git merge` stops and marks both versions in the file.
-- A pull request asks to merge one branch into another. The base receives the change. The compare branch holds it.
+- A `try` block inside a loop deals with one line at a time. When its `catch` block ends, the loop goes on to the next line. In COBOL terms, it is the edit check that writes a bad record to the reject file and reads the next, where the supplied program stops at the first bad record.
+- `in.getLineNumber()` gives the number of the line just read, counted from 1: the record count you would keep to say where a bad record is. `e.getMessage()` gives an exception's reason.
+- Noor's total is a control total: a running sum of the accepted returns' balance due, like one you keep in WORKING-STORAGE and print at the end of the run.
+- A branch is a movable pointer to a commit. `git switch -c` makes one and moves you onto it. It is like copying a member into your own development library to change it, while the production library stays as it is.
+- `HEAD` is the commit you are on now, the last commit of your branch. `HEAD~1` is the one before it.
+- `origin` is the repository you cloned from. `git fetch` brings its new commits in and changes none of your files. `origin/main` is your clone's note of where `main` on `origin` was at your last fetch. It is like getting the latest copy of the shared library without touching your own.
+- When two branches change the same lines differently, `git merge` stops and marks both versions in the file. The marks are three lines, called conflict markers: `<<<<<<<` opens your side, `=======` divides it from the other side, and `>>>>>>>` closes it. In COBOL terms, two programmers changed the same lines of one member, and someone has to put the two changes together by hand.
+- A merge commit is the commit that concludes a merge. It has two parents, the commits it joins: the last one of your branch and the last one of the branch you merged. An ordinary commit has one parent, the commit it was made on.
+- A pull request asks to merge one branch into another. The base receives the change. The compare branch holds it. It is like a change request that someone reviews before code is promoted to production.
+- `git push -u` sends your branch and sets it to track the branch of the same name on `origin`: from then on, `git push` and `git status` know which branch on `origin` is yours.
 
-**Done when:** `java ../Check.java`, run in the folder `work`, prints a line that starts `Done:`.
+**Done when:** `java ../Check.java`, typed in the terminal in the folder `work`, prints a line that starts `Done:`.
 
 The check changes nothing in your repository. It looks for these:
 
@@ -297,7 +307,7 @@ You should see, after about 10 seconds, a line that starts `Done:`. After `Not y
 
 - **You want to start the merge again.** Before its commit, run `git merge --abort` in `work`. Then run `git merge origin/main` again. After its commit, and before you push, run `git log -1 --oneline`. Only if it shows the merge commit, run `git reset --hard HEAD~1`. `HEAD~1` is the commit before the one you are on, so this undoes the merge and any change you have not committed.
 - **The file also has a line that starts `|||||||`.** Delete it and the lines below it, down to `=======`: they show the code before both changes.
-- **`git merge` says `Not possible to fast-forward`.** Run `git merge --no-ff origin/main`.
+- **`git merge` says `Not possible to fast-forward`.** A fast-forward moves your branch forward to the other branch's commit without a merge commit, and your Git is set to allow only that. Run `git merge --no-ff origin/main`, which makes a merge commit.
 - **You want to start the whole exercise again.** Open a new terminal in the course folder, and run the command below. It removes your work in this exercise and runs `start.py` for you. Then go on from step 1's `git clone`.
 
   ```sh
