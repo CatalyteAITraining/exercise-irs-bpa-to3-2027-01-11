@@ -20,6 +20,11 @@ LINK = re.compile(r"\]\(([^)\s#]+)(?:#[^)]*)?\)")
 NOT_EXERCISES = {"answers", "figures"}           # a day's folders that hold no exercise
 
 
+def practice(name: str) -> bool:
+    """A folder for the slides' "Your turn" steps (practice, practice-project, ...), not an exercise."""
+    return name == "practice" or name.startswith("practice-")
+
+
 def tracked() -> list[pathlib.Path]:
     """Every file git would commit here (tracked, or new and not ignored); every file on disk when
     this folder is not the top of its own Git checkout."""
@@ -41,7 +46,8 @@ exercises = 0
 for day in days:
     if not (day / "README.md").is_file():
         problems.append(f"{day.relative_to(ROOT)}/: no README.md")
-    for folder in (p for p in day.iterdir() if p.is_dir() and not p.name.startswith(".") and p.name not in NOT_EXERCISES):
+    for folder in (p for p in day.iterdir() if p.is_dir() and not p.name.startswith(".") and p.name not in NOT_EXERCISES
+                   and not practice(p.name)):
         exercises += 1
         answer = day / "answers" / folder.name
         notebook = (folder / "exercise.ipynb").is_file()

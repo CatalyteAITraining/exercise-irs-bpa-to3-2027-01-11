@@ -22,6 +22,10 @@ did in another exercise.
 
 ## Where you work
 
+[WORKSTATION.md](WORKSTATION.md) is a short guide to the workstation: opening the course folder,
+getting each day's files, reading a README, running checks, and the usual surprises. Keep it open in
+week 1.
+
 - **VS Code on the Google Cloud Workstation:** open the course folder, or one exercise's folder, with
   **File** > **Open Folder**. Type each command in a VS Code terminal (**Terminal** > **New Terminal**).
   The terminal starts in the folder you opened: `pwd` prints which one it is in.
@@ -62,6 +66,18 @@ did in another exercise.
    prints `Setup OK`. If it prints `Missing:`, follow each line and run the check again. It does
    not build a project or look at VS Code: day 1's exercise shows whether those work.
 
+4. Add Java to VS Code. The workstation's VS Code has no Java extension, so it cannot mark mistakes
+   in Java code until you add one:
+   1. Click the Extensions icon (four squares) in the left bar, and search for `redhat.java`.
+   2. On **Language Support for Java(TM) by Red Hat**, click the small arrow beside the blue button and
+      choose **Install Release Version**. The blue button itself installs a test version.
+   3. When asked whether you trust the publisher Red Hat ("not verified" is the label of the store the
+      workstation uses), choose **Trust Publisher & Install**. It takes under a minute.
+
+   The first time you open a Java project, two pop-ups appear: a usage-data question (choose **Deny**
+   or close it) and an offer of the Extension Pack for Java (close it; it is not needed). The status bar
+   says `Java: Ready` 10 to 20 seconds later.
+
 ### If setup needs attention
 
 - **Git name or email missing:** run the two `git config --global` commands in step 1, with your own
@@ -69,6 +85,8 @@ did in another exercise.
 - **Java is older than 21:** `java -version` names the version. Tell the trainer.
 - **Maven Central cannot be reached:** tell the trainer. No exercise builds until the wrapper can
   download.
+- **VS Code marks nothing in a Java file with a mistake:** the Java extension is missing, or still
+  starting. Do step 4, and wait for `Java: Ready` in the status bar.
 - **VS Code shows red marks in a Java file that builds:** open the exercise's own folder with
   **File** > **Open Folder**, so the Java extension reads the project's `pom.xml`. On day 1, open
   `practice` instead, the clone you make inside that folder.
@@ -116,10 +134,12 @@ when the copy is made, and it keeps a copy you saved there earlier. If `git pull
 To discard your work in one exercise, run its reset from the course folder:
 
 ```sh
-python3 reset.py <exercise folder>
+python3 reset.py <folder>
 ```
 
-In place of `<exercise folder>`, type the folder's name, without `<` or `>`.
+In place of `<folder>`, type the folder's path from the course folder, without `<` or `>`. For
+example: `python3 reset.py week-01/day-01/practice`. The path matters because several days have a
+folder named `practice` or `practice-project`. An exercise's README gives you its whole line.
 
 Reset puts that folder back as it was supplied: your edits in it are removed, and its starting files
 are made again. It also removes every repository made inside the folder, with all that you committed and
