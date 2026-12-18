@@ -31,11 +31,13 @@ with its error lines).
 
 ## The debrief questions: the trainer's answers
 
-1. **"Which command told you your commit was not on GitHub yet, and what did it say?"** `git status`, run
+1. **"After your commit and before your push, which command told you the commit was only in your clone,
+   `practice`, and not yet in the repository you cloned from? What did it say?"** `git status`, run
    after `git commit` and before `git push`: `Your branch is ahead of 'origin/main' by 1 commit.` After the
    push it says `Your branch is up to date with 'origin/main'.` A learner may name `git commit`'s own output:
-   it says what was saved, not where, so ask which line says "not sent yet". With `practice.git` the
-   "GitHub" is the folder, and the line is the same.
+   it says what was saved, not where, so ask which line says "not sent yet". The repository cloned from is
+   `practice.git` in the default setup, or the learner's own one on GitHub; the line is the same for both.
+   The question used to say "not on GitHub yet", which did not fit learners who pushed to `practice.git`.
 2. **"In the build's last lines, how many tests ran, and how do you know they passed?"** One:
    `Tests run: 1, Failures: 0, Errors: 0, Skipped: 0`, then `BUILD SUCCESS`. `Failures: 0` and `Errors: 0`
    say the test passed. `BUILD SUCCESS` alone does not say a test ran: a build with no tests ends the same

@@ -13,12 +13,12 @@
 - `start.py`: makes the repository you clone, `practice.git`. It stands in for your own practice repository on GitHub.
 - `Check.java`: the check. You do not need `history` now.
 
-**What you need to know first** (all from today's slides):
+**What you need to know first** (all from today's slides). Each line ends with the nearest mainframe idea, and what differs:
 
-- A terminal is always in one folder. `pwd` prints which one, and `cd` moves you to another.
-- `git status` tells you what Git sees. Run it before and after each Git command.
-- `git add` chooses a change, and `git commit` saves it as a version on your machine. `git push` sends your commits to the repository you cloned from.
-- `./mvnw test` compiles the project and runs its tests in one command.
+- A terminal is always in one folder. `pwd` prints which one, and `cd` moves you to another. *From the mainframe:* like the data set level you type in ISPF option 3.4, it sets which files you see; unlike data sets, folders sit inside other folders.
+- `git status` tells you what Git sees. Run it before and after each Git command. *From the mainframe:* if your shop uses a library manager such as Endevor or ChangeMan, it is like listing the members you have changed and not yet signed back in; here it covers every file of the project at once.
+- `git add` chooses a change, and `git commit` saves it as a version on your machine. `git push` sends your commits to the repository you cloned from. *From the mainframe:* a commit is like signing a member back in with a comment, so it gets a level you can go back to, and a push is like promoting it to the shared stage; unlike a member's level, a commit records the whole project, and your clone keeps all its history on your machine.
+- `./mvnw test` compiles the project and runs its tests in one command. *From the mainframe:* like submitting a compile job with a test step and reading its return code; `BUILD SUCCESS` plays the part of return code 0, and you read the result in the terminal, not in the job's output.
 
 **Done when:** `java ../Check.java`, run in the folder `practice`, prints a line that starts `Done:`.
 
@@ -211,6 +211,6 @@ None of these is checked, and `Done:` does not need them. Do them in `practice`,
 
 ### Afterwards, together
 
-1. Which command told you your commit was not on GitHub yet, and what did it say?
+1. After your commit and before your push, which command told you the commit was only in your clone, `practice`, and not yet in the repository you cloned from? What did it say?
 2. In the build's last lines, how many tests ran, and how do you know they passed?
 3. Suppose your practice repository is on GitHub and your workstation is lost. What do you still have if it happens after the commit but before the push, and what if it happens after the push?
