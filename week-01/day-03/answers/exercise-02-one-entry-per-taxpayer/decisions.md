@@ -155,7 +155,7 @@ Each case is a fresh copy of the exercise folder with the change named, run with
 | `mvnw` deleted | `Not yet: the Maven wrapper is missing: this folder needs mvnw and .mvn/wrapper/maven-wrapper.properties. To get them back, run this in this folder: git restore mvnw .mvn` |
 
 After the commit, from a fresh clone tagged `start`: the answer copied in gave `Done:`; then `python3
-../../../reset.py exercise-02-one-entry-per-taxpayer` printed `exercise-02-one-entry-per-taxpayer is back as it
+../../../reset.py week-01/day-03/exercise-02-one-entry-per-taxpayer` printed `week-01/day-03/exercise-02-one-entry-per-taxpayer is back as it
 was supplied.` and the check printed `Not yet: 7 left.` again. With `start` moved to the commit before this
 exercise (a clone made before the day, given it by `git pull`), the reset restored the folder from `HEAD`
 and the check again printed `Not yet: 7 left.`.

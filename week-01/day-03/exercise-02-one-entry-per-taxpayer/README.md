@@ -6,7 +6,7 @@
 
 **Where you work:** the folder `week-01/day-03/exercise-02-one-entry-per-taxpayer` in the course folder, opened in VS Code with **File** > **Open Folder**. Every path below starts there. Commands go in a VS Code terminal (**Terminal** > **New Terminal**). AI tools: none.
 
-**Start from:** the supplied project: `java Check.java` prints `Not yet: 7 left.` To get the files again, run this in the terminal in the exercise folder: `python3 ../../../reset.py exercise-02-one-entry-per-taxpayer`. It removes your changes here.
+**Start from:** the supplied project: `java Check.java` prints `Not yet: 7 left.` To get the files again, run this in the terminal in the exercise folder: `python3 ../../../reset.py week-01/day-03/exercise-02-one-entry-per-taxpayer`. It removes your changes here.
 
 You'll see failing tests and build errors on purpose here. Reading them is the skill.
 
