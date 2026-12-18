@@ -27,8 +27,9 @@ import java.util.regex.Pattern;
  * you are not shown, on a file that does not exist, on returns.txt and on two broken files you are not
  * shown, and sees whether read leaves the file open. It reads ReturnFile.java for a try-with-resources
  * and the encoding, runs ./mvnw test, and runs your tests again against three wrong versions of
- * fromLine, on each of which one of your tests must fail. It calls ReturnJson.of on a return you are
- * not shown, and sees that ReturnJsonTest ran and passed. It prints "Not yet: N left." and one line
+ * fromLine, on each of which one of your tests must fail. If you wrote ReturnJson and ReturnJsonTest
+ * ("Finished early?", item 2), it calls ReturnJson.of on a return you are not shown, and sees that
+ * ReturnJsonTest ran and passed. It prints "Not yet: N left." and one line
  * for each thing left, or a "Done:" line. You do not need to read this code.
  */
 public class Check {
@@ -94,6 +95,7 @@ public class Check {
             readWorks = checkRead(loader, exceptionWorks, givenIntact, folder, work);
             checkJson(loader);
         }
+        boolean jsonWritten = Files.isRegularFile(folder.resolve("src/main/java/returns/ReturnJson.java"));
         checkJsonTestSource(folder.resolve("src/test/java/returns/ReturnJsonTest.java"));
         checkSource(folder.resolve("src/main/java/returns/ReturnFile.java"));
         checkTests(folder, exceptionWorks && readWorks);
@@ -102,8 +104,9 @@ public class Check {
             System.out.println("Done: ReturnFile.read reads a file you were not shown inside try-with-resources, as "
                     + "UTF-8, and closes it; it refuses line 27 of returns.txt and two broken lines you were not shown "
                     + "with MalformedLineException, which names the field and the value and keeps the "
-                    + "NumberFormatException as its cause; ReturnJson keeps money as plain digits and your JSON "
-                    + "test passed; and " + testsPassed + " test(s) passed, yours among them, "
+                    + "NumberFormatException as its cause; "
+                    + (jsonWritten ? "ReturnJson keeps money as plain digits and your JSON test passed; " : "")
+                    + "and " + testsPassed + " test(s) passed, yours among them, "
                     + "each wrong version of fromLine failing one of yours.");
             return;
         }
@@ -183,19 +186,17 @@ public class Check {
 
     static final List<String> JSON_PARTS = List.of("id", "name", "status", "income", "balanceDue", "received");
 
-    /** Step 6: a record of six String parts whose of keeps each amount as plain digits. */
+    /** "Finished early?" item 2, when ReturnJson exists: a record of six String parts whose of keeps money as plain digits. */
     static void checkJson(ClassLoader loader) throws Exception {
         Class<?> rj;
         try {
             rj = loader.loadClass(P + "ReturnJson");
         } catch (ClassNotFoundException e) {
-            left.add("src/main/java/returns/ReturnJson.java: no ReturnJson was built. Write the record ReturnJson, in "
-                    + "package returns, with its method of (step 6).");
-            return;
+            return;   // "Finished early?" item 2 is not started: nothing to check
         }
         if (!rj.isRecord()) {
             left.add("ReturnJson is a class, not a record. Write it as public record ReturnJson(String id, String name, "
-                    + "String status, String income, String balanceDue, String received) (step 6).");
+                    + "String status, String income, String balanceDue, String received) (Finished early?, item 2).");
             return;
         }
         List<String> names = new ArrayList<>();
@@ -206,7 +207,7 @@ public class Check {
         }
         if (!names.equals(JSON_PARTS) || !allStrings) {
             left.add("ReturnJson's parts are " + names + ". Give it six String parts, in this order: " + JSON_PARTS
-                    + ", so money stays a string (step 6).");
+                    + ", so money stays a string (Finished early?, item 2).");
             return;
         }
         Class<?> tr = loader.loadClass(P + "TaxReturn");
@@ -217,7 +218,7 @@ public class Check {
             of = null;
         }
         if (of == null || !Modifier.isStatic(of.getModifiers()) || of.getReturnType() != rj) {
-            left.add("ReturnJson: write public static ReturnJson of(TaxReturn r). The check calls it (step 6).");
+            left.add("ReturnJson: write public static ReturnJson of(TaxReturn r). The check calls it (Finished early?, item 2).");
             return;
         }
         // A return the README does not show. Its income, 1E+3, is 1000 written as a power of ten:
@@ -233,7 +234,7 @@ public class Check {
         try {
             made = of.invoke(null, r);
         } catch (InvocationTargetException e) {
-            left.add("ReturnJson.of stopped with " + e.getCause() + " (step 6).");
+            left.add("ReturnJson.of stopped with " + e.getCause() + " (Finished early?, item 2).");
             return;
         }
         List<String> want = List.of("R-4105", "Kai Lund", "J", "1000", "0.50", "2027-04-15");
@@ -248,23 +249,21 @@ public class Check {
                     default -> "Copy it from the return";
                 };
                 left.add("ReturnJson.of on a return you were not shown, income 1E+3 (1000): " + JSON_PARTS.get(i) + " is "
-                        + quote(got) + ", not \"" + want.get(i) + "\". " + hint + " (step 6).");
+                        + quote(got) + ", not \"" + want.get(i) + "\". " + hint + " (Finished early?, item 2).");
                 return;
             }
         }
     }
 
-    /** Step 6: the JSON test exists and goes through Jackson both ways; checkTests sees that it passed. */
+    /** "Finished early?" item 2, when ReturnJsonTest.java exists: the JSON test goes through Jackson both ways; checkTests sees that it passed. */
     static void checkJsonTestSource(Path file) throws Exception {
         if (!Files.isRegularFile(file)) {
-            left.add("src/test/java/returns/ReturnJsonTest.java is missing. Write the test of step 6: one return to "
-                    + "JSON and back (step 6).");
-            return;
+            return;   // "Finished early?" item 2 is not started: nothing to check
         }
         String src = Files.readString(file);
         if (!src.contains("writeValueAsString") || !src.contains("readValue")) {
             left.add("ReturnJsonTest.java: write the return with writeValueAsString and read it back with readValue, "
-                    + "so the test goes through Jackson both ways (step 6).");
+                    + "so the test goes through Jackson both ways (Finished early?, item 2).");
         }
     }
 
@@ -688,7 +687,7 @@ public class Check {
                 continue;
             }
             if (c[0].equals(P + "ReturnJsonTest")) {
-                continue;   // step 6's test: judged on its own below, not against the wrong versions
+                continue;   // "Finished early?" item 2's test: judged on its own below, not against the wrong versions
             }
             switch (c[2]) {
                 case "skipped" -> ownSkipped.add(name);
@@ -703,9 +702,9 @@ public class Check {
                 .allMatch(c -> c[2].equals("passed"));
         if (jsonRan && !jsonPassed) {
             left.add("./mvnw test: ReturnJsonTest did not pass. The lines below this list say what it expected "
-                    + "(step 6).");
+                    + "(Finished early?, item 2).");
         } else if (!jsonRan && Files.isRegularFile(folder.resolve("src/test/java/returns/ReturnJsonTest.java"))) {
-            left.add("./mvnw test ran no test in ReturnJsonTest. Give it a method marked @Test (step 6).");
+            left.add("./mvnw test ran no test in ReturnJsonTest. Give it a method marked @Test (Finished early?, item 2).");
         }
         if (given == null) {
             left.add("./mvnw test did not run the given test ReturnFileTest." + GIVEN_TEST + ". Get it back with: git "

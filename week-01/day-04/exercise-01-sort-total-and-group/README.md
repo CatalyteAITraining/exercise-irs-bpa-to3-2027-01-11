@@ -8,7 +8,7 @@
 
 **Where you work:** the folder `week-01/day-04/exercise-01-sort-total-and-group` in the course folder, opened in VS Code with **File** > **Open Folder**. Every path below starts there. Commands go in a VS Code terminal (**Terminal** > **New Terminal**). AI tools: none.
 
-**Start from:** the supplied project: `java Check.java` prints `Not yet: 6 left.` To get the files again, run this in the terminal in the exercise folder: `python3 ../../../reset.py exercise-01-sort-total-and-group`. It removes your changes here.
+**Start from:** the supplied project: `java Check.java` prints `Not yet: 6 left.` To get the files again, run this in the terminal in the exercise folder: `python3 ../../../reset.py week-01/day-04/exercise-01-sort-total-and-group`. It removes your changes here.
 
 **What you have:**
 
@@ -23,8 +23,17 @@
 
 **What you need to know first:**
 
+From COBOL, in one line each:
+
+- A sort by two keys is a sort step with two keys, such as DFSORT's `SORT FIELDS` with the balance descending, then the name ascending. In Java the comparator says the keys, and the sort runs inside the program.
+- `filter` is a record selection, like DFSORT's `INCLUDE COND`: it keeps the records that pass a test.
+- `reduce` is the running total you keep in a WORKING-STORAGE field and ADD to for each record, written as one step with a starting value.
+- `groupingBy` with `counting` is a control break on the filing status that counts each group, except that the records need not be sorted by status first.
+
+In Java:
+
 - `TaxReturn::balanceDue` is a method reference: the same as `r -> r.balanceDue()` (section 4).
-- `Comparator.comparing(TaxReturn::balanceDue)` orders by one key, smallest first. `reversed()` "Returns a comparator that imposes the reverse ordering of this comparator." `thenComparing` breaks ties (section 5).
+- `Comparator.comparing(TaxReturn::balanceDue)` orders by one key, smallest first. `reversed()` "Returns a comparator that imposes the reverse ordering of this comparator." `thenComparing` breaks ties (section 5). `comparing` is a static method of the interface `Comparator`, so you call it on the name `Comparator`. `reversed()` and `thenComparing` are **default methods** of `Comparator`: methods that an interface gives with their code written, so every comparator has them and you call them on a comparator you already have.
 - `returns.stream()` starts a pipeline. `filter` keeps the records a test accepts, `map` turns each into something else, and `reduce` folds what is left into one value. A stream "does not modify its source" (sections 6 and 7).
 - `reduce(BigDecimal.ZERO, BigDecimal::add)` adds `BigDecimal` values. The starting value "must be an identity for the accumulator function" (section 7).
 - `toList()` gathers a stream into a list you cannot change. `Collectors.groupingBy(KEY, Collectors.counting())`, where KEY gives each record's key, gives a map from each key to how many records have it (section 8). A key that no record has gets no entry.
@@ -97,7 +106,7 @@ Terminal:
 java -cp target/classes returns.Main
 ```
 
-You should see `Work queue: 20 returns. The first 8:`, then `R-2008  4980.75  Parker Doyle` first, and the three that owe 1875.00 as `R-2006` (Casey Nolan), `R-2001` (Morgan Hale), `R-2010` (Skyler Ruiz).
+You should see `Work queue: 20 returns. The first 8:`, then `R-2008  4980.75  Parker Doyle` first. Find the three that owe 1875.00 in the list, and compare their order with your prediction.
 
 If the build stops with `cannot find symbol`, `symbol:   method balanceDue()`, `location: variable r of type java.lang.Object`, read the last line: Java took `r` as an `Object`. That happens when a lambda, `r -> r.balanceDue()`, sits inside `Comparator.comparing(...)` with `.reversed()` after it: Java cannot tell the lambda's type. Write the method reference `TaxReturn::balanceDue` there instead.
 

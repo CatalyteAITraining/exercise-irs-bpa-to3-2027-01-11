@@ -68,6 +68,28 @@ reason, and the day's JSON point in the core. These changed:
   income 1E+3 (1000): income is "1E+3", not "1000". Write each amount with toPlainString(), which gives
   plain digits and never a power of ten (step 6).
 
+## What changed after the Week 1 exercises review (2026-12-18)
+
+- The JSON step (step 6) is now "Finished early?" item 2: the afternoon held try-with-resources, an
+  exception of your own, a test first, a choice of where to catch, and JSON. The old item 2 (the JSON
+  file) is item 3 and builds on it; the research item is item 4. Step 7 is now step 6. The core
+  answer no longer holds `ReturnJson` and `ReturnJsonTest`; they are in `stretch/`.
+- `Check.java` checks `ReturnJson` and `ReturnJsonTest` only when the learner has written them, so
+  the supplied start prints `Not yet: 8 left.` and the core gives `Done:` with no JSON. Checked
+  2026-12-18 on the course team's Linux machine: the start prints `Not yet: 8 left.`; `commands.sh`
+  ends `Done: ... and 2 test(s) passed ...`; the answer with the stretch over it ends `Done: ...
+  ReturnJson keeps money as plain digits and your JSON test passed; and 4 test(s) passed ...`.
+- Step 5 no longer says that only one place knows both the field and the text, which gave the
+  choice away. It asks what each place has in hand when the exception reaches it, and says to open
+  the hint only after writing `decisions.txt`. "Afterwards, together" question 3 no longer asks which
+  other place could name the field; it compares two learners' choices.
+- "What you need to know first" defines superclass and subtype, and opens with four one-line COBOL
+  bridges: OPEN and CLOSE, an `IS NUMERIC` edit, an abend, a test deck.
+- The reset line gives the whole path, `week-01/day-04/exercise-02-refuse-a-broken-line`, for
+  Day 1's `reset.py`, which finds a folder by its day's path.
+
+The 2026-12-16 notes below describe step 6 as it was then.
+
 ## What the starting files do
 
 - `TaxReturn` and `FilingStatus` are the reading's anchor, made `public` in package `returns`. The
