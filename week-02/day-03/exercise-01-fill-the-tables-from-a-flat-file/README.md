@@ -151,6 +151,9 @@ You should see nothing from `diff`, then a line that starts `Done:`. After `Not 
 
 ### If you are stuck
 
+- **You pressed a Run button (▶), and the check prints `Not yet: this terminal does not know` or `there is no`.** The button can run the check in another terminal or folder. In the terminal where you loaded the connection, in this folder, type `java Check.java`.
+- **A supplied file or folder is missing**, such as `files` or `expected`. Copy your own files to another place, then use the last command in this list. It puts every file back as supplied, yours too.
+- **This exercise's whole folder is missing.** In the course folder, run `git pull --no-rebase --no-edit`. If it is still missing, run `git restore week-02/day-03`, which also puts back the supplied text of every file you changed under `day-03`.
 - **The error says `connection to server` and `failed`**: this terminal has not loaded the connection. Run `source ../../connect.sh` in this folder. If the message stays, tell your trainer.
 - **`No such file or directory`**: the terminal is in another folder. Close it. Open this exercise's folder with **File** > **Open Folder**, then a new terminal.
 - **`duplicate key value violates unique constraint "case_worker_pk"`**: either the same worker comes twice in your `SELECT`, or you loaded twice into one database. Start with `dropdb loads`.
