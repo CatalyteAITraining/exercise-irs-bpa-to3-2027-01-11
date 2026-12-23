@@ -1,0 +1,11 @@
+[
+  {"caseId": "given-1", "run": 1, "action": "SEND_NOTICE", "reason": "Money is owed and nothing was paid."},
+  {"caseId": "given-1", "run": 2, "action": "SEND_NOTICE", "reason": "The due date has passed and the balance is open."},
+  {"caseId": "given-1", "run": 3, "action": "SEND_NOTICE", "reason": "A part of the tax was paid."},
+  {"caseId": "given-2", "run": 1, "action": "CLOSE_CASE", "reason": "The tax was paid on time and nothing is owed."},
+  {"caseId": "given-2", "run": 2, "action": "RECORD_PENALTY", "reason": "The tax was not paid before the due date."},
+  {"caseId": "given-2", "run": 3, "action": "CLOSE_CASE", "reason": "Payment on the due date is on time."},
+  {"caseId": "given-3", "run": 1, "action": "RECORD_PENALTY", "reason": "The tax was paid 78 days late."},
+  {"caseId": "given-3", "run": 2, "action": "REFER_TO_PERSON", "reason": "The filer asks that no penalty be charged."},
+  {"caseId": "given-3", "run": 3, "action": "CLOSE_CASE", "reason": "Nothing is owed any more."}
+]

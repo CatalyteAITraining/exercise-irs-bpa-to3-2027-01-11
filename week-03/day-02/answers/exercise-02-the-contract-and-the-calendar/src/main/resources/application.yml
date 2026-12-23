@@ -1,0 +1,15 @@
+# The settings of every start. A profile's own file, such as application-dev.yml, can change some of them.
+spring:
+  application:
+    name: case-desk
+server:
+  port: 8080
+casedesk:
+  sample-cases: false
+  late-payment:
+    monthly-rate: "0.005"
+    max-rate: "0.25"
+  calendar:
+    url: http://localhost:8090
+    connect-timeout: 1s
+    read-timeout: 2s

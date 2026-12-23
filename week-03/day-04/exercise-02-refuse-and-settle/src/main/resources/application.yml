@@ -1,0 +1,32 @@
+# The settings of every start. A profile's own file, such as application-dev.yml, can change some of them.
+spring:
+  application:
+    name: case-desk
+  datasource:
+    # An address, a user or a password of your own goes in the environment, never in this file.
+    url: ${CASEDESK_DB_URL:jdbc:postgresql://localhost:5432/casedesk}
+    username: ${CASEDESK_DB_USER:postgres}
+    password: ${CASEDESK_DB_PASSWORD:}
+    hikari:
+      data-source-properties:
+        # Without this, PostgreSQL adds the values of a refused row to its error, and they land in our log.
+        logServerErrorDetail: false
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Flyway makes the tables, and Hibernate changes none. At the start it checks that the classes and the tables agree.
+      ddl-auto: validate
+logging:
+  level:
+    # ErrorHandler already writes one line about a refused row. This stops Hibernate from adding two more.
+    org.hibernate.orm.jdbc.error: "OFF"
+server:
+  port: 8080
+casedesk:
+  late-payment:
+    monthly-rate: "0.005"
+    max-rate: "0.25"
+  calendar:
+    url: http://localhost:8090
+    connect-timeout: 1s
+    read-timeout: 2s

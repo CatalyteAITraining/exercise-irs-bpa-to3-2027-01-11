@@ -1,0 +1,95 @@
+diff --git a/src/main/java/casedesk/penalties/LatePaymentRule.java b/src/main/java/casedesk/penalties/LatePaymentRule.java
+index 39a5dd8..e434a6d 100644
+--- a/src/main/java/casedesk/penalties/LatePaymentRule.java
++++ b/src/main/java/casedesk/penalties/LatePaymentRule.java
+@@ -10,6 +10,8 @@ import org.springframework.stereotype.Component;
+ @Component
+ public class LatePaymentRule {
+ 
++    private static final BigDecimal MONTHLY_RATE = new BigDecimal("0.005");
++
+     private final LatePaymentSettings settings;
+ 
+     public LatePaymentRule(LatePaymentSettings settings) {
+@@ -27,7 +29,7 @@ public class LatePaymentRule {
+     }
+ 
+     public BigDecimal amount(BigDecimal unpaidTax, int months) {
+-        BigDecimal rate = settings.monthlyRate().multiply(BigDecimal.valueOf(months)).min(settings.maxRate());
++        BigDecimal rate = MONTHLY_RATE.multiply(BigDecimal.valueOf(months)).min(settings.maxRate());
+         return unpaidTax.multiply(rate).setScale(2, RoundingMode.HALF_UP);
+     }
+ }
+diff --git a/src/main/java/casedesk/penalties/PenaltyController.java b/src/main/java/casedesk/penalties/PenaltyController.java
+index e6e64e3..44bce86 100644
+--- a/src/main/java/casedesk/penalties/PenaltyController.java
++++ b/src/main/java/casedesk/penalties/PenaltyController.java
+@@ -1,6 +1,5 @@
+ package casedesk.penalties;
+ 
+-import jakarta.validation.Valid;
+ import org.springframework.http.HttpStatus;
+ import org.springframework.web.bind.annotation.PathVariable;
+ import org.springframework.web.bind.annotation.PostMapping;
+@@ -8,7 +7,7 @@ import org.springframework.web.bind.annotation.RequestBody;
+ import org.springframework.web.bind.annotation.ResponseStatus;
+ import org.springframework.web.bind.annotation.RestController;
+ 
+-/** Reads the request, has its fields checked, calls the service, and gives back the answer. */
++/** Reads the request, calls the service, and gives back the answer. */
+ @RestController
+ public class PenaltyController {
+ 
+@@ -20,7 +19,7 @@ public class PenaltyController {
+ 
+     @PostMapping("/api/cases/{caseId}/penalties")
+     @ResponseStatus(HttpStatus.CREATED)
+-    public PenaltyView record(@PathVariable int caseId, @Valid @RequestBody PenaltyRequest request) {
++    public PenaltyView record(@PathVariable int caseId, @RequestBody PenaltyRequest request) {
+         return service.record(caseId, request);
+     }
+ }
+diff --git a/src/main/java/casedesk/penalties/PenaltyService.java b/src/main/java/casedesk/penalties/PenaltyService.java
+index 7291e67..c1d338a 100644
+--- a/src/main/java/casedesk/penalties/PenaltyService.java
++++ b/src/main/java/casedesk/penalties/PenaltyService.java
+@@ -49,7 +49,7 @@ public class PenaltyService {
+         penalties.save(penalty);
+         notes.add(caseId, request.workerNo(), request.note());
+ 
+-        log.info("Late-payment penalty recorded caseId={} penaltyId={}", caseId, penalty.getPenaltyId());
++        log.info("Penalty recorded {}", request);
+         return new PenaltyView(penalty.getPenaltyId(), caseId, months, amount);
+     }
+ }
+diff --git a/src/test/java/casedesk/penalties/PenaltyApiTests.java b/src/test/java/casedesk/penalties/PenaltyApiTests.java
+index 36430cb..58c51c6 100644
+--- a/src/test/java/casedesk/penalties/PenaltyApiTests.java
++++ b/src/test/java/casedesk/penalties/PenaltyApiTests.java
+@@ -2,7 +2,6 @@ package casedesk.penalties;
+ 
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+ 
+ import java.math.BigDecimal;
+@@ -48,18 +47,6 @@ class PenaltyApiTests {
+         assertEquals(List.of("Paid in full by check."), savedNotes(), "the notes saved for case 1050");
+     }
+ 
+-    @Test
+-    void refusesABlankNote() throws Exception {
+-        mvc.perform(post("/api/cases/1050/penalties").contentType(MediaType.APPLICATION_JSON).content("""
+-                        {"unpaidTax": 1480.00, "dueOn": "2026-04-15", "paidOn": "2026-07-02", "workerNo": "W15",
+-                         "note": "   "}"""))
+-                .andExpect(status().isBadRequest())
+-                .andExpect(jsonPath("$.code").value("CHECK_THE_FIELDS"));
+-
+-        assertEquals(List.of(), savedAmounts(), "the penalties saved for case 1050");
+-        assertEquals(List.of(), savedNotes(), "the notes saved for case 1050");
+-    }
+-
+     private List<BigDecimal> savedAmounts() {
+         return jdbc.sql("SELECT amount FROM late_payment_penalty WHERE case_id = 1050").query(BigDecimal.class).list();
+     }

@@ -1,0 +1,20 @@
+# The practice database is its own, so nothing here touches the exercises.
+spring:
+  main:
+    banner-mode: "off"
+  datasource:
+    url: ${PRACTICE_DB_URL:jdbc:postgresql://localhost:5432/practice}
+    username: ${CASEDESK_DB_USER:postgres}
+    password: ${CASEDESK_DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+logging:
+  pattern:
+    # Only the message, so the SQL is easy to read.
+    console: "%msg%n%ex{0}"
+  level:
+    root: error
+    # Prints each SQL statement that Hibernate sends, and each one sent by JdbcClient.
+    org.hibernate.SQL: debug
+    org.springframework.jdbc.core.JdbcTemplate: debug

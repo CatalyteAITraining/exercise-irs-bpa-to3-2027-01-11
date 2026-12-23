@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: Case desk
+  version: 1.0.0
+paths:
+  /api/cases/{caseId}:
+    get:
+      summary: Look up one case
+      parameters:
+        - $ref: "#/components/parameters/CaseId"
+      responses:
+        "200":
+          description: The case
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Case" }
+        "400": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+components:
+  parameters:
+    CaseId:
+      name: caseId
+      in: path
+      required: true
+      description: The case's number
+      schema: { type: integer, example: 1050 }
+  responses:
+    Error:
+      description: The request was refused, and the code says why. Every error of this service has this form.
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+  schemas:
+    Case:
+      type: object
+      required: [caseId, returnNo, issue, status, openedOn, balanceDue]
+      properties:
+        caseId: { type: integer }
+        returnNo: { type: string }
+        issue: { type: string }
+        status: { type: string, enum: [open, on hold, closed] }
+        openedOn: { type: string, format: date }
+        balanceDue: { type: number, description: Dollars and cents }
+    PenaltyRequest:
+      type: object
+      required: [dueOn, workerNo]
+      properties:
+        dueOn: { type: string, format: date }
+        workerNo: { type: string, pattern: "^W[0-9]{2}$", example: W15 }
+    Problem:
+      type: object
+      required: [title, status, detail, code]
+      properties:
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        code: { type: string, example: CASE_NOT_FOUND }
+        fields:
+          type: array
+          description: The fields that broke a rule, when the code is CHECK_THE_FIELDS and the body could be read
+          items: { type: string }

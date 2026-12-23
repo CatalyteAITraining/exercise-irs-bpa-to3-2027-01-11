@@ -1,0 +1,5 @@
+A kept copy of the analyser's report on this folder as supplied, for a workstation where it cannot run.
+
+PMD Failure: casedesk.reports.OpenCaseFile:21 Rule:CloseResource Priority:3 Ensure that resources like this BufferedWriter object are closed after use.
+PMD Failure: casedesk.reports.OpenCaseFile:27 Rule:AvoidCatchingGenericException Priority:3 Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block.
+PMD Failure: casedesk.reports.OpenCaseFile:41 Rule:UselessPureMethodCall Priority:3 Do not call pure method setScale if the result is not used..

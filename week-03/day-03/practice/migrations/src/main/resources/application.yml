@@ -1,0 +1,16 @@
+# The practice database is its own, so nothing here touches the exercises.
+spring:
+  main:
+    banner-mode: "off"
+  datasource:
+    url: ${MIGRATIONS_DB_URL:jdbc:postgresql://localhost:5432/migrations}
+    username: ${CASEDESK_DB_USER:postgres}
+    password: ${CASEDESK_DB_PASSWORD:}
+logging:
+  pattern:
+    # Only the message, so Flyway's lines are easy to read.
+    console: "%msg%n%ex{0}"
+  level:
+    root: error
+    org.flywaydb.core.internal.command: info
+    org.flywaydb.core.internal.schemahistory: info

@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: worker-service
+workerdesk:
+  sample-workers: false

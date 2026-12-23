@@ -1,0 +1,56 @@
+INFO Performing Maven build in /tmp/src
+INFO Using MAVEN_OPTS -XX:MaxRAMPercentage=80.0 -XX:+UseParallelGC -XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=20 -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -XX:+ExitOnOutOfMemoryError -XX:MaxRAMPercentage=25.0
+INFO Using Apache Maven 3.9.9 (Red Hat 3.9.9-13)
+Maven home: /usr/share/maven
+Java version: 21.0.13.1, vendor: Red Hat, Inc., runtime: /usr/lib/jvm/java-21-openjdk-21.0.13.1.2-1.2.el9.x86_64
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.18.33.1-microsoft-standard-wsl2", arch: "amd64", family: "unix"
+INFO Running 'mvn -e -Popenshift -DskipTests -Dcom.redhat.xpaas.repo.redhatga -Djkube.skip=true --batch-mode -Djava.net.preferIPv4Stack=true -s /tmp/artifacts/configuration/settings.xml -Dmaven.repo.local=/tmp/artifacts/m2  package'
+[INFO] Error stacktraces are turned on.
+[INFO] Scanning for projects...
+[WARNING] The requested profile "openshift" could not be activated because it does not exist.
+[INFO]
+[INFO] -------------------------< casedesk:case-desk >-------------------------
+[INFO] Building case-desk 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.5.0:resources (default-resources) @ case-desk ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO]
+[INFO] --- compiler:3.16.0:compile (default-compile) @ case-desk ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 34 source files with javac [debug parameters release 21] to target/classes
+[INFO]
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ case-desk ---
+[INFO] skip non existing resourceDirectory /tmp/src/src/test/resources
+[INFO]
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ case-desk ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/test-classes
+[INFO]
+[INFO] --- surefire:3.6.1:test (default-test) @ case-desk ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.5.1:jar (default-jar) @ case-desk ---
+[INFO] Building jar: /tmp/src/target/case-desk-0.0.1-SNAPSHOT.jar
+[INFO]
+[INFO] --- spring-boot:4.2.1:repackage (repackage) @ case-desk ---
+[INFO] Replacing main artifact /tmp/src/target/case-desk-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /tmp/src/target/case-desk-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.893 s
+[INFO] Finished at: 2026-12-23T08:49:47Z
+[INFO] ------------------------------------------------------------------------
+[WARNING] The requested profile "openshift" could not be activated because it does not exist.
+INFO Copying deployments from target to /deployments...
+'/tmp/src/target/case-desk-0.0.1-SNAPSHOT.jar' -> '/deployments/case-desk-0.0.1-SNAPSHOT.jar'
+INFO Cleaning up source directory (/tmp/src)
+Build completed successfully
+
+real	0m19.070s
+user	0m0.096s
+sys	0m0.096s

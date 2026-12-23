@@ -1,0 +1,28 @@
+diff --git a/src/main/java/casedesk/penalties/LatePaymentRule.java b/src/main/java/casedesk/penalties/LatePaymentRule.java
+index 39a5dd8..312c33e 100644
+--- a/src/main/java/casedesk/penalties/LatePaymentRule.java
++++ b/src/main/java/casedesk/penalties/LatePaymentRule.java
+@@ -27,7 +27,8 @@ public class LatePaymentRule {
+     }
+ 
+     public BigDecimal amount(BigDecimal unpaidTax, int months) {
+-        BigDecimal rate = settings.monthlyRate().multiply(BigDecimal.valueOf(months)).min(settings.maxRate());
+-        return unpaidTax.multiply(rate).setScale(2, RoundingMode.HALF_UP);
++        BigDecimal oneMonth = unpaidTax.multiply(settings.monthlyRate()).setScale(2, RoundingMode.HALF_UP);
++        BigDecimal most = unpaidTax.multiply(settings.maxRate()).setScale(2, RoundingMode.HALF_UP);
++        return oneMonth.multiply(BigDecimal.valueOf(months)).min(most);
+     }
+ }
+diff --git a/src/test/java/casedesk/penalties/LatePaymentRuleTests.java b/src/test/java/casedesk/penalties/LatePaymentRuleTests.java
+index 1ee85e0..f542a2f 100644
+--- a/src/test/java/casedesk/penalties/LatePaymentRuleTests.java
++++ b/src/test/java/casedesk/penalties/LatePaymentRuleTests.java
+@@ -34,7 +34,7 @@ class LatePaymentRuleTests {
+             "1480.00,  2,  14.80",
+             "1480.00,  3,  22.20",
+             " 101.00,  1,   0.51",
+-            " 101.00,  3,   1.52",
++            " 101.00,  3,   1.53",
+             " 840.00, 50, 210.00",
+             " 840.00, 52, 210.00"
+     })

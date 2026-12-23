@@ -8,7 +8,7 @@ All names, data and scenarios are made up for the course. Use only the supplied 
 
 ## The case every exercise shares
 
-Every exercise works on invented tax returns. No real taxpayer, form, rate or rule is in them.
+Every exercise works on invented tax returns. No real taxpayer is in them, and the rules are made up too, except week 3's late-payment penalty, which is real tax law.
 
 | Part | What it holds |
 |---|---|
@@ -140,6 +140,18 @@ Week 2's case is a case desk: taxpayers, their returns, the desk's cases about a
 | 2 | [week-02/day-02/README.md](week-02/day-02/README.md) |
 | 3 | [week-02/day-03/README.md](week-02/day-03/README.md) |
 | 4 | [week-02/day-04/README.md](week-02/day-04/README.md) |
+
+## Week 3
+
+Week 3's case is the same case desk. Its service, in Java with Spring Boot, grows from day to day. All of it is made up, except the late-payment penalty's rule, which is real.
+
+| Day | Exercises |
+|---|---|
+| 1 | [week-03/day-01/README.md](week-03/day-01/README.md) |
+| 2 | [week-03/day-02/README.md](week-03/day-02/README.md) |
+| 3 | [week-03/day-03/README.md](week-03/day-03/README.md) |
+| 4 | [week-03/day-04/README.md](week-03/day-04/README.md) |
+| 5 | [week-03/day-05/README.md](week-03/day-05/README.md) |
 
 ## Start an exercise again
 
