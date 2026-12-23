@@ -20,6 +20,27 @@ Each part starts from an empty database: `dropdb casework`, then `createdb casew
 | A child and its parent | `returns.sql`, then `delete-taxpayer.sql`: refused on purpose |
 | Many-to-many and one-to-one | `returns.sql`, `relationships.sql`, then `second-extension.sql`: refused on purpose |
 
+### Your own rule
+
+In `notice.sql`, add this line under the line that holds `notice_amount_not_negative`:
+
+```sql
+    CONSTRAINT notice_kind_is_known CHECK (kind IN ('balance due', 'late filing')),
+```
+
+`IN` allows only the words in its list. Text goes in single quotes, and the comma is there because another rule follows. Save the file. Does row 1 still get in? Say what you expect, then run these in `practice/tables`:
+
+```sh
+dropdb casework
+createdb casework
+psql -d casework -v ON_ERROR_STOP=1 -f notice.sql
+psql -d casework -v ON_ERROR_STOP=1 -f row-1.sql
+```
+
+You should see `CREATE TABLE`, `INSERT 0 1`, then an `ERROR`, on purpose. Which rule does it name?
+
+### Any file
+
 Run a file with `psql -d casework -v ON_ERROR_STOP=1 -f <file>`. The tables `notice`, `representative`, `representation` and `filing_extension` are used only here.
 
 ## http/

@@ -68,11 +68,17 @@ public class Check {
         }
         System.out.println("Done: your tables accept the good rows, refuse every bad change this check knows, and are "
                 + "committed on your branch.");
-        System.out.println(early ? "Finished early: tax_case also keeps referred_from, and refuses a case that does not exist."
-                : "The \"Finished early?\" column, referred_from, is not there. It is optional.");
+        if (!stretch.isEmpty()) {
+            stretch.forEach(line -> System.out.println("Finished early: " + line));
+        } else {
+            System.out.println(early ? "Finished early: tax_case also keeps referred_from, and refuses a case that does not exist."
+                    : "The \"Finished early?\" column, referred_from, is not there. It is optional.");
+        }
     }
 
+    /** The "Finished early?" column: whether it is there, and what is left in it. It never counts against Done. */
     static boolean early;
+    static final List<String> stretch = new ArrayList<>();
 
     static void connected() throws Exception {
         if (System.getenv("PGHOST") == null) {
@@ -150,7 +156,7 @@ public class Check {
             if (refers && r.a.equals("tax_case") && r.b.equals("tax_case")) {
                 // From "Finished early?": the requirement has no sentence for it, so its sentence is not read.
                 if (!r.kind.equals("one-to-many")) {
-                    problems.add("tax_case and tax_case: the kind is \"" + r.kind + "\". Read it from both ends: "
+                    stretch.add("in relationships.md, tax_case and tax_case: the kind is \"" + r.kind + "\". Read it from both ends: "
                             + "the case referred from, and the cases that came from it.");
                 }
                 continue;
@@ -195,6 +201,7 @@ public class Check {
             left.add("Step 6: refusals.md waits for the tables.");
             return false;
         }
+        referredFrom();
         names();
         keys();
         types();
@@ -207,6 +214,30 @@ public class Check {
         probes();
         refusals();
         return true;
+    }
+
+    /** Reads the "Finished early?" column, then takes it out of the check's own database, so that it cannot undo Done. */
+    static void referredFrom() throws Exception {
+        String column = "attrelid = 'tax_case'::regclass and attname = 'referred_from' and not attisdropped";
+        if (value("select count(*) from pg_attribute where " + column).equals("0")) {
+            return;
+        }
+        early = true;
+        String rule = value("select coalesce(min(conname), '') from pg_constraint where contype = 'f' and conrelid = "
+                + "'tax_case'::regclass and confrelid = 'tax_case'::regclass and conkey = array(select attnum from "
+                + "pg_attribute where " + column + ") and confkey = array(select attnum from pg_attribute where "
+                + "attrelid = 'tax_case'::regclass and attname = 'case_id')");
+        if (rule.isEmpty()) {
+            stretch.add("referred_from should accept case 1042 and refuse case 9042, which does not exist.");
+        } else if (rule.matches(".*_fkey[0-9]*")) {
+            stretch.add("referred_from works, but its rule has the name PostgreSQL gives, " + rule + ". Write CONSTRAINT "
+                    + "and a name that says the rule.");
+        }
+        if (value("select attnotnull from pg_attribute where " + column).equals("t")) {
+            stretch.add("referred_from must have a value on every row, and the good rows have none. Which case would a "
+                    + "case that came from no other case name?");
+        }
+        psql("-c", "ALTER TABLE tax_case DROP COLUMN referred_from CASCADE");
     }
 
     static void names() throws Exception {
@@ -342,15 +373,6 @@ public class Check {
             }
             if (!wrong.isEmpty()) {
                 left.add("Steps 3 and 4, " + table + ": " + String.join("; ", wrong) + ".");
-            }
-        }
-        String column = value("select count(*) from pg_attribute where attrelid = 'tax_case'::regclass and attname = 'referred_from'");
-        if (column.equals("1")) {
-            Run none = psql("-v", "VERBOSITY=verbose", "-c", "BEGIN", "-c", "UPDATE tax_case SET referred_from = 9042 WHERE case_id = 1043", "-c", "ROLLBACK");
-            Run real = psql("-v", "VERBOSITY=verbose", "-c", "BEGIN", "-c", "UPDATE tax_case SET referred_from = 1042 WHERE case_id = 1043", "-c", "ROLLBACK");
-            early = none.out.contains(link) && !real.out.contains("ERROR");
-            if (!early) {
-                left.add("Finished early: referred_from should accept case 1042 and refuse case 9042, which does not exist.");
             }
         }
     }
