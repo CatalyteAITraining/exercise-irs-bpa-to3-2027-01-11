@@ -1,0 +1,77 @@
+======== Piece 01 ========
+You want to ask: "What does this error mean?"
+Where it comes from: your own run of a course project this morning
+
+Exception in thread "main" java.lang.IllegalArgumentException: balance due is below zero: -5.00
+	at cases.TaxCase.<init>(TaxCase.java:11)
+	at cases.Main.main(Main.java:10)
+
+======== Piece 02 ========
+You want to ask: "Why can Java not read this amount?"
+Where it comes from: last night's log of a live IRS batch job
+
+2027-01-14 02:11:07 ERROR BalanceLoad cannot read amount "1,875.00" for Morgan Lee, return R-1001, host prodbatch07
+java.lang.NumberFormatException: Character , is neither a decimal digit number, decimal point, nor "e" notation exponential mark.
+
+======== Piece 03 ========
+You want to ask: "Which of these cases should we call about first?"
+Where it comes from: a file of open cases, copied from the live system
+
+case|return|name|issue|balance due
+1042|R-1001|Morgan Lee|late payment|1875.00
+1043|R-1002|Casey Roe|late payment|40.00
+
+======== Piece 04 ========
+You want to ask: "What would you ask before you build this?"
+Where it comes from: a requirement the course team made up for an exercise
+
+Show the balance due on the letter in whole dollars. Half a dollar goes up.
+
+======== Piece 05 ========
+You want to ask: "What does this whole program do?"
+Where it comes from: a program that runs at the IRS; the full listing is 900 lines
+
+       2100-SELECT-CASE.
+           IF WS-SCORE > WS-CUTOFF
+              MOVE 'Y' TO WS-SELECTED
+           ELSE
+              MOVE 'N' TO WS-SELECTED
+           END-IF.
+      * (the other 893 lines follow)
+
+======== Piece 06 ========
+You want to ask: "Why does this test fail?"
+Where it comes from: your own method and test, written for this course
+
+public static BigDecimal third(BigDecimal amount) {
+    return amount.divide(new BigDecimal("3"));
+}
+
+ArithmeticException: Non-terminating decimal expansion; no exact representable decimal result.
+
+======== Piece 07 ========
+You want to ask: "Why does the program say this date is wrong?"
+Where it comes from: a colleague's test file; the colleague copied a real person's record to make it
+
+{ "name": "Riley Voss", "street": "14 Quarry Lane", "phone": "555-0142", "openedOn": "2026-02-30" }
+
+======== Piece 08 ========
+You want to ask: "Summarize this letter for me."
+Where it comes from: a letter a taxpayer sent to the case desk
+
+I am writing about my 2025 return. I lost my job in March and cannot pay the 1,875.00 at once.
+May I pay it in parts? Jordan Pike
+
+======== Piece 09 ========
+You want to ask: "Write ten more lines like this."
+Where it comes from: a folder called old-tests; nobody on the team knows who made it, or from what
+
+R-3307|Alex Moreno|J|51300.00|80.00
+
+======== Piece 10 ========
+You want to ask: "Does this kind of rounding send half a cent up or down?"
+Where it comes from: three lines out of a Java program that runs at the IRS
+
+BigDecimal penalty = balance.multiply(rateForLatePayment);
+penalty = penalty.setScale(2, RoundingMode.HALF_EVEN);
+return penalty.min(maximumPenalty(balance));

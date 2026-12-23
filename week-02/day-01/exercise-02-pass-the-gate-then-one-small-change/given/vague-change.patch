@@ -1,0 +1,69 @@
+diff --git a/src/main/java/cases/PaymentPlan.java b/src/main/java/cases/PaymentPlan.java
+index e74ba30..fb3e363 100644
+--- a/src/main/java/cases/PaymentPlan.java
++++ b/src/main/java/cases/PaymentPlan.java
+@@ -1,13 +1,21 @@
+ package cases;
+ 
+ import java.math.BigDecimal;
++import java.math.RoundingMode;
++import java.util.Collections;
+ import java.util.List;
+ 
+ /** Splits a balance into monthly payments. */
+ public class PaymentPlan {
+ 
+-    /** The payments in the order they are made. Not written yet: it gives back no payments. */
++    /** The payments in the order they are made. All payments are equal. */
+     public static List<BigDecimal> split(BigDecimal balance, int payments) {
+-        return List.of();
++        return Collections.nCopies(payments, balance.divide(BigDecimal.valueOf(payments), 2, RoundingMode.HALF_UP));
++    }
++
++    /** The total with a fee of 2 percent for each month of the plan. */
++    public static BigDecimal totalWithFee(BigDecimal balance, int payments) {
++        BigDecimal fee = balance.multiply(new BigDecimal("0.02")).multiply(BigDecimal.valueOf(payments));
++        return balance.add(fee).setScale(2, RoundingMode.HALF_UP);
+     }
+ }
+diff --git a/src/main/java/cases/PaymentPlanReport.java b/src/main/java/cases/PaymentPlanReport.java
+new file mode 100644
+index 0000000..46b6cce
+--- /dev/null
++++ b/src/main/java/cases/PaymentPlanReport.java
+@@ -0,0 +1,16 @@
++package cases;
++
++import java.math.BigDecimal;
++
++/** Prints a payment plan for one case. */
++public class PaymentPlanReport {
++
++    public static void print(TaxCase taxCase, int payments) {
++        System.out.println("Payment plan for case " + taxCase.caseId());
++        int month = 1;
++        for (BigDecimal payment : PaymentPlan.split(taxCase.balanceDue(), payments)) {
++            System.out.println("Month " + month++ + ": " + payment);
++        }
++        System.out.println("Total with fee: " + PaymentPlan.totalWithFee(taxCase.balanceDue(), payments));
++    }
++}
+diff --git a/src/test/java/cases/PaymentPlanTest.java b/src/test/java/cases/PaymentPlanTest.java
+index 38ead83..b6b9b22 100644
+--- a/src/test/java/cases/PaymentPlanTest.java
++++ b/src/test/java/cases/PaymentPlanTest.java
+@@ -19,12 +19,12 @@ class PaymentPlanTest {
+ 
+     @Test
+     void lastPaymentTakesWhatIsLeft() {
+-        assertEquals(amounts("33.33", "33.33", "33.34"), PaymentPlan.split(new BigDecimal("100.00"), 3));
++        assertEquals(amounts("33.33", "33.33", "33.33"), PaymentPlan.split(new BigDecimal("100.00"), 3));
+     }
+ 
+     @Test
+     void everyOtherPaymentIsCutDownToTheCent() {
+-        assertEquals(amounts("66.66", "66.66", "66.68"), PaymentPlan.split(new BigDecimal("200.00"), 3));
++        assertEquals(amounts("66.67", "66.67", "66.67"), PaymentPlan.split(new BigDecimal("200.00"), 3));
+     }
+ 
+     @Test

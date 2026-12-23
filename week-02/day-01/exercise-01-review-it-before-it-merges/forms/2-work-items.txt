@@ -1,0 +1,11 @@
+item 1: The program can say whether one case has a small balance and may close
+file: SmallBalanceRule.java
+check:
+
+item 2:
+file:
+check:
+
+item 3:
+file:
+check:

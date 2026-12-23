@@ -1,0 +1,6 @@
+title: Let an open case close when it owes 25.00 or less
+what: SmallBalanceRule says that an open case may close when its balance is 25.00 or less, 25.00 included.
+why: Case workers spend their mornings on cases where chasing the balance costs more than it brings in.
+tested: SmallBalanceRuleTest covers 10.00, 25.00 and 40.00. I also ran Main with 24.99 and 25.01.
+look first: The comparison with LIMIT in SmallBalanceRule, because the limit itself must count as small.
+work item: Closes #7

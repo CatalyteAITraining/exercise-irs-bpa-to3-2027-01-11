@@ -1,0 +1,6 @@
+made by: the saved change
+asked: the request in 3-request.txt
+kept: the new body of PaymentPlan.split
+refused: the change to TaxCase, which removed the check for a balance below zero. I had not asked for it, and
+TaxCaseTest.refusesABalanceBelowZero failed
+checked: I read every line of the diff and ran all six tests, before and after I put TaxCase back

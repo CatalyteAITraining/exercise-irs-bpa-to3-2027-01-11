@@ -1,0 +1,43 @@
+diff --git a/src/main/java/cases/PaymentPlan.java b/src/main/java/cases/PaymentPlan.java
+index e74ba30..644bb0c 100644
+--- a/src/main/java/cases/PaymentPlan.java
++++ b/src/main/java/cases/PaymentPlan.java
+@@ -1,13 +1,21 @@
+ package cases;
+ 
+ import java.math.BigDecimal;
++import java.math.RoundingMode;
++import java.util.ArrayList;
+ import java.util.List;
+ 
+ /** Splits a balance into monthly payments. */
+ public class PaymentPlan {
+ 
+-    /** The payments in the order they are made. Not written yet: it gives back no payments. */
++    /** The payments in the order they are made. The last one takes what is left. */
+     public static List<BigDecimal> split(BigDecimal balance, int payments) {
+-        return List.of();
++        BigDecimal each = balance.divide(BigDecimal.valueOf(payments), 2, RoundingMode.DOWN);
++        List<BigDecimal> plan = new ArrayList<>();
++        for (int i = 1; i < payments; i++) {
++            plan.add(each);
++        }
++        plan.add(balance.subtract(each.multiply(BigDecimal.valueOf(payments - 1))));
++        return plan;
+     }
+ }
+diff --git a/src/main/java/cases/TaxCase.java b/src/main/java/cases/TaxCase.java
+index c586224..46b70da 100644
+--- a/src/main/java/cases/TaxCase.java
++++ b/src/main/java/cases/TaxCase.java
+@@ -5,10 +5,4 @@ import java.time.LocalDate;
+ 
+ /** One case about a tax return. It holds the few facts that today's rules read. */
+ public record TaxCase(int caseId, String issue, CaseStatus status, LocalDate openedOn, BigDecimal balanceDue) {
+-
+-    public TaxCase {
+-        if (balanceDue.signum() < 0) {
+-            throw new IllegalArgumentException("balance due is below zero: " + balanceDue);
+-        }
+-    }
+ }

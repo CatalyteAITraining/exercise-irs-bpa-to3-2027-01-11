@@ -27,3 +27,26 @@ week-01/day-01/practice/*.class
 
 # Compiled by the day 2 "Your turn" slides in the folder practice.
 week-01/day-02/practice/*.class
+
+# Built by the two exercises and the practice folder of week 2, day 1.
+week-02/day-01/exercise-01-review-it-before-it-merges/shared.git/
+week-02/day-01/exercise-01-review-it-before-it-merges/work/
+week-02/day-01/exercise-01-review-it-before-it-merges/notes/
+week-02/day-01/exercise-01-review-it-before-it-merges/.building-*/
+week-02/day-01/exercise-02-pass-the-gate-then-one-small-change/work/
+week-02/day-01/exercise-02-pass-the-gate-then-one-small-change/notes/
+week-02/day-01/exercise-02-pass-the-gate-then-one-small-change/.building-*/
+week-02/day-01/practice-team/team.git/
+week-02/day-01/practice-team/mine/
+week-02/day-01/practice-team/.building-*/
+
+# Week 2, day 2: built by exercise 2's start.py.
+week-02/day-02/exercise-02-tables-that-refuse-a-bad-row/work/
+
+# What a learner's queries print in week 2's exercises
+week-02/day-03/exercise-*/my-*.csv
+
+# Week 2, day 4: what a learner saves while working.
+week-02/day-04/exercise-*/my-*.csv
+week-02/day-04/exercise-*/before.txt
+week-02/day-04/exercise-*/after.txt

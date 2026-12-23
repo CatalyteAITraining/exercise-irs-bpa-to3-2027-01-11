@@ -1,0 +1,2 @@
+I would keep the stop. A balance below zero means that something earlier went wrong, and a zero would hide it:
+the case would look paid, and nobody would look for the cause.

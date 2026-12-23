@@ -1,0 +1,32 @@
+diff --git a/src/main/java/cases/LetterAmount.java b/src/main/java/cases/LetterAmount.java
+index b69cc9c..b0cabd5 100644
+--- a/src/main/java/cases/LetterAmount.java
++++ b/src/main/java/cases/LetterAmount.java
+@@ -1,12 +1,12 @@
+ package cases;
+ 
+ import java.math.BigDecimal;
++import java.math.RoundingMode;
+ 
+ /** The amount as a letter shows it: whole dollars. */
+ public class LetterAmount {
+ 
+-    /** Not written yet: it gives back the amount unchanged. */
+     public static BigDecimal wholeDollars(BigDecimal amount) {
+-        return amount;
++        return amount.setScale(0, RoundingMode.HALF_EVEN);
+     }
+ }
+diff --git a/src/test/java/cases/LetterAmountTest.java b/src/test/java/cases/LetterAmountTest.java
+index ed15551..3e3bedb 100644
+--- a/src/test/java/cases/LetterAmountTest.java
++++ b/src/test/java/cases/LetterAmountTest.java
+@@ -9,7 +9,7 @@ class LetterAmountTest {
+ 
+     @Test
+     void roundsHalfADollarUp() {
+-        assertEquals(new BigDecimal("1875"), LetterAmount.wholeDollars(new BigDecimal("1874.50")));
++        assertEquals(new BigDecimal("1874"), LetterAmount.wholeDollars(new BigDecimal("1874.50")));
+     }
+ 
+     @Test

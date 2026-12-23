@@ -1,0 +1,7 @@
+From: Noor Haddad
+Asks to merge: small-balance-rule into main
+
+Small balances
+
+The desk can close any open case that owes 25.00 or less, including exactly 25.00.
+All tests pass.

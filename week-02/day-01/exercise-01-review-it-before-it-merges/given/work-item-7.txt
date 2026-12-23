@@ -1,0 +1,9 @@
+#7  Decide whether a case may be closed for its small balance
+
+The desk answered the team's questions: "small" means 25.00 or less, and a case on hold is left alone.
+
+It is done when tests show that:
+- an open case that owes 24.99 may close
+- an open case that owes exactly 25.00 may close
+- an open case that owes 25.01 stays open
+- a case on hold stays open, whatever it owes

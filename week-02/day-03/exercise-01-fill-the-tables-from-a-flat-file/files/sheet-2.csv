@@ -1,0 +1,17 @@
+case_id,issue,worker_no,worker_name,office,assigned_on,role
+1301,late filing,W07,Robin Vale,Dayton,2026-05-05,lead
+1302,income mismatch,W12,Kim Doyle,Toledo,2026-06-20,support
+1302,income mismatch,W07,Robin Vale,Dayton,2026-06-03,lead
+1303,late filing,W12,Kim Doyle,Toledo,2026-06-10,lead
+1305,income mismatch,W18,Lee Harmon,Dayton,2026-07-15,support
+1305,income mismatch,W15,Sam Akers,Akron,2026-07-02,lead
+1306,math error,W18,Lee Harmon,Dayton,2026-07-09,lead
+1307,missing form,W07,Robin Vale,Dayton,2026-07-21,lead
+1307,missing form,W21,Jo Pruitt,Toledo,2026-08-04,support
+1308,late filing,,,,,
+1304,missing form,W18,Lee Harmon,Dayton,,lead
+1309,income mismatch,W15,Sam Akers,Akron,2026-08-12,lead
+1310,late filing,W12,Kim Doyle,Toledo,2026-08-25,lead
+1310,late filing,W21,Jo Pruitt,Toledo,2026-09-01,support
+1311,missing form,W18,Lee Harmon,Dayton,2026-09-08,lead
+1312,math error,,,,,

@@ -1,0 +1,7 @@
+Noor Haddad commented on TaxCase.java, in a change of yours:
+
+    if (balanceDue.signum() < 0) {
+        throw new IllegalArgumentException("balance due is below zero: " + balanceDue);
+    }
+
+"Would it be kinder to set the balance to zero here, instead of stopping?"

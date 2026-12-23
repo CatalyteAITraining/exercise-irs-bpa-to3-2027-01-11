@@ -1,0 +1,5 @@
+case_id,status,balance_due
+1102,closed,0.00
+1103,open,400.00
+1104,on hold,300.00
+1114,open,560.00
