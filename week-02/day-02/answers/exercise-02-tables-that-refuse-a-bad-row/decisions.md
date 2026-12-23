@@ -38,6 +38,7 @@ The answer is three files: `schema.sql`, `relationships.md` and `refusals.md`. `
 | Step 5: the good rows | `good-rows.sql`, run whole |
 | Step 6: sentence, and the rule's name | `refusals`: each change is run again on the learner's own tables |
 | Step 7: a commit on a branch, supplied files as they were | `committed` |
+| "Finished early?" item 2: `referred_from` | `referredFrom`: it prints what is left after the `Done:` line, and takes the column out of the check's own database before the other clauses run |
 
 ## What PostgreSQL 15.18 printed for each bad change
 
@@ -54,7 +55,7 @@ The answer is three files: `schema.sql`, `relationships.md` and `refusals.md`. `
 
 ## The answer set, with what the check printed
 
-Run on 2026-12-22 on the writer's machine, with PostgreSQL 15.18. The supplied start prints `Not yet: 6 left.` Each row below is the answer with one change.
+Run on 2026-12-22 on the writer's machine, with PostgreSQL 15.18. The supplied start prints `Not yet: 6 left.` Each row below is the answer with one change. The rows about `referred_from` were run again on 2026-12-23, with PostgreSQL 15 in a container, after the check stopped counting the stretch.
 
 | Change | Printed |
 |---|---|
@@ -85,13 +86,15 @@ Run on 2026-12-22 on the writer's machine, with PostgreSQL 15.18. The supplied s
 | case_id not generated | `Not yet: 2 left.` / `- Step 5: a good row is refused, so a rule is too strict, or a column has another name. psql:good-rows.sql:13: ERROR:  column "case_id" of relation "tax_case" is not an identity column` / `- Step 6: refusals.md waits for the good rows.` |
 | a column with another name | `Not yet: 3 left.` / `- Steps 3 and 4, types: tax_case has no column opened_on.` / `- Step 5: a good row is refused, so a rule is too strict, or a column has another name. psql:good-rows.sql:16: ERROR:  column "opened_on" of relation "tax_case" does not exist` / `- Step 6: refusals.md waits for the good rows.` |
 | payment before tax_case | `Not yet: 3 left.` / `- Steps 3 and 4: schema.sql stops with an error: psql:schema.sql:39: ERROR:  relation "tax_case" does not exist` / `- Step 5: the good rows wait for the tables.` / `- Step 6: refusals.md waits for the tables.` |
-| referred_from with no foreign key | `Not yet: 1 left.` / `- Finished early: referred_from should accept case 1042 and refuse case 9042, which does not exist.` |
+| referred_from with no foreign key (still Done) | `Done: your tables accept the good rows, refuse every bad change this check knows, and are committed on your branch.` / `Finished early: referred_from should accept case 1042 and refuse case 9042, which does not exist.` |
+| referred_from `NOT NULL`, its foreign key with no name (still Done) | `Done: your tables accept the good rows, refuse every bad change this check knows, and are committed on your branch.` / `Finished early: referred_from works, but its rule has the name PostgreSQL gives, tax_case_referred_from_fkey. Write CONSTRAINT and a name that says the rule.` / `Finished early: referred_from must have a value on every row, and the good rows have none. Which case would a case that came from no other case name?` |
+| referred_from with no foreign key, and amount >= 0 | `Not yet: 1 left.` / `- Steps 3 and 4, payment: sentence 7: a payment of 0.00 is accepted.` |
 | relationships: case and worker one-to-many | `Not yet: 1 left.` / `- Step 2, relationships.md: tax_case and case_worker: the kind is "one-to-many". Read its sentence from both ends.` |
 | relationships: the many side first | `Not yet: 1 left.` / `- Step 2, relationships.md: payment and tax_case: put the "one" table first.` |
 | relationships: case_assignment as two rows | `Not yet: 1 left.` / `- Step 2, relationships.md: 1 of the 4 relationships is not there yet. Also, a row names case_assignment. Name the two things it links.` |
 | relationships: a wrong sentence | `Not yet: 1 left.` / `- Step 2, relationships.md: tax_return and examination_selection: sentence 1 does not state this relationship.` |
 | relationships: the stretch's tax_case to tax_case row (accepted) | `Done: your tables accept the good rows, refuse every bad change this check knows, and are committed on your branch.` / `Finished early: tax_case also keeps referred_from, and refuses a case that does not exist.` |
-| relationships: that row as many-to-many | `Not yet: 1 left.` / `- Step 2, relationships.md: tax_case and tax_case: the kind is "many-to-many". Read it from both ends: the case referred from, and the cases that came from it.` |
+| relationships: that row as many-to-many (still Done) | `Done: your tables accept the good rows, refuse every bad change this check knows, and are committed on your branch.` / `Finished early: in relationships.md, tax_case and tax_case: the kind is "many-to-many". Read it from both ends: the case referred from, and the cases that came from it.` |
 | relationships: that row, with no referred_from in the schema | `Not yet: 1 left.` / `- Step 2, relationships.md: no sentence states a relationship between tax_case and tax_case.` |
 | refusals: a wrong sentence | `Not yet: 1 left.` / `- Step 6, refusals.md: change 2: it does not break sentence 4.` |
 | refusals: the whole ERROR line pasted (accepted) | `Done: your tables accept the good rows, refuse every bad change this check knows, and are committed on your branch.` / `Finished early: tax_case also keeps referred_from, and refuses a case that does not exist.` |

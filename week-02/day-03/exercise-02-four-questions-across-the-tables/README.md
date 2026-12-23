@@ -112,6 +112,9 @@ File: `queries/q4.sql`. Terminal: the same two commands, with `q4`. You should s
 
 ### If you are stuck
 
+- **You pressed a Run button (▶) on a query, and no rows came.** Run it with the step's `psql` command, in the terminal where you loaded the connection.
+- **A supplied file or folder is missing**, such as `queries` or `expected`. Copy your own queries to another place, then use the last command in this list. It puts every file back as supplied, yours too.
+- **This exercise's whole folder is missing.** In the course folder, run `git pull --no-rebase --no-edit`. If it is still missing, run `git restore week-02/day-03`, which also puts back the supplied text of every file you changed under `day-03`.
 - **You do not know where to start**: say what one row of the answer stands for. Then find the table that has one row for each of those, and start from it.
 - **A row is missing**: which join drops a row with no partner?
 - **A row is there that should not be**: is your condition about one case, or about everything that person has?

@@ -28,7 +28,7 @@ You should see `Not yet: 6 left.` From step 1 on you work in the folder `work`, 
 - A relationship is read from both ends. "Several" at both ends is many-to-many, and it gets a join table. "At most one" is one-to-one: a foreign key that is also unique. Otherwise it is one-to-many: a foreign key on the "many" side.
 - A foreign key needs its parent table first, so the order of the tables in the file matters.
 - `NOT NULL` goes after the column's type. Every other rule goes on a line of its own, `CONSTRAINT <name> <rule>`, and its name says the rule. The given tables show the form.
-- A generated key is `integer GENERATED ALWAYS AS IDENTITY`, with a primary key constraint of its own. In COBOL terms, a primary key is the record key of a keyed file, and `UNIQUE` is like an alternate key without duplicates.
+- A generated key is `integer GENERATED ALWAYS AS IDENTITY`, with a primary key constraint of its own. If you have worked with keyed files, a primary key does the job of the file's key.
 - A `CHECK` lets an empty value pass. For a rule about two columns, list the situations that are allowed, with `IS NULL` and `IS NOT NULL`, and join them with `OR`. The day's `notice` table did this for a reply and its date:
 
   ```sql
@@ -37,7 +37,7 @@ You should see `Not yet: 6 left.` From step 1 on you work in the folder `work`, 
       OR (replied_on IS NOT NULL AND reply IS NOT NULL))
   ```
 
-- To allow only some words, write `CHECK (<column> IN ('<word>', '<word>'))`. `<>` means "is not equal to".
+- To allow only some words, write `CHECK (<column> IN ('<word>', '<word>'))`. `=` means "is equal to": one sign, for text too, where Java needs `==` or `equals`. Text goes in single quotes, as in `kind = 'balance due'`. `<>` means "is not equal to".
 - A rule can hold for two columns together: `UNIQUE (<column>, <column>)`, or `PRIMARY KEY (<column>, <column>)`.
 
 **Done when:** `java ../Check.java`, typed in the terminal in the folder `work`, prints a line that starts `Done:`.
@@ -147,6 +147,8 @@ You should see `3 files changed`, then, after a few seconds, a line that starts 
 
 ### If you are stuck
 
+- **You pressed a Run button (▶), and the check prints `Not yet:`.** The button can run the check from another folder, or in a terminal that has not loaded the connection. Type `java ../Check.java` in your own terminal, in the folder `work`.
+- **The folder `work` is missing.** Run `python3 start.py` in the exercise folder, then go on from step 1's `cd work`.
 - **`python3: can't open file`, or `cd: work: No such file or directory`**: the terminal is in another folder. `pwd` prints which. Close it, open this exercise's folder with **File** > **Open Folder**, and open a new terminal.
 - **The error says `connection to server` and `failed`**: this terminal has not loaded the connection. In `work`, run `source ../../../connect.sh`. If the message stays, tell your trainer.
 - **`dropdb` says the database is being accessed by other users**: a `psql` is open in another terminal. Type `\q` there.
@@ -157,7 +159,7 @@ You should see `3 files changed`, then, after a few seconds, a line that starts 
 ### Finished early?
 
 1. `work/more-changes/` holds four more bad changes, 5 to 8. Say which rule should refuse each, then run it. Change 8 breaks a rule that has no name of yours: what does its message name instead?
-2. Some cases are referred from another case. Add a column `referred_from` to `tax_case`: the case it came from. It must accept only a case that exists. Decide whether it may be empty, and write why in a comment (`--`) beside it. Rebuild, add the good rows, commit, and run the check again.
+2. Some cases are referred from another case. Add a column `referred_from` to `tax_case`: the case it came from. It must accept only a case that exists. Decide whether it may be empty, and write why in a comment (`--`) beside it. Rebuild, add the good rows, commit, and run the check again. It says whether the new column works, and it still prints `Done:`.
 
 ### Afterwards, together
 
