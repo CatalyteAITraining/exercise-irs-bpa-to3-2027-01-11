@@ -145,7 +145,7 @@ You should see `CREATE INDEX`, and in `after.txt` a scan through your index. If 
 
 Why: the next person needs the reason, not only the result.
 
-File: `notes.md`. After the second label, say in one line why the second plan does less work. Give the number of rows that each plan reads from the costliest table, because times change from run to run. A step's `rows` is for one run, so multiply it by its `loops`. Terminal:
+File: `notes.md`. After the second label, say in one line why the second plan does less work. Give the number of rows that each plan reads from the costliest table, because times change from run to run. Use the second `rows` on the line, the one after `actual`. It is for one run, so multiply it by its `loops`. Terminal:
 
 ```sh
 java Check.java
@@ -155,6 +155,8 @@ You should see a line with `Done:` at its start. If not, each line names its ste
 
 ### If you are stuck
 
+- **You pressed a Run button (▶), and the check prints `Not yet:`.** The button can run the check from another folder, or in a terminal with no connection. Type `java Check.java` in this folder's terminal, after `source ../../connect.sh`.
+- **This folder is missing.** In the course folder, run `git pull --no-rebase --no-edit`. If it is still missing, run `git restore week-02/day-04/exercise-01-rank-with-ties-then-a-slow-report` there. If only a file in it is gone, start again with the last command in this list.
 - **The error says `connection to server` and `failed`**: run `source ../../connect.sh` in this terminal. If it stays, tell your trainer.
 - **`setup.sql: No such file or directory`**: the terminal is in another folder. Open this folder and a new terminal.
 - **`dropdb` says the database is being accessed by other users**: a `psql` is open in another terminal. Type `\q` there.
@@ -164,8 +166,8 @@ You should see a line with `Done:` at its start. If not, each line names its ste
 
 ### Finished early?
 
-1. In `ranked.sql`, use `ROW_NUMBER`, then `DENSE_RANK`, in place of `RANK`. Predict what `diff` will print. Put `RANK` back.
-2. Build the archive again, and make your index with a second column after the first: the day of the payment. The files `filters/filter-1.sql` to `filter-3.sql` ask for one case, one case since a date, and one date. Which will use your index? Predict, then run them.
+1. In `ranked.sql`, try the two ranking functions you did not use, one at a time. Predict what `diff` will print each time. Then put your own back.
+2. After the check prints its `Done:` line: build the archive again with step 4's first three commands. In `fix.sql`, add `paid_on` after your column, keep the index's name, and run step 6's two commands. The files `filters/filter-1.sql` to `filter-3.sql` ask for one case, one case since a date, and one date. Which will use your index? Predict, then run them.
 
 ### Afterwards, together
 
