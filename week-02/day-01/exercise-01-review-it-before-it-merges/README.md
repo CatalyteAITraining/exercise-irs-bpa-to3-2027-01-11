@@ -161,6 +161,8 @@ You should see a line that starts `Done:`. After `Not yet:`, it names the first 
 
 ### If you are stuck
 
+- **You pressed a Run button (▶), and the check prints `Not yet:`.** The button can run the check from another folder, where it cannot see your work. Type `java ../Check.java` in the terminal, in the folder `work`.
+- **The folder `work` or `notes` is missing.** `python3 start.py` makes `shared.git` and `notes`, and `git clone shared.git work` makes `work`. If only `work` is missing, run `git clone shared.git work` in the exercise folder. If `notes` is missing too, do step 1 from its start. If only `notes` is gone, start again with the last command in this list.
 - **You changed Noor's code, and have not committed.** In `work`, run `git restore .` It removes every change that you have not committed.
 - **You committed on Noor's branch.** In `work`, run `git reset --hard origin/small-balance-rule`. It puts the branch back as Noor sent it, and removes your commit.
 - **`java -cp` says it could not find or load the class.** You are not in `work`, or `./mvnw test` has not run yet.
@@ -173,12 +175,12 @@ You should see a line that starts `Done:`. After `Not yet:`, it names the first 
 ### Finished early?
 
 1. Answer a review comment. Noor has commented on a change of yours, in `given/comment-on-your-change.txt`. Write your answer in a new file, `notes/5-answer.txt`: agree and say what you will change, or give your reason in two sentences. If a change of yours from last week has a comment, answer that one too.
-2. Make the correction, test first, on a branch of your own.
+2. Act on your own review, test first, on a branch of your own.
    1. In `work`, run `git switch -c include-the-limit`.
    2. In `SmallBalanceRuleTest.java`, add a test for the balance you ran. Run `./mvnw test`. You should see `Tests run: 5, Failures: 1`.
    3. Correct `SmallBalanceRule.java`. Run the tests again. You should see `Tests run: 5, Failures: 0`.
    4. Commit both files. The check still passes, because Noor's branch has not moved.
-3. Nothing to run: the work item says that a case on hold stays open. Which line of `SmallBalanceRule` does that? Which test would fail if someone removed it?
+3. Nothing to run: read the last line of `given/work-item-7.txt`. Which line of `SmallBalanceRule` does it? Which test would fail if someone removed it?
 
 ### Afterwards, together
 
