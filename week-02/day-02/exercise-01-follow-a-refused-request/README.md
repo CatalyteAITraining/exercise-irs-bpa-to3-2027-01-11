@@ -71,7 +71,7 @@ Why: the messages are all that the browser and the server ever see of each other
 File: `trace.md`, under "Step 3". First read the three files in `exchanges/`. Then write, between the backticks:
 
 - **The request** that asks to record a payment of 250.00 on case 9042. Give it the first line, and two headers: who is asking, and that the body is JSON. Then a blank line, and the body.
-- **The response** that refuses it. Give it a status line with the code and its name, and the header that says the body is JSON. Then a blank line, and a JSON body that says what is wrong.
+- **The response** that refuses it. Give it a status line (the version, the code and its name), and the header that says the body is JSON. Then a blank line, and a JSON body that says what is wrong.
 
 You can leave out `Host`, `Date` and the length headers.
 
@@ -124,6 +124,8 @@ You should see a line that starts `Done:`. After `Not yet:`, each line names the
 
 ### If you are stuck
 
+- **You pressed a Run button (▶), and the check prints `Not yet: there is no trace.md here.`** The button ran the check from another folder. Type `java Check.java` in the terminal, in the exercise folder.
+- **The folder `week-02/day-02`, `trace.md` or `exchanges` is missing.** If the whole folder is missing, run `git pull --no-rebase --no-edit` in the course folder. If only a file is missing, use the last item in this list.
 - **`error: file not found: Check.java`**: the terminal is in another folder. Close it, open this exercise's folder with **File** > **Open Folder**, and open a new terminal.
 - **You are unsure of the status code.** Ask first: does the thing the path names exist?
 - **You want to start again.** Run `cd ../../..`, which goes up to the course folder. Then run `python3 reset.py week-02/day-02/exercise-01-follow-a-refused-request`. It replaces your `trace.md` with the supplied one. Then open a new terminal, which starts in the exercise folder.
@@ -132,10 +134,10 @@ You should see a line that starts `Done:`. After `Not yet:`, each line names the
 
 The case worker corrects the number and sends the payment to case 1042. This time the database cannot be reached.
 
-File: `trace.md`, under "Finished early?". After `Status code:`, write the code the browser should get. After `Because:`, say which layer notices first, and why the code cannot start with 4. Then run the check again.
+File: `trace.md`, under "Finished early?". After `Status code:`, write the code the browser should get. After `Because:`, say which layer notices first, and why the code cannot start with 4. Then run the check again. It says whether your code fits, and it still prints `Done:`.
 
 ### Afterwards, together
 
 1. Which layer did you say refuses the payment, and what would go wrong if the controller decided it alone?
 2. The layer that refuses this payment does not write the status code. Why not?
-3. Where else in the system could a payment on case 9042 be stopped, if a script wrote it straight to the database?
+3. A file of commands writes a payment on case 9042 straight to the database, past the application server. Which of this morning's layers sees it? Keep your answer for this afternoon.
