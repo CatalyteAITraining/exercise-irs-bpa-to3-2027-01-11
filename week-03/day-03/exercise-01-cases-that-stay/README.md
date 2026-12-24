@@ -51,7 +51,7 @@ Why: you see the problem before you solve it.
 
 The class does this step together at the day's opening. If you did it then, go to step 2.
 
-First terminal, in the exercise folder. Start the service on the database `casedesk`, which you built yesterday, and leave it running:
+First terminal, in the exercise folder. Start the service on the database `casedesk`, and leave it running:
 
 ```sh
 source ../../../week-02/connect.sh

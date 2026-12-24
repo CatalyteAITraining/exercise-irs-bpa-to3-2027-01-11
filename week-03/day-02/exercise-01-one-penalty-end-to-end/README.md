@@ -12,7 +12,7 @@
 java Check.java
 ```
 
-Don't use VS Code's run button for it. You should see `Not yet: 7 left.` after about half a minute. What you typed here in this morning's "Your turn" steps may stay. The first run on a machine takes longer.
+Don't use VS Code's run button for it. You should see `Not yet: 7 left.` after about half a minute. If you already typed the slides' "Your turn" steps in this folder, leave them in. The first run on a machine takes longer.
 
 Errors are part of this exercise. Reading them is the skill.
 
