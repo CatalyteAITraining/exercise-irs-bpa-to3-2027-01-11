@@ -1,0 +1,19 @@
+Say more when something fails
+
+When a call fails, we want to see the reason at once, without looking for it in the log.
+
+- The answer now holds the whole error.
+- All tests pass.
+
+--- a/src/main/resources/application.yml
++++ b/src/main/resources/application.yml
+@@ -1,6 +1,9 @@
+ spring:
+   application:
+     name: supplies
++  web:
++    error:
++      include-stacktrace: always
+   datasource:
+     url: ${PRACTICE_DB_URL:jdbc:postgresql://localhost:5432/practice}
+     username: ${CASEDESK_DB_USER:postgres}
