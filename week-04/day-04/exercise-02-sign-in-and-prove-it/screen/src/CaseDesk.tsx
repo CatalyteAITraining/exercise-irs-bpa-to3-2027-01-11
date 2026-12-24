@@ -1,0 +1,58 @@
+import { useEffect, useState } from 'react';
+import { listCases, type Case } from './api';
+import CaseForm from './CaseForm';
+import CaseTable from './CaseTable';
+
+/** The desk's page: the form and the list. */
+export default function CaseDesk() {
+  // Both the form and the table need the cases, so their parent keeps them.
+  const [cases, setCases] = useState<Case[]>([]);
+  const [state, setState] = useState<'loading' | 'failed' | 'ready'>('loading');
+
+  function load(signal?: AbortSignal) {
+    setState('loading');
+    listCases('', signal)
+      .then((found) => {
+        setCases(found);
+        setState('ready');
+      })
+      .catch(() => {
+        // A call that we stopped ourselves is not a failure.
+        if (!signal?.aborted) setState('failed');
+      });
+  }
+
+  // Supplied. The list may arrive while a new case is still on its way. Given a function, setCases starts from the
+  // list of that moment. With [opened, ...cases] it would start from the list of before, and lose what has arrived.
+  function addToList(opened: Case) {
+    setCases((latest) => [opened, ...latest]);
+  }
+
+  useEffect(() => {
+    // In development React runs an effect twice, to test that it can be stopped. So the first call is stopped.
+    const stop = new AbortController();
+    load(stop.signal);
+    return () => stop.abort();
+  }, []);
+
+  return (
+    <div className="desk">
+      <section>
+        <h2>Open a case</h2>
+        <CaseForm token="" onOpened={addToList} />
+      </section>
+      <section>
+        <h2>Cases</h2>
+        {/* This line stays on the page and only its words change, so that a screen reader notices them. */}
+        <p role="status">{state === 'loading' ? 'Loading the cases...' : ''}</p>
+        {state === 'failed' && (
+          <div role="alert">
+            <p>The cases could not be loaded.</p>
+            <button type="button" onClick={() => load()}>Try again</button>
+          </div>
+        )}
+        {state === 'ready' && <CaseTable cases={cases} />}
+      </section>
+    </div>
+  );
+}
