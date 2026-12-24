@@ -190,7 +190,7 @@ You should see a line that starts `Done:` in less than a minute. After `Not yet:
 1. Add a third way in and a third threat, at a place where you have not looked yet.
 2. Take the threat for which you wrote `nothing`. What is the smallest change that would stop it? Name the file and the line. Don't build it.
 3. Suppose that a second program sends the same key. What would you change, so that the log could tell the two apart?
-4. Research `git log -S`. In `old-desk`, list the commits in which `mail.key=otter` came or went.
+4. In `old-desk`, list the commits in which `mail.key=otter` came or went. Why can't `git commit --amend` clean this one? Who must do something if your team rewrites the history?
 
 ### Afterwards, together
 

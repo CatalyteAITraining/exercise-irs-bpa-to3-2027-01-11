@@ -33,6 +33,29 @@ You should see four commits, and then what the commit `bc24f07` changed. Read th
 
 The person who wrote that commit thought the key was gone. Who can still read it?
 
+## 2.1 Stop a key before you push
+
+You are still in `practice/old-desk`. This time the mistake is yours. Copy the lines. The first adds a line with a key to the settings: `>>` means at the end of the file. The second commits it: `-a` takes every changed file that Git knows, and `-m` gives the message.
+
+```sh
+echo 'report.key=heron-report-2044' >> mail.properties
+git commit -am "Send the report"
+git log --all --oneline -S"heron-report"
+```
+
+You should see one commit, `Send the report`. With `-S`, Git lists the commits in which a text came or went. With `--all`, it looks in every branch.
+
+Nobody else has this commit, because you haven't pushed it. In VS Code's list of files, open `practice`, then `old-desk`, then `mail.properties`. In the last line, write `${REPORT_KEY}` in place of `heron-report-2044`, and save. Then:
+
+```sh
+git add mail.properties
+git commit --amend --no-edit
+git log --all --oneline -S"heron-report"
+```
+
+`--amend` writes the newest commit again, with your change in it. You should see no commit after the last line. The history is clean, and now a push would be safe. Don't push here: `old-desk` is on your machine only.
+This works for the newest commit, before a push. Once a key is pushed, somebody may have it: it needs a new key first, as on the slide.
+
 ## 2.2 Watch a filter stop a request
 
 Start the morning's service in the same terminal, and leave it running:
