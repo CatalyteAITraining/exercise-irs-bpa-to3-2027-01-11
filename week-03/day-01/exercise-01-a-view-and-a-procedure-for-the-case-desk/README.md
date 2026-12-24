@@ -159,6 +159,9 @@ You should see a line with `Done:` at its start. If not, each line names its ste
 
 ### If you are stuck
 
+- **You pressed a Run button (▶), and the check prints `Not yet: this terminal does not know` or `Not yet: run this check in the exercise folder`.** The button can run the check in another terminal or folder. In the terminal where you loaded the connection, in this folder, type `java Check.java`.
+- **A supplied file is missing**, such as `rows.sql` or `notes.md`. Copy your own files to another place, then use the last command in this list. It puts every file back as supplied, yours too.
+- **This exercise's whole folder is missing.** In the course folder, run `git pull --no-rebase --no-edit`. If it is still missing, run `git restore week-03/day-01/exercise-01-a-view-and-a-procedure-for-the-case-desk` there.
 - **The error says `connection to server` and `failed`**: run `source ../../../week-02/connect.sh` in this terminal. If it stays, tell your trainer.
 - **`setup.sql: No such file or directory`**, or `Could not find or load main class`: the terminal is in another folder. Open a new terminal, and type the two lines at the top of this page again: `cd` and `source`.
 - **`syntax error at or near`**: the word it names is where the database gave up. The mistake is there or just before it, often a missing comma or semicolon. `LINE` counts from `CREATE`, not from the top of the file.

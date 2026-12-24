@@ -180,6 +180,9 @@ You should see a line with `Done:` at its start. If not, each line says what is 
 
 ### If you are stuck
 
+- **You pressed a Run button (▶), and the check prints `Not yet: run this check in the exercise folder`.** The button runs the check from another folder. In the terminal, in this folder, type `java Check.java`.
+- **A supplied file is missing**, such as `contract.md` or `CaseStore.java`. Copy your own classes to another place, then use the last command in this list. It puts every file back as supplied.
+- **This exercise's whole folder is missing.** In the course folder, run `git pull --no-rebase --no-edit`. If it is still missing, run `git restore week-03/day-01/exercise-02-the-case-service-in-three-layers` there.
 - **`Port 8080 was already in use`**: a service still runs in another terminal. Press **Ctrl+C** there.
 - **`curl` says `Failed to connect`**, or `Couldn't connect`: the service is not running, or has not finished its start.
 - **`required a bean of type`, and `could not be found`**: look for the class that should have been it. Does it carry its annotation?

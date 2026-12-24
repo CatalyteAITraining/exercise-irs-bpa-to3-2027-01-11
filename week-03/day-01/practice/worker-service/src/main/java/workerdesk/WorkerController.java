@@ -20,13 +20,15 @@ public class WorkerController {
     }
 
     @GetMapping("/{workerNo}")
-    public WorkerView find(@PathVariable String workerNo) {
+    public WorkerView find(
+            @PathVariable String workerNo) {
         return service.find(workerNo);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public WorkerView add(@RequestBody WorkerView worker) {
+    public WorkerView add(
+            @RequestBody WorkerView worker) {
         return service.add(worker);
     }
 }
