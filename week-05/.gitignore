@@ -1,0 +1,9 @@
+# Downloaded by npm ci, and built or written by the exercises of this week.
+node_modules/
+target/
+dist/
+test-results/
+playwright-report/
+.broken/
+*.yours
+.playwright-cli/
