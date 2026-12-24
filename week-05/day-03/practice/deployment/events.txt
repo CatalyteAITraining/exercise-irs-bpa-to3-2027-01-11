@@ -1,0 +1,7 @@
+# case-desk, project desk-live
+LAST SEEN   TYPE      REASON      OBJECT                          MESSAGE
+4m          Normal    Scheduled   pod/case-desk-7c9d5b8f6-x2k4p   Successfully assigned desk-live/case-desk-7c9d5b8f6-x2k4p to worker-2
+4m          Normal    Pulled      pod/case-desk-7c9d5b8f6-x2k4p   Successfully pulled image "case-desk:1.8"
+4m          Normal    Created     pod/case-desk-7c9d5b8f6-x2k4p   Created container case-desk
+4m          Normal    Started     pod/case-desk-7c9d5b8f6-x2k4p   Started container case-desk
+12s         Warning   BackOff     pod/case-desk-7c9d5b8f6-x2k4p   Back-off restarting failed container case-desk
