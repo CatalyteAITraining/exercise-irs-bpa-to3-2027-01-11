@@ -1,0 +1,59 @@
+000100 IDENTIFICATION DIVISION.
+000200 PROGRAM-ID.    CDCPY040.
+000300******************************************************************
+000400*  CDCPY040 - WHAT A PERSON PAYS FOR COPIES OF CASE PAPERS       *
+000500*                                                                *
+000600*  TRAINING ROUTINE. THE CASE DESK AND ITS RULE ARE MADE UP.     *
+000700*  THIS IS NOT AN IRS RULE, RATE, LIMIT OR PROCEDURE.            *
+000800******************************************************************
+000900 ENVIRONMENT DIVISION.
+001000 DATA DIVISION.
+001100 WORKING-STORAGE SECTION.
+001200 01  WS-CONSTANTS.
+001300     05  WS-PAGE-RATE            PIC SV9(03)    COMP-3
+001400                                 VALUE +.085.
+001500     05  WS-PACKING              PIC S9(03)V99  COMP-3
+001600                                 VALUE +4.00.
+001700     05  WS-COUPON               PIC S9(03)V99  COMP-3
+001800                                 VALUE +5.00.
+001900 01  WS-WORK-FIELDS.
+002000     05  WS-LEFT                 PIC S9(03)V99  COMP-3.
+002100 LINKAGE SECTION.
+002200 01  CF-COPY-AREA.
+002300     05  CF-CASE-NO              PIC 9(06).
+002400     05  CF-PAGES                PIC 9(04).
+002500     05  CF-DEPOSIT              PIC S9(05)V99  COMP-3.
+002600     05  CF-FEE                  PIC S9(05)V99  COMP-3.
+002700     05  CF-DUE                  PIC S9(05)V99  COMP-3.
+002800     05  CF-COUPONS              PIC 9(03).
+002900 PROCEDURE DIVISION USING CF-COPY-AREA.
+003000 0000-MAIN.
+003100     PERFORM 1000-FEE     THRU 1000-EXIT.
+003200     PERFORM 2000-DUE     THRU 2000-EXIT.
+003300     PERFORM 3000-COUPONS THRU 3000-EXIT.
+003400     GOBACK.
+003500*----------------------------------------------------------------*
+003600 1000-FEE.
+003700     COMPUTE CF-FEE = CF-PAGES * WS-PAGE-RATE.
+003800     IF CF-PAGES > 200
+003900         ADD WS-PACKING TO CF-FEE
+004000     END-IF.
+004100 1000-EXIT.
+004200     EXIT.
+004300*----------------------------------------------------------------*
+004400 2000-DUE.
+004500     SUBTRACT CF-DEPOSIT FROM CF-FEE GIVING CF-DUE.
+004600     IF CF-DUE NOT > ZERO
+004700         MOVE ZERO TO CF-DUE
+004800     END-IF.
+004900 2000-EXIT.
+005000     EXIT.
+005100*----------------------------------------------------------------*
+005200 3000-COUPONS.
+005300     DIVIDE CF-DUE BY WS-COUPON GIVING CF-COUPONS
+005400         REMAINDER WS-LEFT.
+005500     IF WS-LEFT > ZERO
+005600         ADD 1 TO CF-COUPONS
+005700     END-IF.
+005800 3000-EXIT.
+005900     EXIT.
