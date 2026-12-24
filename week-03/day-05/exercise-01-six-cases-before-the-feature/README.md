@@ -33,7 +33,7 @@ The rest of the folder is this week's service, finished. The feature will be add
 - `scoring` says two things: what earns a run its point, and how many of the three runs the case needs to pass. In your own six cases, the expected action earns the point.
 - Dates and text go in double quotes. Numbers and `null` do not: `"balanceDue": 90.00, "paidOn": null`. A number has no `$` and no comma.
 
-**Done when:** `java Check.java` prints a line that starts `Done:`.
+**Done when:** `java Check.java`, typed in the terminal in this folder, prints a line that starts `Done:`.
 
 The check looks at the form of your cases, at whether `expected` follows from the fields, and at whether your scores follow your own rules. It cannot read your notes or judge your reasons. A classmate does that in step 4.
 
@@ -105,6 +105,8 @@ Keep the folder. In week 7, these six cases are your first ones for the real fea
 
 ### If you are stuck
 
+- **You pressed the Run button (▶), and the check says `Run this in the exercise folder`.** The button can run the check from another folder. Type `java Check.java` in this folder's terminal.
+- **This folder is missing.** In the course folder, run `git pull --no-rebase --no-edit`. If it is still missing, run `git restore week-03/day-05/exercise-01-six-cases-before-the-feature` there. If only a file in it is gone, start again with the last command in this list.
 - **`java` finds no `Check.java`**: the terminal is in another folder. `pwd` should end in `exercise-01-six-cases-before-the-feature`.
 - **`is not good JSON`**: go to the line it names, and look at the end of the line before it too. Usually a comma or a double quote is missing.
 - **`expected does not follow from the fields`**: go through the rules from the top, with your finger on each field. Do `balanceDue` and `paidOn` agree?
@@ -115,8 +117,10 @@ Keep the folder. In week 7, these six cases are your first ones for the real fea
 
 ### Finished early?
 
+Nothing here is checked. Begin after the check has printed its `Done:` line.
+
 1. Write a seventh case in a new file, `evals/arguable.md`: one where two good case workers would choose different actions. Say who should decide which is right, and how you would score it until then.
-2. Choose one wrong saved answer, and read its reason. Which sentence in `evals/feature.md` should have prevented it? Rewrite the sentence so that it is harder to misread. How would you find out whether your change helped?
+2. Choose one wrong saved answer, and read its reason. Which sentence in `evals/feature.md` should have prevented it? In `evals/arguable.md`, write the sentence so that it is harder to misread. How would you find out whether your change helped?
 3. Suppose the feature is right nine times in ten on a case. How often do all three runs come out right? What does that say about a rule of `3 of 3`?
 
 ### Afterwards, together

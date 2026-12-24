@@ -1,8 +1,8 @@
 # The result: a pod was deleted
 
-The end of part 3 of [recorded.md](recorded.md). Open it only after the class has written a prediction.
+The end of part 4 of [recorded.md](recorded.md). Open it only after the class has written a prediction.
 
-**From the OpenShift Starter Guides**, the page on scaling and self healing, written by Red Hat. The ages show that this list is about three minutes later than the one in part 3.
+**From the OpenShift Starter Guides**, the page on scaling and self healing, written by Red Hat. The ages show that this list is about three minutes later than the one in part 4.
 
 ```text
 $ oc delete pod parksmap-65c4f8b676-k5gkk && oc get pods

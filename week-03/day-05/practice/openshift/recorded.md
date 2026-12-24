@@ -2,7 +2,7 @@
 
 Four parts. The first is ours, recorded. The others are copied from Red Hat's own material, where the application is called `hello-openshift` or `parksmap`. Nothing here was run on a cluster by this course.
 
-**Show them in this order: parts 1, 2 and 4, and then part 3, when slide 34 has asked its question.**
+Read them in order, and stop at the end of part 4.
 
 ## 1. From source to an image
 
@@ -25,9 +25,9 @@ INFO Copying deployments from target to /deployments...
 Build completed successfully
 ```
 
-Nobody wrote a Dockerfile. The builder found `pom.xml`, ran Maven and copied the jar. It skips the tests, so a build that succeeds says nothing about them.
+Nobody wrote down the steps that make the image. The builder found `pom.xml`, ran Maven and copied the jar. It skipped the tests, so this build says nothing about them.
 
-The new image was then started as an ordinary container with `SPRING_PROFILES_ACTIVE=dev`, under a user number that the image does not know, as OpenShift does by default. The ends of two lines of [its log](container-start.log):
+The new image was then started as an ordinary container with `SPRING_PROFILES_ACTIVE=dev`. The ends of two lines of [its log](container-start.log):
 
 ```text
 casedesk.CaseDeskApplication             : The following 1 profile is active: "dev"
@@ -73,7 +73,20 @@ spec:
         - containerPort: 80
 ```
 
-## 3. A pod is deleted
+## 3. An address for callers outside
+
+**From the OpenShift 4.20 documentation**, "Expose the front-end service".
+
+```text
+$ oc create route edge parksmap --service=parksmap
+$ oc get route parksmap
+NAME        HOST/PORT                                                   PATH   SERVICES   PORT       TERMINATION   WILDCARD
+parksmap    parksmap-user-getting-started.apps.cluster.example.com             parksmap   8080-tcp   edge          None
+```
+
+Read the last two lines like a table. Under `HOST/PORT` is the web address for callers outside. Under `SERVICES` is the service that it leads to.
+
+## 4. A pod is deleted
 
 **From the OpenShift Starter Guides**, the page on scaling and self healing, written by Red Hat. The page does not say which version it was run on, and its newest change is from 2023. Two copies were asked for:
 
@@ -84,20 +97,11 @@ parksmap-65c4f8b676-fxcrq   1/1     Running   0          92s
 parksmap-65c4f8b676-k5gkk   1/1     Running   0          24m
 ```
 
-**If you have not shown slide 34, stop here, and ask the class what these lines will show after this command:** `oc delete pod parksmap-65c4f8b676-k5gkk`
+Each line is one pod. Its name begins with the Deployment's name, and the cluster adds the rest. `1/1` under `READY` means that the pod's one container is ready. `RESTARTS` counts how often that container was started again inside the same pod. `AGE` says how long ago the pod was made.
+
+**Stop here.** Somebody types `oc delete pod parksmap-65c4f8b676-k5gkk`. What will the list show afterwards? Write it down first.
 
 The result is on a page of its own, [recorded-result.md](recorded-result.md), so that nobody sees it too early.
-
-## 4. An address for callers outside
-
-**From the OpenShift 4.20 documentation**, "Expose the front-end service".
-
-```text
-$ oc create route edge parksmap --service=parksmap
-$ oc get route parksmap
-NAME        HOST/PORT                                                   PATH   SERVICES   PORT       TERMINATION   WILDCARD
-parksmap    parksmap-user-getting-started.apps.cluster.example.com             parksmap   8080-tcp   edge          None
-```
 
 ## Where parts 2 to 4 came from
 

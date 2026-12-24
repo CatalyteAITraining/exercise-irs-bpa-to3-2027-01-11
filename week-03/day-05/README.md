@@ -8,6 +8,6 @@ One exercise, in the morning. The afternoon is the Friday challenge, which has a
 
 The exercise needs no database, no Docker and no running service.
 
-[practice/](practice/README.md) holds the case we score together before the exercise, and what the OpenShift demo shows.
+[practice/](practice/README.md) holds the case we score together before the exercise, the file in which you type your first case, and the page we read for OpenShift.
 
 The answers are in [answers/](answers/), in a folder of the same name. Try the exercise first.
