@@ -25,7 +25,7 @@ await run(async () => {
     await page.waitForTimeout(500);
     expect(desk.asked).toBeLessThan(5);
   });
-  const formThere = await look('Form: the page needs the three labelled inputs, and what is typed must stay in them.', async () => {
+  const formThere = await look('Form: the page needs the three labeled inputs, and what is typed must stay in them.', async () => {
     await fill(page, 'R-3009', 'penalty query', '1250.5');
     for (const [name, value] of [['Return number', 'R-3009'], ['Issue', 'penalty query'], ['Balance due', '1250.5']]) {
       await expect(field(page, name)).toHaveValue(value);

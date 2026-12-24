@@ -38,7 +38,7 @@ await run(async () => {
     return { page, said };
   }
   const { page, said } = await openWith(CASES);
-  const listed = await look('List: each case of sampleCases needs one row with its six values. The status is a word, not only a colour.', async () => {
+  const listed = await look('List: each case of sampleCases needs one row with its six values. The status is a word, not only a color.', async () => {
     for (const one of CASES) await expectCase(page, one);
   });
   if (!listed) return;

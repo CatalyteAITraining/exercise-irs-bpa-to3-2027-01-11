@@ -19,7 +19,7 @@ You should see `Not yet: 5 left.` after a few seconds. If you see `Not yet: the 
 - `screen/src/App.tsx`: the whole screen, with a gap for your table. `main.tsx` puts it on the page; you don't change that file.
 - `screen/src/api.ts`: the type `CaseStatus`, and the type `Case`, which is empty.
 - `screen/src/sampleCases.ts`: four cases, as the service would send them.
-- `screen/src/statusClass.ts`: the class for each status. `styles.css` has the colours.
+- `screen/src/statusClass.ts`: the class for each status. `styles.css` has the colors.
 - `check.mjs`: the check. It changes none of your files.
 
 **What you need to know first:**
@@ -83,7 +83,7 @@ File: `screen/src/StatusLabel.tsx`, a new file. It takes one prop, `status`, of 
 
 To see it, import it in `App.tsx` and use it for a moment, below the line with your gap: `<StatusLabel status="on hold" />`.
 
-You should see `on hold` on a pale yellow colour. Take the line out of `App.tsx` again, and its import too.
+You should see `on hold` on a pale yellow color. Take the line out of `App.tsx` again, and its import too.
 
 ### Step 4. Write one row
 
@@ -131,16 +131,13 @@ File: `screen/src/CaseTable.tsx`. When the list has no cases, give back only one
 
 You should see your sentence, and no table. Put `cases={sampleCases}` back.
 
-### Step 7. Make two mistakes, and read them
+### Step 7. Make one mistake, and read it
 
 Why: from now on these messages are your daily help.
 
-Make one mistake at a time. Look at the editor, then run `npm run check` in the second terminal. Before you read the message, say which file it will name. Then put the line back.
+In `CaseTable.tsx`, change the prop's name `deskCase=` to `deskcase=`, with a small `c`. Look at the editor. Before you run anything, say which file the message will name. Then run `npm run check` in the second terminal.
 
-1. In `sampleCases.ts`, change one `'open'` to `'opne'`.
-2. In `CaseTable.tsx`, change the prop's name `deskCase=` to `deskcase=`, with a small `c`.
-
-The first time, you should see `Type '"opne"' is not assignable to type 'CaseStatus'`, while the page still opens and shows the wrong word. The second time, you should see `Did you mean 'deskCase'?`, and the page is empty until you put the line back.
+You should see `Did you mean 'deskCase'?`, and the page is empty. Put the line back, and the rows are there again.
 
 Then go to the exercise folder in the second terminal, and run the check:
 
@@ -156,7 +153,7 @@ You should see a line that starts `Done:`. After `Not yet:`, each line says what
 - **The page is empty, and white.** A component stopped. Read the first red line in the console, and run `npm run check`.
 - **`Property 'caseId' does not exist on type 'Case'`**: the type in `api.ts` does not have the field, or has it with another name.
 - **`Cannot find name 'CaseRow'`**: the import at the top of the file is missing.
-- **Nothing shows where the rows should be.** With `{` and `}` around the body of the small function in `map`, it needs a `return`. With round brackets it doesn't.
+- **Nothing shows where the rows should be.** With `{` and `}` around the body of the small function in `map`, it needs a `return`. With parentheses it doesn't.
 - **`Port 5173 is already in use`**: a screen still runs in another terminal, perhaps the morning's practice. Stop it there with **Ctrl+C**.
 - **You pressed a Run button (▶), and it did not work.** The button can run the check from another folder. In this folder's terminal, type `node check.mjs`.
 - **`Cannot find module` and `check.mjs`**: the terminal is in another folder. `pwd` prints where it is. If it ends in `screen`, type `cd ..`.
@@ -167,11 +164,11 @@ You should see a line that starts `Done:`. After `Not yet:`, each line says what
 
 ### Finished early? Go further. Nothing here is checked
 
-1. Sort the list by the balance due, the greatest first, without changing the list you were given. JavaScript's `sort` changes the array it is called on. Prove that yours didn't: after your sort, `console.log(cases[0].caseId)` must still say 1049. Write both lines below your `if` from step 6, and take the `console.log` out afterwards.
+1. Sort the list by the balance due, the greatest first, without changing the list you were given. JavaScript's `sort` changes the array it is called on. Research how you give `sort` a function that compares two items, and how `[...cases]` makes a copy. Prove that yours didn't: after your sort, `console.log(cases[0].caseId)` must still say 1049. Write both lines below your `if` from step 6, and take the `console.log` out afterwards.
 2. When a case has a balance of 0, show `nothing due` in place of `0.00`. Research how JSX chooses between two values with `? :`.
 
 ### Afterwards, together
 
 1. Monday's script made each row with `createElement`. Which mistakes were possible there, and can't happen here?
-2. The type check saw `'opne'` in your file. Would it see the same word if the service sent it?
+2. The type check sees a wrong status in your file. Would it see the same word if the service sent it?
 3. Two workers want the row in another order. Which files change, and which don't?

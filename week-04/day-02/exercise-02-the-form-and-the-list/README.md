@@ -18,7 +18,7 @@ You should see `Not yet: 2 left.` after a few seconds. More lines can come when 
 
 - `screen/src/api.ts`: the types, and two functions that call the service. `listCases()` gives all cases. `openCase(newCase)` opens one, and gives back the case with its number. Both give a promise.
 - `screen/src/CaseForm.tsx`: the form's labels, inputs and button. They are connected to nothing.
-- `screen/src/App.tsx`: the page, with the sample cases. `CaseTable`, `CaseRow` and `StatusLabel` are finished; you don't change them.
+- `screen/src/App.tsx`: the page, with the sample cases, and a gap for the form. `CaseTable`, `CaseRow` and `StatusLabel` are finished; you don't change them.
 - `check.mjs`: the check. It answers for the service itself, so it saves nothing and needs no database.
 
 **What you need to know first:**
@@ -58,7 +58,7 @@ cd screen
 npm run dev
 ```
 
-You should see a line with `Local:` and a link. Hold **Ctrl** and click it. The page shows four cases, 1049 to 1041. Press **F12** in the browser, choose **Console**, and keep it open.
+You should see a line with `Local:` and a link. Hold **Ctrl** and click it. The page shows the heading **Open a case** with nothing below it yet, and four cases, 1049 to 1041. Press **F12** in the browser, choose **Console**, and keep it open.
 
 ### Step 2. Load the cases into state
 
@@ -79,23 +79,7 @@ Why: the form can't reach the list. The page can, so the page gives the form a w
 File: `screen/src/App.tsx`.
 
 1. Write a function `addCase` in `App`. It takes `opened`, a `Case`, and sets a new list with `opened` first.
-2. Change the markup, so that the form stands beside the list:
-
-```tsx
-<main>
-  <h1>Case desk</h1>
-  <div className="desk">
-    <section>
-      <h2>Open a case</h2>
-      <CaseForm onOpened={addCase} />
-    </section>
-    <section>
-      <h2>Cases</h2>
-      <CaseTable cases={cases} />
-    </section>
-  </div>
-</main>
-```
+2. In the gap under **Open a case**, write `<CaseForm onOpened={addCase} />`. Import `CaseForm` at the top, as `CaseTable` is.
 
 You should see the form with its three inputs and the list. If you press **Open case** now, the page loads again, and what you typed is gone. That is step 5's work.
 
@@ -158,7 +142,7 @@ You should see no type error, and then a line that starts `Done:`. After `Not ye
 
 ### Finished early? Go further. Nothing here is checked
 
-1. Above the table, show how many cases are open, such as `Open cases: 7`. Work it out from the list. Don't keep it in state. Open one more case: does the number follow by itself?
+1. Above the table, show how many cases are open, such as `Open cases: 7`. Work it out from the list. Don't keep it in state. Research the array method `filter`. Open one more case: does the number follow by itself?
 2. Stop the service, and load the page again. What does the page say, and is it true? Write down what the page should say while it waits, when it fails, and when the desk really has no cases. You build this on Wednesday.
 
 ### Afterwards, together

@@ -24,7 +24,7 @@ You should see the name of the command, `tsc --noEmit`, and nothing below it. No
 
 All files below are in `practice/morning/src`.
 
-## 2.3 Break a type, and find the message
+## Break a type, and find the message
 
 In `App.tsx`, change `'Akron'` to `'Arkon'`, and save.
 
@@ -34,7 +34,7 @@ In `App.tsx`, change `'Akron'` to `'Arkon'`, and save.
 
 You should see `src/App.tsx:3:7 - error TS2820`, and the question `Did you mean '"Akron"'?`. Now put `'Akron'` back, save, and run the check once more.
 
-## 2.4 Write the type of a worker
+## Write the type of a worker
 
 In `worker.ts`, a comment shows one worker as JSON. Below it, write the interface:
 
@@ -57,7 +57,7 @@ export const workers: Worker[] = [
 
 Run the check: nothing below the command. Then change one `openCases: 2` to `openCases: '2'`, and run it again. You should see `Type 'string' is not assignable to type 'number'.` Change it back.
 
-## 2.5 Put values into the markup
+## Put values into the markup
 
 In `App.tsx`, add an import, and change the line with `{office}`:
 
@@ -71,7 +71,7 @@ import { OFFICE_PHONE } from './officePhone';
 
 You should see `Akron: 330-555-0115` on the page. Change `office` to `'Toledo'`: the number changes too.
 
-## 2.6 Write a component with a typed prop
+## Write a component with a typed prop
 
 Make a new file, `WorkerLine.tsx`:
 
@@ -103,7 +103,7 @@ import { workers } from './workers';
 
 You should see Robin Vale and Kim Doyle on the page. Now write `wroker` for `worker` in one of the two lines. The editor underlines it before you save. Read the message. If you save it like this, the page is empty: the component has no worker to show. Change it back.
 
-## 2.7 Make the list from the array
+## Make the list from the array
 
 Make a new file, `WorkerList.tsx`:
 
@@ -141,7 +141,7 @@ Run the check once more. Then stop the project in the first terminal with **Ctrl
 
 # Afternoon
 
-Stop whatever still runs in a terminal with **Ctrl+C**. Then, in a terminal of the folder `week-04/day-02`:
+VS Code still has the exercise's folder open. Stop whatever still runs in a terminal with **Ctrl+C**. Then open the folder `week-04/day-02` again with **File** > **Open Folder**. In a new terminal (**Terminal** > **New Terminal**), type:
 
 ```sh
 cd practice/afternoon
@@ -150,7 +150,7 @@ npm run dev
 
 Hold **Ctrl** and click the link. Open the console of your browser: press **F12** in Chrome or Edge, and choose **Console**. All files below are in `practice/afternoon/src`.
 
-## 2.8 Make a number change on the page
+## Make a number change on the page
 
 Click **Check one** three times. You should see `checked is 1`, `2` and `3` in the console, and `Cases checked: 0` on the page.
 
@@ -170,7 +170,7 @@ setChecked(checked + 1);
 
 Before you click: what will the page say after one click, and what will the console say? Then click. You should see `Cases checked: 1` on the page, and `checked is 0` in the console.
 
-## 2.9 Keep what is typed in state
+## Keep what is typed in state
 
 In `NoteForm.tsx`, add the import at the top. In the function, add the state and a function that sends:
 
@@ -201,7 +201,7 @@ Then connect the form and the input, and count the letters:
 
 You should see the count change with each letter. Press **Enter**: the console says `saved:` and your text, the field is empty, and the page does not load again.
 
-## 2.10 Let the page own the notes
+## Let the page own the notes
 
 In `NoteForm.tsx`, take a function from the parent. Write the interface above the function, and change the function's first line:
 
@@ -246,7 +246,7 @@ export default function NotePage() {
 
 Save two notes. You should see the newer one on top, and `Notes: 2`.
 
-## 2.11 Load the notes when the page opens
+## Load the notes when the page opens
 
 In `NotePage.tsx`, change two imports, and add the effect under the line with `useState`:
 

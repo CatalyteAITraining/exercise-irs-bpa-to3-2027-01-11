@@ -5,7 +5,7 @@ interface StatusLabelProps {
   status: CaseStatus;
 }
 
-/** A case's status, as a word on its colour. */
+/** A case's status, as a word on its color. */
 export default function StatusLabel({ status }: StatusLabelProps) {
   return <span className={STATUS_CLASS[status]}>{status}</span>;
 }

@@ -27,7 +27,7 @@ The answer writes the arrow function inside `<CaseForm onOpened={…} />`. The R
 | What the README asks | Line of `check.mjs` |
 |---|---|
 | The service's cases, asked for only when the page opens | `List: when the page opens …`, `List: the page asks the service again and again …` |
-| What is typed stays | `Form: the page needs the three labelled inputs …` |
+| What is typed stays | `Form: the page needs the three labeled inputs …` |
 | One request, with what was typed, without a reload | `Form: the button must send one request …` |
 | The Enter key | `Form: the Enter key in an input must send the form too.` |
 | The new case one time, with the service's number | `New case: …` |
@@ -42,7 +42,7 @@ Run on 2026-12-23 on the writer's machine. The supplied start prints `Not yet: 2
 | a row that shows, but nothing was sent | `Form: the button must send one request to the service, and the page must not load again.` |
 | an effect without `[]` | `List: the page asks the service again and again. Which list does your effect wait for?` |
 | no `preventDefault` | `Form: the button must send one request to the service, and the page must not load again.` |
-| an input without `onChange` | `Form: the page needs the three labelled inputs, and what is typed must stay in them.` |
+| an input without `onChange` | `Form: the page needs the three labeled inputs, and what is typed must stay in them.` |
 | a click in place of `onSubmit` | `Form: the Enter key in an input must send the form too.` |
 | still the sample cases | `List: when the page opens, it must show the cases that the service sends, not the sample cases.` |
 | a second right answer: one state object, the list loaded again | `Done:` |
