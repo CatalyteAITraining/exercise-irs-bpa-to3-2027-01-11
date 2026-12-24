@@ -1,6 +1,8 @@
 // The parts of the page that this program works with.
-const button = document.getElementById('show-hours');
-const hours = document.getElementById('hours');
+const button =
+  document.getElementById('show-hours');
+const hours =
+  document.getElementById('hours');
 const form = document.getElementById('write-note');
 const message = document.getElementById('message');
 const list = document.getElementById('notes');

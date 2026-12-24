@@ -55,7 +55,7 @@ createdb casedesk
 ./mvnw spring-boot:run
 ```
 
-You should see a long line near the end that closes with `Your page: http://localhost:8080/`. The first start on a machine takes longer. Hold **Ctrl** and click the link. You should see the form, and a table with headings and no rows.
+You should see a long line near the end that closes with `Your page: http://localhost:8080/`. The first start on a machine takes longer. While it starts, read step 2 in the editor, and begin step 3. Hold **Ctrl** and click the link. You should see the form, and a table with headings and no rows.
 
 The new database is needed because last week's holds a table that you made in your own way.
 
@@ -72,7 +72,7 @@ File: `page/desk.js`, the function `rowFor`. It is finished. Read it, and find t
 
 Why: the worker wants to see the list as soon as the page is there.
 
-File: `page/desk.js`, the function `loadCases`. In a `try`:
+File: `page/desk.js`, the function `loadCases`. You typed the same shape this afternoon, in `loadNotes`. Open `practice/page/notes.js`, in the folder `week-04/day-01`, with **File** > **Open File**, and follow it. In a `try`:
 
 1. Fetch `/api/cases`.
 2. If `response.ok` is false, throw an error.
@@ -127,7 +127,7 @@ Save and reload. Open a case with the return number `R-1005`, the issue `missing
 Why: a screen that says nothing after a failure makes the worker press again.
 
 1. The form is empty again. Type the same case once more, all three fields, and press the button. You should see your message, and no new row. In **Network**, the last `cases` line has the status 409: the desk does not take a second case with the same return and the same issue.
-2. Stop the service in the first terminal with **Ctrl+C**. Do not reload the page, because the service gives out the page too. Press the button. Your message stays on the page, and **Network** has a new `cases` line, marked as failed. This time there was no answer at all.
+2. Stop the service in the first terminal with **Ctrl+C**. Do not reload the page, because the service gives out the page too. Press the button. Your message stays on the page, and **Network** has a new `cases` line. It is marked as failed: no answer at all. On the workstation it may show a status such as 502 instead: the workstation's gateway answered in the service's place, and your look at `response.ok` caught it.
 
 Then run the check. Open a second terminal with **+**:
 

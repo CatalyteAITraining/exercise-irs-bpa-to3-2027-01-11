@@ -6,7 +6,7 @@
 
 **Where you work:** the folder `week-04/day-01/exercise-01-a-page-for-the-case-desk` in the course folder, opened in VS Code with **File** > **Open Folder**. Every path below starts there. Commands go in VS Code terminals (**Terminal** > **New Terminal**). AI tools: none.
 
-**Start from:** the supplied page. It has a heading and colours, and two empty places. In the terminal, type:
+**Start from:** the supplied page. It has a heading and colors, and two empty places. In the terminal, type:
 
 ```sh
 node check.mjs
@@ -17,7 +17,7 @@ You should see `Not yet: 8 left.` after about a quarter of a minute.
 **What you have:**
 
 - `page/index.html`: the page, with a comment where your form goes and one where your table goes.
-- `page/style.css`: the colours and the letters, supplied. Your layout goes below them.
+- `page/style.css`: the colors and the letters, supplied. Your layout goes below them.
 - `sample-cases.md`: four cases for your table.
 - `open-page.mjs`: gives out the page, so that your browser can open it. `check.mjs`: the check. It changes nothing.
 
@@ -143,7 +143,7 @@ Save and reload. You should see each label above its field, with more space abov
 
 Why: on a wide window the worker sees both at once.
 
-File: `page/style.css`. The form and the list are the two `section` elements in `<div class="desk">`. Fill in the empty rule `.desk { }`: its children stand side by side, they may wrap, and there are `2rem` between them. Then add these two rules:
+File: `page/style.css`. The form and the list are the two `section` elements in `<div class="desk">`. Fill in the empty rule `.desk { }`: its children stand side by side, they may wrap, and there are `2rem` between them, with `gap`. Then add these two rules:
 
 ```css
 .desk section:first-child { flex: 1 1 14rem; }
@@ -187,7 +187,7 @@ You should see a line that starts `Done:`. After `Not yet:`, each line says what
 ### Finished early?
 
 1. The desk prints its list on Fridays. Research `@media print`. On paper, leave out the form, and let the table use the full width. In the browser, **Ctrl+P** shows what would be printed. Look at it, and then cancel.
-2. In a window wider than 80rem, there is room for more space between the two parts. Add one breakpoint that changes the gap.
+2. In a window wider than 80rem, there is room for more space between the two parts. Research `@media (width >= 80rem)`, and add one breakpoint that changes the gap.
 
 ### Afterwards, together
 

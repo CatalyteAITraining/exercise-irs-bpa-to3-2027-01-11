@@ -9,7 +9,7 @@ node open-page.mjs
 
 You should see two links. Leave it running. For the morning, hold **Ctrl** and click the first link. Your page opens in a new tab of your browser. After each change: save the file, go to that tab, and reload it.
 
-Type the short lines yourself. Copy a block that is longer than five lines, and read it.
+Type the short lines yourself. Copy a block that is longer than five lines, and read it, unless the text says to type it.
 
 To open the browser's tools, press **F12** in the page's tab, or right-click the page and choose **Inspect**.
 
@@ -21,7 +21,7 @@ The files are `practice/page/index.html` and `practice/page/style.css`.
 
 In the tools, on the **Elements** tab, double-click the words `Desk notes` in the `h1`. Type other words and press **Enter**. The page changes. Now reload it. You should see `Desk notes` again.
 
-## Add a labelled field and a row
+## Add a labeled field and a row
 
 In `index.html`, put a second field below the first one:
 
@@ -42,30 +42,31 @@ Last, make the four headings real ones: change each `<td>` in the `thead`, and e
 
 ## Say which rule wins
 
-In `style.css`, under the line `Which rule wins?`, type these. Before you save, say which colour the heading `Late notes` gets:
+In `style.css`, under the line `Which rule wins?`, type these. Before you save, say which color the heading `Late notes` gets:
 
 ```css
 .late { color: #8a1c1c; }
 h2 { color: #1f4e5f; }
 ```
 
-You should see it in dark red, and the other `h2` in blue-green. In **Elements**, click the red heading. In **Styles**, the colour of the `h2` rule has a line through it. Now add a third rule at the end, and say first what changes:
+You should see it in dark red, and the other `h2` in blue-green. In **Elements**, click the red heading. In **Styles**, the color of the `h2` rule has a line through it. Now add a third rule at the end, and say first what changes:
 
 ```css
 h2 { color: #3d4551; }
 ```
 
-You should see `Write a note` in grey. `Late notes` stays red.
+You should see `Write a note` in gray. `Late notes` stays red.
 
 ## Repair a field that sticks out
 
 Type this under `A field as wide as its place`:
 
 ```css
+label { display: block; margin-top: 1rem; }
 input { width: 100%; padding: 0.4rem; }
 ```
 
-Save and reload. Look at the space beside the fields. You should see it at the left, and almost none at the right: each field is wider than its place. Add one declaration to the same rule:
+Save and reload. You should see each label on a line of its own, above its field. Look at the space beside the fields. You should see it at the left, and almost none at the right: each field is wider than its place. Add one declaration to the rule for `input`:
 
 ```css
 input { width: 100%; padding: 0.4rem; box-sizing: border-box; }
@@ -95,7 +96,14 @@ You should see the table slide inside its own box, while the rest of the page st
 
 # Afternoon
 
-Open the second link in the terminal, `notes.html`. The file is `practice/page/notes.js`. If the server has stopped, start it again with `node open-page.mjs`.
+The exercise had its own folder. In VS Code, open `week-04/day-01` again with **File** > **Open Folder**, and open a new terminal:
+
+```sh
+cd practice
+node open-page.mjs
+```
+
+Hold **Ctrl** and click the second link, `notes.html`. The file is `practice/page/notes.js`.
 
 ## Guess, then type it in the Console
 
@@ -159,17 +167,20 @@ First, in the Console, one line at a time:
 (await fetch('/api/nothing')).ok
 ```
 
-You should see `true`, then `false`, and a line in red for the 404. `fetch` threw no error. Now fill in `loadNotes` in `notes.js`:
+You should see `true`, then `false`, and a line in red for the 404. `fetch` threw no error. Now type this into `loadNotes` in `notes.js`, line by line. In exercise 2 you write the same shape for the cases:
 
 ```javascript
   try {
     const response = await fetch('/api/notes');
-    if (!response.ok) throw new Error(`The answer was ${response.status}`);
+    if (!response.ok) {
+      throw new Error('refused');
+    }
     for (const note of await response.json()) {
       list.append(rowFor(note));
     }
   } catch {
-    message.textContent = 'The notes could not be loaded.';
+    message.textContent =
+      'The notes could not be loaded.';
   }
 ```
 
@@ -198,5 +209,5 @@ Stop the server with **Ctrl+C** when you are done. The exercises need its port.
 - **`Port 8080 is in use. Stop the other program first.`**: a server or a service still runs in another terminal. Stop it there with **Ctrl+C**.
 - **The page has not changed**: the file is not saved, or the page is not reloaded.
 - **`Cannot find module` and a path that ends in `open-page.mjs`**: the terminal is in another folder. Type `cd practice` in `week-04/day-01`.
-- **Nothing happens any more on the afternoon's page**: look in the Console. The red line names the file and the line. A bracket is often missing just above it.
+- **Nothing happens anymore on the afternoon's page**: look in the Console. The red line names the file and the line. A bracket is often missing just above it.
 - **You want to start again.** In the folder `practice`, type `python3 ../../../reset.py week-04/day-01/practice`. It removes your changes.
