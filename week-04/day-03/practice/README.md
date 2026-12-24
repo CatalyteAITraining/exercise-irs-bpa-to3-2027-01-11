@@ -80,7 +80,7 @@ node scan.mjs index.html
 
 You should see `index.html: the scan finds 1 kind of fault.` and below it the piece of the page: `Here: <input id="time" value="">`. That is the label you left. Tie it to `time`, and run the scan again. You should see `0 kinds of fault`.
 
-If you see more than one, each part of the report names a line that you typed this morning.
+If you see more than one, each part of the report shows the line that it is about.
 
 Then scan a page that you didn't change:
 

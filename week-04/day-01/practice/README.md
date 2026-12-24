@@ -167,7 +167,7 @@ First, in the Console, one line at a time:
 (await fetch('/api/nothing')).ok
 ```
 
-You should see `true`, then `false`, and a line in red for the 404. `fetch` threw no error. Now type this into `loadNotes` in `notes.js`, line by line. In exercise 2 you write the same shape for the cases:
+You should see `true`, then `false`, and a line in red for the 404. `fetch` threw no error. Now type this into `loadNotes` in `notes.js`, line by line. The day's second exercise uses the same shape for the cases:
 
 ```javascript
   try {

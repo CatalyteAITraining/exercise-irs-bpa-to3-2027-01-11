@@ -11,7 +11,7 @@ Exercise 2's folder starts from the morning's work, finished. So open it after l
 
 Each new terminal needs `source ../../../week-02/connect.sh` first, typed in the exercise's folder. It tells the terminal where the database server is.
 
-Exercise 1 uses the `casedesk` you built on Tuesday, and builds it only if it is missing. Exercise 2 first makes it empty. Run one service at a time.
+Exercise 1 uses the database `casedesk`. If it is missing, step 1 shows how to build it. Exercise 2 first makes it empty. Run one service at a time.
 
 The slides' "Your turn" steps use [practice/](practice/README.md), which nothing checks.
 
