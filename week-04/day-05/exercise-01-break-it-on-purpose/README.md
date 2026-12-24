@@ -100,7 +100,7 @@ You should see no failed test. Nothing noticed. Write that in the table. Do not 
 
 Why: this break was invisible only because no test looks there.
 
-Make a new file, `screen/e2e/list-fails.spec.ts`. It is like the test that you wrote this morning, with a different answer and a different thing to look for:
+Make a new file, `screen/e2e/list-fails.spec.ts`. It is like the test on the [practice page](../practice/README.md), with a different answer and a different thing to look for:
 
 1. Before the sign-in, answer every request for `**/api/cases` with the status 500.
 2. Sign in as `robin`.
@@ -143,7 +143,7 @@ Leave the three programs running if you go on with "Finished early?".
 - **`... is not as it was supplied, so nothing was changed`**: you changed that file. The message gives the command that puts it back.
 - **`ERR_CONNECTION_REFUSED`, or a browser test stops while it signs in**: one of the three programs does not run.
 - **Your new test passes with break 4 in place**: does it look for the alert? Is the word in `getByRole` spelled `alert`?
-- **Your new test fails with nothing broken**: compare the address in `page.route` with this morning's. The line must stand before the sign-in.
+- **Your new test fails with nothing broken**: compare the address in `page.route` with the one on the [practice page](../practice/README.md). The line must stand before the sign-in.
 - **`Could not find a valid Docker environment`**: containers do not run here. In the fifth terminal, in `service`, type `source ../../../../week-03/day-04/ordinary-database.sh`, and run again.
 - **The check says that the sign-in server does not answer**: start it again, in the first terminal.
 - **You want to start again.** In the exercise folder, run `python3 ../../../reset.py week-04/day-05/exercise-01-break-it-on-purpose`. It removes your changes, your new tests too.
@@ -151,7 +151,7 @@ Leave the three programs running if you go on with "Finished early?".
 ### Finished early?
 
 1. Do break 1: the service has lost its upper limit. Write first which test you expect to notice, and what the database will do. The message holds a surprise: which status came, and who sent it?
-2. Make break 4 once more, run your new test, and read its trace with `npx playwright trace`, as this morning. Find the request for `cases`, and the step after it. Then put the file back.
+2. Make break 4 once more, run your new test, and read its trace with `npx playwright trace`. The [practice page](../practice/README.md) has the commands. Find the request for `cases`, and the step after it. Then put the file back.
 
 ### Afterwards, together
 

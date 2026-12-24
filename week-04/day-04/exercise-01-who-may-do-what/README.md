@@ -118,7 +118,7 @@ File: `service/src/test/java/casedesk/web/AccessTests.java`. Write three tests o
 
 The request needs its body each time: `.contentType(MediaType.APPLICATION_JSON).content(PENALTY)`. Give each test a name that says who asks and what happens. Work out the three statuses from the table, before you run them.
 
-Run only this class today. Ten of the older tests, from last week, now fail with 401, and that is meant: they send their requests with nobody signed in, and your rules refuse them. This afternoon's copy has them repaired.
+Run only this class today. Ten of the older tests, written before the desk had a sign-in, now fail with 401, and that is meant: they send their requests with nobody signed in, and the new rules refuse them. This afternoon's copy has them repaired.
 
 If containers do not run on your workstation, type first, in this same terminal: `source ../../../week-03/day-04/ordinary-database.sh`. Then:
 

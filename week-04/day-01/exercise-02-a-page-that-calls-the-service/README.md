@@ -57,7 +57,7 @@ createdb casedesk
 
 You should see a long line near the end that closes with `Your page: http://localhost:8080/`. The first start on a machine takes longer. While it starts, read step 2 in the editor, and begin step 3. Hold **Ctrl** and click the link. You should see the form, and a table with headings and no rows.
 
-The new database is needed because last week's holds a table that you made in your own way.
+The new database is needed because the one from week 3 has a table that is not the same for every learner.
 
 ### Step 2. Read how one row is made
 
