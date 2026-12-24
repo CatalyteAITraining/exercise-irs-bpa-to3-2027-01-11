@@ -118,6 +118,8 @@ You should see a line that starts `Done:` in less than a minute. After `Not yet:
 
 ### If you are stuck
 
+- **You pressed a Run button (▶), and the check prints `Not yet: run this check in the exercise folder`.** The button can run it from another folder. In this folder's terminal, type `java Check.java`.
+- **This folder is missing.** In the course folder, run `git pull --no-rebase --no-edit`. If it is still missing, run `git restore week-03/day-04/exercise-01-a-test-that-looks` there. If only a file in it is gone, such as `PenaltyApiTests.java`, run `git restore .` in this folder: it puts back every supplied file, and removes what you wrote in them.
 - **`Could not find a valid Docker environment`**: containers do not run here. Type step 1's `source` line in this terminal, and run again.
 - **`but was: <[]>` with both saves in place**: look at the case number in your `SELECT`.
 - **Two amounts that look the same, and are not equal**: write yours with two decimals.
@@ -128,10 +130,12 @@ You should see a line that starts `Done:` in less than a minute. After `Not yet:
 - **`COMPILATION ERROR`**: the first line with `[ERROR]` names the file, the line and the column. A missing `)` or `;` at the end of the request is common.
 - **`variable ... is already defined`**: you made the same variable twice. Give the second one another name.
 - **`bad SQL grammar`**: a table or a column has another name. Read `V1` and `V3`.
-- **The editor's own run button cannot find a database**: on a workstation without containers, only the terminal has the setting. Run the tests there.
+- **The Run button (▶) beside a test cannot find a database**: on a workstation without containers, only the terminal has the setting. Run the tests there.
 - **You want to start again.** In the exercise folder, run `python3 ../../../reset.py week-03/day-04/exercise-01-a-test-that-looks`. It removes your changes.
 
 ### Finished early?
+
+Pick either, after the check prints `Done:`.
 
 1. Test a request that fails in the middle, at the second save. Worker number `W99` has the right form, but nobody at the desk has it. Expect `409` and `DATABASE_RULE`, and no penalty. Then take `@Transactional` out of `PenaltyService`, run, and read what is left. Put it back.
 2. Put `@Transactional` on the test from part 1, and run. Find out from Spring's documentation why the look now fails in another way. Undo this before you run the check again.

@@ -23,29 +23,40 @@ class CloseCaseTests {
 
     @Autowired
     MockMvc mvc;
-
     @Autowired
     JdbcClient jdbc;
 
     @BeforeEach
     void openTheCaseAgain() {
-        jdbc.sql("UPDATE tax_case SET status = 'open', closed_on = NULL WHERE case_id = 1046").update();
+        jdbc.sql("""
+            UPDATE tax_case
+            SET status = 'open', closed_on = NULL
+            WHERE case_id = 1046""").update();
     }
 
     @Test
     void readsTheAnswer() throws Exception {
-        mvc.perform(post("/api/cases/1046/closing"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("closed"));
+        mvc.perform(
+                post("/api/cases/1046/closing"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.status")
+                .value("closed"));
     }
 
     @Test
     void looksInTheTable() throws Exception {
-        mvc.perform(post("/api/cases/1046/closing"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("closed"));
+        mvc.perform(
+                post("/api/cases/1046/closing"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.status")
+                .value("closed"));
 
-        String saved = jdbc.sql("SELECT status FROM tax_case WHERE case_id = 1046").query(String.class).single();
-        assertEquals("closed", saved, "the status saved for case 1046");
+        String saved = jdbc.sql("""
+            SELECT status FROM tax_case
+            WHERE case_id = 1046""")
+            .query(String.class).single();
+
+        assertEquals("closed", saved,
+            "the status saved for case 1046");
     }
 }

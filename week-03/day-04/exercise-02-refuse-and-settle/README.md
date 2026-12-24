@@ -119,6 +119,8 @@ You should see a line that starts `Done:` in less than a minute. After `Not yet:
 
 ### If you are stuck
 
+- **You pressed a Run button (▶), and the check prints `Not yet: run this check in the exercise folder`.** The button can run it from another folder. In this folder's terminal, type `java Check.java`.
+- **This folder is missing.** In the course folder, run `git pull --no-rebase --no-edit`. If it is still missing, run `git restore week-03/day-04/exercise-02-refuse-and-settle` there. If only a file in it is gone, such as `review.md`, run `git restore <the file>` in this folder.
 - **Nothing after `git status --short src` in step 1**: `git apply` leaves out files that it does not find, and says nothing. Copy the command again, with the whole `--directory=` part.
 - **`patch does not apply` in step 1**: the change is in already, or one of the four files was edited. Take it out with the first line of step 4, or undo your edit, and try again.
 - **`patch does not apply` in step 4**: the change is out already, or one of the four files was edited after step 1. `git status --short src` shows which files differ.
@@ -130,7 +132,7 @@ You should see a line that starts `Done:` in less than a minute. After `Not yet:
 
 ### Finished early?
 
-Your trainer shows one fault with a request in the recap. Part 1 is for you if you want to do that yourself.
+Pick any, after the check prints `Done:`. Your trainer shows one fault with a request in the recap. Part 1 is for you if you want to do that yourself.
 
 1. Choose a fault that a request can show. Put the change in again with the `git apply` line of step 1, make the database empty, and start the service:
 
