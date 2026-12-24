@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Case desk</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="desk.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Case desk</h1>
+
+      <div class="desk">
+        <section>
+          <h2>Open a case</h2>
+          <form id="open-case">
+            <label for="return-no">Return number</label>
+            <input id="return-no">
+            <label for="issue">Issue</label>
+            <input id="issue">
+            <label for="balance-due">Balance due</label>
+            <input id="balance-due">
+            <button type="submit">Open case</button>
+          </form>
+        </section>
+
+        <section>
+          <h2>Cases</h2>
+          <p id="message"></p>
+          <div class="wide">
+            <table>
+              <thead>
+                <tr>
+                  <th>Case</th>
+                  <th>Return</th>
+                  <th>Issue</th>
+                  <th>Status</th>
+                  <th>Opened</th>
+                  <th>Balance due</th>
+                </tr>
+              </thead>
+              <tbody id="cases"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Desk notes, afternoon</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="notes.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Desk notes</h1>
+      <button id="show-hours" type="button">Show the desk's hours</button>
+      <p id="hours"></p>
+
+      <form id="write-note">
+        <label for="worker-no">Worker number</label>
+        <input id="worker-no">
+        <label for="text">Text</label>
+        <input id="text">
+        <button type="submit">Save note</button>
+      </form>
+      <p id="message"></p>
+
+      <table>
+        <thead>
+          <tr><th>Note</th><th>Worker</th><th>Text</th></tr>
+        </thead>
+        <tbody id="notes"></tbody>
+      </table>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+What "npx vite build" left in the folder dist, for the case desk's screen (2026-12-23):
+
+index.html                     0.38 kB
+desk.svg                       0.19 kB
+assets/index-Cq8KNTB7.css      0.98 kB
+assets/index-CUysFJa0.js     295.09 kB

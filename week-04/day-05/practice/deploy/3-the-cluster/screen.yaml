@@ -1,0 +1,38 @@
+# How many copies of the screen's web server should run, and the address they share inside the cluster.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: case-desk-screen
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: case-desk-screen
+  template:
+    metadata:
+      labels:
+        app: case-desk-screen
+    spec:
+      containers:
+        - name: nginx
+          image: case-desk-screen:1
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            # The settings appear in the pod as a file, in this folder.
+            - name: settings
+              mountPath: /opt/app-root/src/settings
+      volumes:
+        - name: settings
+          configMap:
+            name: case-desk-settings
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: case-desk-screen
+spec:
+  selector:
+    app: case-desk-screen
+  ports:
+    - port: 8080

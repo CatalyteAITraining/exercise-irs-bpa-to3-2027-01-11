@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Desk notes</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main>
+      <h1>Desk notes</h1>
+
+      <div class="parts">
+        <section class="write-part">
+          <h2>Write a note</h2>
+          <form>
+            <label for="worker-no">Worker number</label>
+            <input id="worker-no">
+
+            <!-- Your second field goes here. -->
+
+            <button type="submit">Save note</button>
+          </form>
+        </section>
+
+        <section class="list-part">
+          <h2 class="late">Late notes</h2>
+          <!-- Your box that slides sideways starts here. -->
+          <table>
+            <thead>
+              <tr><td>Note</td><td>Worker</td><td>Written on</td><td>Text</td></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>W07</td><td>2026-09-01</td><td>Called back, no answer</td></tr>
+              <!-- Your row goes here. -->
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -90,6 +90,8 @@ java ../Check.java
 run in your clone, the folder `practice` inside `exercise-01-clone-build-and-push`. The folder
 `week-01/day-01/practice` is a different one, for the slides' "Your turn" steps, and has no check.
 
+In week 4 the check is a file named `check.mjs`. You run it with `node check.mjs`, in the exercise's folder.
+
 Do not run a check, or any other file, with a **Run** button (▶) at the top right of the editor, or
 the **Run | Debug** links above `main`, if you see them (they come with an extra extension, Debugger
 for Java, that the course does not need). They run the file from another folder, so the check cannot see
