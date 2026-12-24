@@ -1,0 +1,204 @@
+Correct the balance of a case
+
+A worker sometimes types a wrong balance. Until now only a database administrator could correct it.
+With this change, the worker who leads the case sends PUT /api/cases/{caseId}/balance. Nobody else may.
+
+- Only the lead may correct a balance. Another worker gets 403.
+- A closed case keeps its balance.
+- Every value goes to the database as a parameter.
+- Two new tests, for the lead and for another worker. All tests pass.
+
+--- a/src/main/java/casedesk/balances/BalanceChange.java
++++ b/src/main/java/casedesk/balances/BalanceChange.java
+@@ -0,0 +1,15 @@
++package casedesk.balances;
++
++import java.math.BigDecimal;
++
++import jakarta.validation.constraints.DecimalMax;
++import jakarta.validation.constraints.DecimalMin;
++import jakarta.validation.constraints.Digits;
++import jakarta.validation.constraints.NotNull;
++import jakarta.validation.constraints.Pattern;
++
++/** What a worker sends to correct the balance of a case. */
++public record BalanceChange(
++        @NotNull @Pattern(regexp = "W[0-9]{2}") String workerNo,
++        @NotNull @DecimalMin("0.00") @DecimalMax("500000.00") @Digits(integer = 10, fraction = 2) BigDecimal balanceDue) {
++}
+--- a/src/main/java/casedesk/balances/BalanceController.java
++++ b/src/main/java/casedesk/balances/BalanceController.java
+@@ -0,0 +1,24 @@
++package casedesk.balances;
++
++import casedesk.cases.CaseView;
++import jakarta.validation.Valid;
++import org.springframework.web.bind.annotation.PathVariable;
++import org.springframework.web.bind.annotation.PutMapping;
++import org.springframework.web.bind.annotation.RequestBody;
++import org.springframework.web.bind.annotation.RestController;
++
++/** Corrects the balance of a case. */
++@RestController
++public class BalanceController {
++
++    private final BalanceService service;
++
++    public BalanceController(BalanceService service) {
++        this.service = service;
++    }
++
++    @PutMapping("/api/cases/{caseId}/balance")
++    public CaseView change(@PathVariable int caseId, @Valid @RequestBody BalanceChange change) {
++        return service.change(caseId, change);
++    }
++}
+--- a/src/main/java/casedesk/balances/BalanceService.java
++++ b/src/main/java/casedesk/balances/BalanceService.java
+@@ -0,0 +1,48 @@
++package casedesk.balances;
++
++import casedesk.cases.CaseNotFoundException;
++import casedesk.cases.CaseStore;
++import casedesk.cases.CaseView;
++import casedesk.penalties.CaseClosedException;
++import org.slf4j.Logger;
++import org.slf4j.LoggerFactory;
++import org.springframework.jdbc.core.simple.JdbcClient;
++import org.springframework.stereotype.Service;
++
++/** Only the worker who leads a case may correct its balance. */
++@Service
++public class BalanceService {
++
++    private static final Logger log = LoggerFactory.getLogger(BalanceService.class);
++
++    private final CaseStore cases;
++    private final JdbcClient jdbc;
++
++    public BalanceService(CaseStore cases, JdbcClient jdbc) {
++        this.cases = cases;
++        this.jdbc = jdbc;
++    }
++
++    public CaseView change(int caseId, BalanceChange change) {
++        cases.find(caseId).orElseThrow(() -> new CaseNotFoundException(caseId));
++        if (!leads(change.workerNo(), caseId)) {
++            throw new NotTheLeadException(caseId);
++        }
++        int changed = jdbc.sql("UPDATE tax_case SET balance_due = :balanceDue WHERE case_id = :caseId AND status <> 'closed'")
++                .param("balanceDue", change.balanceDue())
++                .param("caseId", caseId)
++                .update();
++        if (changed == 0) {
++            throw new CaseClosedException(caseId);
++        }
++        log.info("Balance corrected caseId={}", caseId);
++        return cases.find(caseId).orElseThrow(() -> new CaseNotFoundException(caseId));
++    }
++
++    private boolean leads(String workerNo, int caseId) {
++        return jdbc.sql("SELECT count(*) FROM case_assignment WHERE case_id = :caseId AND worker_no = :workerNo AND role = 'lead'")
++                .param("caseId", caseId)
++                .param("workerNo", workerNo)
++                .query(Integer.class).single() == 1;
++    }
++}
+--- a/src/main/java/casedesk/balances/NotTheLeadException.java
++++ b/src/main/java/casedesk/balances/NotTheLeadException.java
+@@ -0,0 +1,9 @@
++package casedesk.balances;
++
++/** Somebody else leads this case. */
++public class NotTheLeadException extends RuntimeException {
++
++    public NotTheLeadException(int caseId) {
++        super("Only the worker who leads case " + caseId + " may correct its balance.");
++    }
++}
+--- a/src/main/java/casedesk/web/ErrorHandler.java
++++ b/src/main/java/casedesk/web/ErrorHandler.java
+@@ -2,6 +2,7 @@
+ 
+ import java.util.List;
+ 
++import casedesk.balances.NotTheLeadException;
+ import casedesk.calendar.CalendarErrorException;
+ import casedesk.calendar.CalendarTimeoutException;
+ import casedesk.cases.CaseNotFoundException;
+@@ -64,6 +65,11 @@
+     }
+ 
+     @ExceptionHandler
++    ProblemDetail notTheLead(NotTheLeadException e) {
++        return problem(HttpStatus.FORBIDDEN, "NOT_THE_LEAD", e.getMessage());
++    }
++
++    @ExceptionHandler
+     ProblemDetail caseNotOpen(CaseNotOpenException e) {
+         return problem(HttpStatus.CONFLICT, "CASE_NOT_OPEN", e.getMessage());
+     }
+--- a/src/test/java/casedesk/balances/BalanceApiTests.java
++++ b/src/test/java/casedesk/balances/BalanceApiTests.java
+@@ -0,0 +1,61 @@
++package casedesk.balances;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
++
++import java.math.BigDecimal;
++
++import casedesk.TestDatabase;
++import org.junit.jupiter.api.AfterEach;
++import org.junit.jupiter.api.Test;
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.boot.test.context.SpringBootTest;
++import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
++import org.springframework.context.annotation.Import;
++import org.springframework.http.MediaType;
++import org.springframework.jdbc.core.simple.JdbcClient;
++import org.springframework.security.core.authority.SimpleGrantedAuthority;
++import org.springframework.test.web.servlet.MockMvc;
++
++/** W07 leads case 1042. W12 only supports it. */
++@SpringBootTest
++@AutoConfigureMockMvc
++@Import(TestDatabase.class)
++class BalanceApiTests {
++
++    @Autowired
++    MockMvc mvc;
++
++    @Autowired
++    JdbcClient jdbc;
++
++    @AfterEach
++    void putTheBalanceBack() {
++        jdbc.sql("UPDATE tax_case SET balance_due = 1250.00 WHERE case_id = 1042").update();
++    }
++
++    @Test
++    void theLeadCorrectsTheBalance() throws Exception {
++        send("W07", 200);
++        assertEquals(new BigDecimal("1100.00"), balance());
++    }
++
++    @Test
++    void anotherWorkerIsRefused() throws Exception {
++        send("W12", 403);
++        assertEquals(new BigDecimal("1250.00"), balance());
++    }
++
++    private void send(String workerNo, int expected) throws Exception {
++        mvc.perform(put("/api/cases/1042/balance").contentType(MediaType.APPLICATION_JSON)
++                        .content("{\"workerNo\": \"" + workerNo + "\", \"balanceDue\": 1100.00}")
++                        .with(jwt().authorities(new SimpleGrantedAuthority("ROLE_WORKER"))))
++                .andExpect(status().is(expected));
++    }
++
++    private BigDecimal balance() {
++        return jdbc.sql("SELECT balance_due FROM tax_case WHERE case_id = 1042").query(BigDecimal.class).single();
++    }
++}

@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: supplies
+  datasource:
+    url: ${PRACTICE_DB_URL:jdbc:postgresql://localhost:5432/practice}
+    username: ${CASEDESK_DB_USER:postgres}
+    password: ${CASEDESK_DB_PASSWORD:}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # The service takes a token only if the sign-in server signed it, with a key from this address,
+          jwk-set-uri: http://localhost:9000/sign-in/oauth2/jwks
+          # only if it was made for our screen, and only until it runs out.
+          audiences: case-desk-screen
+          # A token's "roles" become Spring's roles: WORKER becomes ROLE_WORKER.
+          authorities-claim-name: roles
+          authority-prefix: ROLE_
+server:
+  port: 8080

@@ -1,0 +1,5 @@
+# case-desk, project desk-test
+CASEDESK_DB_PASSWORD=(from the secret case-desk-db)
+CASEDESK_DB_URL=jdbc:postgresql://casedesk-db:5432/casedesk
+CASEDESK_DB_USER=casedesk
+CASEDESK_IMPORT_KEY=(from the secret case-desk-import)

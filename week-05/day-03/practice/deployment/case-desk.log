@@ -1,0 +1,12 @@
+2027-02-10T08:14:07.011  INFO 1 --- [case-desk] [           main] casedesk.CaseDeskApplication             : No active profile set, falling back to 1 default profile: "default"
+2027-02-10T08:14:07.929  INFO 1 --- [case-desk] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2027-02-10T08:14:07.939  INFO 1 --- [case-desk] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2027-02-10T08:14:07.939  INFO 1 --- [case-desk] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2027-02-10T08:14:07.958  INFO 1 --- [case-desk] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 904 ms
+2027-02-10T08:14:08.173  INFO 1 --- [case-desk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2027-02-10T08:14:09.245  WARN 1 --- [case-desk] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt ...
+SQL State  : 28P01
+Message    : FATAL: password authentication failed for user "${CASEDESK_DB_USER}"
+2027-02-10T08:14:09.246  INFO 1 --- [case-desk] [           main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2027-02-10T08:14:09.261  ERROR 1 --- [case-desk] [           main] o.s.boot.SpringApplication               : Application run failed
+Caused by: org.postgresql.util.PSQLException: FATAL: password authentication failed for user "${CASEDESK_DB_USER}"
