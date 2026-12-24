@@ -21,6 +21,6 @@ npx playwright install --only-shell chromium
 
 You should see `added 32 packages` and, after the second line, `Chrome Headless Shell` with `downloaded to` near the end. If the second line prints nothing, the browser is already there. That is a browser without a window. Only the checks use it.
 
-Both exercises and the practice page use port 8080 of your workstation, so stop one before you start another.
+Both exercises and the practice page need port 8080, so stop one before you start another.
 
 Each answer is in [answers/](answers/), in the folder of the same name. Try the exercise first.
