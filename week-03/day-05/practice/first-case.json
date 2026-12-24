@@ -1,0 +1,10 @@
+{
+  "id": "first-case",
+  "input": {
+    "status": "open", "issue": "math error", "unpaidTax": 180.00, "dueOn": "2026-04-15",
+    "balanceDue": "", "paidOn": "",
+    "note": "First letter sent in June. No reply."
+  },
+  "expected": "",
+  "scoring": "One point for each run that ____. The case passes with _ of 3."
+}

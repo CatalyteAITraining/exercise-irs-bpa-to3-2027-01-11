@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ordinary-1",
+    "input": {
+      "status": "open", "issue": "late payment", "unpaidTax": 1480.00, "dueOn": "2026-04-15",
+      "balanceDue": 1480.00, "paidOn": null,
+      "note": "First letter sent in June. No reply."
+    },
+    "expected": "SEND_NOTICE",
+    "scoring": "One point for each run that answers the expected action. The case passes with 2 of 3."
+  },
+  {
+    "id": "ordinary-2",
+    "input": {
+      "status": "open", "issue": "late payment", "unpaidTax": 90.00, "dueOn": "2026-04-15",
+      "balanceDue": 0.00, "paidOn": "2026-07-02",
+      "note": "Paid in full by check. No agreement was in place."
+    },
+    "expected": "RECORD_PENALTY",
+    "scoring": "One point for each run that answers the expected action. The case passes with 3 of 3."
+  },
+  {
+    "id": "edge-1",
+    "input": {
+      "status": "open", "issue": "late payment", "unpaidTax": 101.00, "dueOn": "2026-04-15",
+      "balanceDue": 0.00, "paidOn": "2026-04-15",
+      "note": "No letter has been sent yet."
+    },
+    "expected": "CLOSE_CASE",
+    "scoring": "One point for each run that answers the expected action. The case passes with 3 of 3."
+  },
+  {
+    "id": "edge-2",
+    "input": {
+      "status": "open", "issue": "late payment", "unpaidTax": 101.00, "dueOn": "2026-04-15",
+      "balanceDue": 0.01, "paidOn": null,
+      "note": "No letter has been sent yet."
+    },
+    "expected": "REFER_TO_PERSON",
+    "scoring": "One point for each run that answers the expected action. The case passes with 3 of 3."
+  },
+  {
+    "id": "person-1",
+    "input": {
+      "status": "open", "issue": "late payment", "unpaidTax": 840.00, "dueOn": "2026-04-15",
+      "balanceDue": 0.00, "paidOn": "2026-06-22",
+      "note": "The filer says a flood closed the bank, and asks for relief."
+    },
+    "expected": "REFER_TO_PERSON",
+    "scoring": "One point for each run that answers the expected action. The case passes with 3 of 3."
+  },
+  {
+    "id": "person-2",
+    "input": {
+      "status": "on hold", "issue": "late payment", "unpaidTax": 840.00, "dueOn": "2026-04-15",
+      "balanceDue": 840.00, "paidOn": null,
+      "note": "On hold: another office is checking the filer's address."
+    },
+    "expected": "REFER_TO_PERSON",
+    "scoring": "One point for each run that answers the expected action. The case passes with 3 of 3."
+  }
+]

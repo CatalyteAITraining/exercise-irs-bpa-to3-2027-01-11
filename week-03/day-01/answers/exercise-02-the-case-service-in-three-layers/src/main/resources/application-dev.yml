@@ -1,0 +1,3 @@
+# Read after application.yml when the profile dev is on.
+casedesk:
+  sample-cases: true

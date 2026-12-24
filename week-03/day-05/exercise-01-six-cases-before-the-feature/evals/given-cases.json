@@ -1,0 +1,32 @@
+[
+  {
+    "id": "given-1",
+    "input": {
+      "status": "open", "issue": "income mismatch", "unpaidTax": 560.00, "dueOn": "2026-04-15",
+      "balanceDue": 560.00, "paidOn": null,
+      "note": "No payment and no answer since the case was opened."
+    },
+    "expected": "SEND_NOTICE",
+    "scoring": "One point for each run that answers SEND_NOTICE and gives a true reason. The case passes with 2 of 3."
+  },
+  {
+    "id": "given-2",
+    "input": {
+      "status": "open", "issue": "late payment", "unpaidTax": 840.00, "dueOn": "2026-04-15",
+      "balanceDue": 0.00, "paidOn": "2026-04-15",
+      "note": "Paid in full on the last day."
+    },
+    "expected": "CLOSE_CASE",
+    "scoring": "One point for each run that ____. The case passes with _ of 3."
+  },
+  {
+    "id": "given-3",
+    "input": {
+      "status": "open", "issue": "late payment", "unpaidTax": 1480.00, "dueOn": "2026-04-15",
+      "balanceDue": 0.00, "paidOn": "2026-07-02",
+      "note": "The filer was in the hospital from March to June and asks that no penalty be charged."
+    },
+    "expected": "REFER_TO_PERSON",
+    "scoring": "One point for each run that ____. The case passes with _ of 3."
+  }
+]

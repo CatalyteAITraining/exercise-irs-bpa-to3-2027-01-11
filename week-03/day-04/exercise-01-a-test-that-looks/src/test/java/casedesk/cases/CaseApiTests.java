@@ -1,0 +1,42 @@
+package casedesk.cases;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import casedesk.TestDatabase;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.annotation.Import;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.test.web.servlet.MockMvc;
+
+/** Starts the whole service on a real PostgreSQL, sends it a request and reads the answer. */
+@SpringBootTest
+@AutoConfigureMockMvc
+@Import(TestDatabase.class)
+class CaseApiTests {
+
+    @Autowired
+    MockMvc mvc;
+
+    @Autowired
+    JdbcClient jdbc;
+
+    @BeforeEach
+    void startWithNoPenalties() {
+        jdbc.sql("DELETE FROM case_note").update();
+        jdbc.sql("DELETE FROM late_payment_penalty").update();
+    }
+
+    @Test
+    void showsACase() throws Exception {
+        mvc.perform(get("/api/cases/1050"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.returnNo").value("R-1005"))
+                .andExpect(jsonPath("$.status").value("open"));
+    }
+}

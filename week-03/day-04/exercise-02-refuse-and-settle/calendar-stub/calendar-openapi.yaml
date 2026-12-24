@@ -1,0 +1,46 @@
+openapi: 3.0.3
+info:
+  title: Business-day calendar
+  version: 1.0.0
+servers:
+  - url: http://localhost:8090
+paths:
+  /days/{date}:
+    get:
+      summary: Say whether a date is a business day, and give the next one
+      parameters:
+        - name: date
+          in: path
+          required: true
+          schema: { type: string, format: date, example: "2023-04-15" }
+      responses:
+        "200":
+          description: The calendar holds the date
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [date, businessDay, nextBusinessDay]
+                properties:
+                  date: { type: string, format: date }
+                  businessDay: { type: boolean }
+                  nextBusinessDay:
+                    type: string
+                    format: date
+                    description: The date itself when it is a business day
+        "400": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+components:
+  responses:
+    Error:
+      description: The calendar cannot answer. The code is YEAR_NOT_HELD or NOT_A_DATE.
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            required: [title, status, detail, code]
+            properties:
+              title: { type: string }
+              status: { type: integer }
+              detail: { type: string }
+              code: { type: string }
