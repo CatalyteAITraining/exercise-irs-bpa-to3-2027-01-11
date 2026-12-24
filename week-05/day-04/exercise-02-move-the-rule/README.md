@@ -45,7 +45,7 @@ You should see five numbered paragraphs that it performs, `1000` to `5000`. A si
 
 Then choose how you work: type each paragraph yourself, or take the assistant's lines for one paragraph and compare them with the routine before you keep them. Either way, one paragraph, then the tests, then the next.
 
-**You read no COBOL?** Your rule list from yesterday says each paragraph in plain words. It is in the course folder, at `week-05/day-03/exercise-02-the-rules-in-an-old-routine/rules.md`. Take the assistant's lines for that paragraph, and check them against your list and the tests.
+**You read no COBOL?** A rule list says each paragraph in plain words. The course's list is at `week-05/day-03/answers/exercise-02-the-rules-in-an-old-routine/finished/rules.md` in the course folder. If you wrote one, use that. Take the assistant's lines for that paragraph, and check them against the list and the tests.
 
 **Working as two?** One reads the paragraph and says what each line does. The other types the Java, and says which line of the routine it comes from. Change places after each paragraph.
 

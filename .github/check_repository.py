@@ -17,7 +17,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LINK = re.compile(r"\]\(([^)\s#]+)(?:#[^)]*)?\)")
-NOT_EXERCISES = {"answers", "figures"}           # a day's folders that hold no exercise
+NOT_EXERCISES = {"answers", "figures", "team"}   # a day's folders that hold no exercise; team/ holds a team block's form
 
 
 def practice(name: str) -> bool:
