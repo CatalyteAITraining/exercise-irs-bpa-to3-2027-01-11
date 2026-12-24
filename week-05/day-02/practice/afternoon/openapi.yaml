@@ -1,0 +1,48 @@
+openapi: 3.1.0
+info:
+  title: Meeting rooms
+  description: The rooms of a made-up office. This document is right.
+  version: "1"
+paths:
+  /api/rooms:
+    get:
+      summary: All rooms of one office
+      parameters:
+        - { name: office, in: query, required: true, description: The number of the office. There is one, schema: { type: integer } }
+      responses:
+        "200":
+          description: The rooms, and how many they are
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count, rooms]
+                properties:
+                  count: { type: integer, description: How many rooms there are }
+                  rooms:
+                    type: array
+                    items:
+                      type: object
+                      required: [roomId, name, seats, bookings, hours]
+                      properties:
+                        roomId: { type: integer }
+                        name: { type: string }
+                        seats: { type: integer }
+                        bookings: { type: integer, description: The bookings of last month }
+                        hours: { type: number, description: The hours of those bookings together }
+  /api/rooms/{roomId}/average:
+    get:
+      summary: How long a booking of this room lasts, on average
+      parameters:
+        - { name: roomId, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: The average, in hours
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [roomId, hours]
+                properties:
+                  roomId: { type: integer }
+                  hours: { type: number }

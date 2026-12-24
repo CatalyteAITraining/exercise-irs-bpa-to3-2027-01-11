@@ -1,0 +1,10 @@
+The settings of a made-up program, as they stand in its repository. Every value is invented.
+
+1  server.port            8080
+2  database.address       db7.example.org
+3  database.password      blue-kettle-19
+4  report.title           Open cases by office
+5  mail.api-key           ek-4471-9020-aa
+6  sign-in.address        https://sign-in.example.org
+7  token.signing-key      n8Qv2mR7tLw4
+8  report.rows-per-page   50

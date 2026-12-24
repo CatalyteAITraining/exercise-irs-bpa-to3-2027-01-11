@@ -1,0 +1,9 @@
+target/
+# Settings of one machine, with its keys.
+local.properties
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/

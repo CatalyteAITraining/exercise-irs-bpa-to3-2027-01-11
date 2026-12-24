@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: rooms
+  datasource:
+    url: ${PRACTICE_DB_URL:jdbc:postgresql://localhost:5432/practice}
+    username: ${CASEDESK_DB_USER:postgres}
+    password: ${CASEDESK_DB_PASSWORD:}
+server:
+  port: 8080
