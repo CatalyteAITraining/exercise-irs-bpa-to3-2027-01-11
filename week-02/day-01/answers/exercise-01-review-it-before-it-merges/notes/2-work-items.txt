@@ -1,0 +1,11 @@
+item 1: The program can say whether one case has a small balance and may close
+file: SmallBalanceRule.java
+check: a test at the limit, one cent below it, one cent above it, and a case on hold
+
+item 2: A case the rule allows is closed, and every other case is left as it was
+file: CaseCloser.java
+check: a test with one case of each kind that looks at the status afterwards
+
+item 3: The desk gets a list of the cases that were closed, with number and balance
+file: ClosedCaseList.java
+check: a test that gives it two closed cases and compares the lines it writes

@@ -1,0 +1,10 @@
+fact: The desk wants the cases with a small balance closed.
+from: the request
+
+fact: A case has a status, OPEN, CLOSED or ON_HOLD, and a balance that cannot be below zero.
+from: TaxCase.java and CaseStatus.java
+
+assumption: Only the balance due counts, and not how old the case is.
+
+question: What is the largest balance you call small, and is that exact amount still small?
+question: What should happen to a case that is on hold?

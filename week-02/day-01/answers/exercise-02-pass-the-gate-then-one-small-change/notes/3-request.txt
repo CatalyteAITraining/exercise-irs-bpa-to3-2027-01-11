@@ -1,0 +1,6 @@
+outcome: PaymentPlan.split gives back the payments in order. Each payment but the last is the balance
+divided by the number of payments, cut down to the cent. The last payment takes what is left.
+example: 50.00 in 3 payments is 16.66, 16.66 and 16.68
+file: src/main/java/cases/PaymentPlan.java, and no other file
+constraints: Java 21 and BigDecimal. No new library. Do not change a test.
+test: PaymentPlanTest must pass

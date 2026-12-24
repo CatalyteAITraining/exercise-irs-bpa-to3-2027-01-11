@@ -1,0 +1,6 @@
+decision: request changes
+output: Case 1042, balance 25.00: stays open
+test: none
+comment: The description says that a case that owes exactly 25.00 may close, and work item 7 says so too.
+I ran cases.Main with 25.00 and it printed "stays open". 24.99 may close, as it should, and 25.01 stays open.
+SmallBalanceRule compares with "less than". Please include the limit, and add a test at 25.00 so it stays so.

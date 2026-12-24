@@ -1,0 +1,19 @@
+REQUEST
+
+POST /cases/1042/payments HTTP/1.1
+Host: localhost:8080
+Authorization: Bearer token-of-W07
+Content-Type: application/json
+Content-Length: 20
+
+{"amount": "250.00"}
+
+
+RESPONSE
+
+HTTP/1.1 201 Created
+Date: Wed, 23 Dec 2026 02:36:53 GMT
+Content-type: application/json
+Content-length: 36
+
+{"paymentId": 1, "amount": "250.00"}

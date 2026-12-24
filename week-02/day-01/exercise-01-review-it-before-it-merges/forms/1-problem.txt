@@ -1,0 +1,10 @@
+fact: The desk wants the cases with a small balance closed.
+from: the request
+
+fact:
+from:
+
+assumption:
+
+question:
+question:

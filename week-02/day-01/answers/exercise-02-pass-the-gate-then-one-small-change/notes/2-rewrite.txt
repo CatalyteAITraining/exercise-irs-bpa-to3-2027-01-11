@@ -1,0 +1,3 @@
+piece: 02
+question: Why does new BigDecimal(text) throw NumberFormatException for this text, and how do I read it?
+data: new BigDecimal("2,300.00")

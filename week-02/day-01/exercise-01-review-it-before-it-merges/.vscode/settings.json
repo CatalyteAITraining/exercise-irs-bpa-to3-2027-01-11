@@ -1,0 +1,10 @@
+{
+  "files.exclude": { "history": true },
+  "java.import.exclusions": [
+    "**/node_modules/**",
+    "**/.metadata/**",
+    "**/archetype-resources/**",
+    "**/META-INF/maven/**",
+    "**/history/**"
+  ]
+}

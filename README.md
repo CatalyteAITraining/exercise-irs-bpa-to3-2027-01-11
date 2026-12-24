@@ -31,7 +31,8 @@ week 1.
   The terminal starts in the folder you opened: `pwd` prints which one it is in.
 - **Java and Maven:** JDK 21 (Eclipse Temurin). Each Maven project holds its own Maven wrapper,
   `./mvnw`, beside its `pom.xml`. It downloads Maven the first time it runs. You do not install Maven.
-- **AI tools:** none. Week 1's exercises use no AI tool.
+- **AI tools:** none. Week 1's exercises use no AI tool. From week 2 on, an exercise says so when one
+  may be used, and only the tool your trainer names.
 - **The coding agents:** none.
 
 ## Set up once
@@ -128,6 +129,17 @@ when the copy is made, and it keeps a copy you saved there earlier. If `git pull
 | 3 | [week-01/day-03/README.md](week-01/day-03/README.md) |
 | 4 | [week-01/day-04/README.md](week-01/day-04/README.md) |
 | 5 | [week-01/day-05/README.md](week-01/day-05/README.md) |
+
+## Week 2
+
+Week 2's case is a case desk: taxpayers, their returns, the desk's cases about a return, and the payments on a case. All of it is made up.
+
+| Day | Exercises |
+|---|---|
+| 1 | [week-02/day-01/README.md](week-02/day-01/README.md) |
+| 2 | [week-02/day-02/README.md](week-02/day-02/README.md) |
+| 3 | [week-02/day-03/README.md](week-02/day-03/README.md) |
+| 4 | [week-02/day-04/README.md](week-02/day-04/README.md) |
 
 ## Start an exercise again
 

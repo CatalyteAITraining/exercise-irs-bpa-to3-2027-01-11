@@ -1,0 +1,6 @@
+title: Small balances
+what: The desk can close any open case that owes 25.00 or less, including exactly 25.00.
+why:
+tested: All tests pass.
+look first:
+work item:

@@ -1,0 +1,17 @@
+The rules, one is enough to stop a piece:
+FTI         Federal Tax Information: a taxpayer's return, and what the IRS holds about it
+PII         personal data: anything that points to one person
+PRODUCTION  data or logs from a live system
+SOURCE      IRS source code
+DOUBT       you cannot tell what it is or where it came from
+
+01 | 
+02 | 
+03 | 
+04 | 
+05 | 
+06 | 
+07 | 
+08 | 
+09 | 
+10 | 
