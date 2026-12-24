@@ -30,7 +30,7 @@ Run on 2026-12-24 on the writer's machine, with Java 21, PostgreSQL 15 in a cont
 | 2 | `late` and Find | still 12 cases |
 | 3 | the same, after the fix | 6 cases |
 | 4 | Payments for 1045, then for 1042 | 1 payment, 300.00; then the alert, and `500` in Network |
-| Finished early, 1 | the same, after the second fix | the check says `The second fault is mended too.` |
+| Finished early, 1 | the same, after the second fix | the check says `The second fault is fixed too.` |
 | 5 | the check on the starter, then with the first fix and the findings | `Not yet: 8 left.`, then `Done:` and `The second fault is still there.` |
 
 ## What the check said

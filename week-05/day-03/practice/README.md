@@ -116,7 +116,7 @@ cd ../phone-duty
 
 You should see `Tests run: 2, Failures: 1`, and the reason: `expected: <[2027-02-12 W12 4115]> but was: <[2027-02-12 W12 4107]>`. That is the complaint, as a test.
 
-Now mend it. In `src/main/java/phoneduty/DutyStore.java`, the `UPDATE` gets the column that it forgot, and its value:
+Now fix it. In `src/main/java/phoneduty/DutyStore.java`, the `UPDATE` gets the column that it forgot, and its value:
 
 ```java
         int changed = jdbc.sql("""

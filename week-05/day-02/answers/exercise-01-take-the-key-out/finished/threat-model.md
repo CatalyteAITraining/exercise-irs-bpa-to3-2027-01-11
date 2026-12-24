@@ -5,7 +5,7 @@ One page. Short lines are enough. Never write a key here.
 ## The import key, after today's change
 
 - Where the old key can still be read: in every older commit, in each clone, and in the import's own settings
-- What the desk must do, first, next and last: make a new key and give it to the service and the import; see that the old one is refused; then clean up the files
+- What the desk must do, first, next and last: first the service gets a new key and refuses the old one, then look for misuse, and the history last, or not at all. The import gets the new key at the same moment
 
 ## Ways in
 
@@ -23,6 +23,6 @@ One of yours is stopped today: name the file and the line. One is not: write "no
 
 | Who could do what | Through which way in | What is harmed | STRIDE | What stops it today |
 |---|---|---|---|---|
-| robin closes a case that robin may not close | `POST /api/cases/{caseId}/closing` | the cases: one is dropped too early | Elevation of privilege | `AccessRules.java`, the line with `closing` |
+| Robin closes a case that Robin may not close | `POST /api/cases/{caseId}/closing` | the cases: one is dropped too early | Elevation of privilege | `AccessRules.java`, the line with `closing` |
 | A stranger with the old key adds a payment that nobody made | `POST /api/imports/payments` | the payments: a debt looks paid | Spoofing | `ImportKeyFilter.java`, the line with `isTheKey` |
 | A supervisor closes a case and later denies it | `POST /api/cases/{caseId}/closing` | the trust in the record: the log names the case, and not the person | Repudiation | nothing. The log line and the row must name who closed it |

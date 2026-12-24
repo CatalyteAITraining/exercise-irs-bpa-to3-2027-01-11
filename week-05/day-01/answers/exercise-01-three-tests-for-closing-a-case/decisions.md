@@ -41,4 +41,4 @@ The last row has a trap. Case 1048 is on hold, and it owes 560.00 as well. Witho
 
 1. Only the browser test. The other two never see the screen, so they stay green over a button that does nothing.
 2. Yes, with two more cases, two more clicks and two more reloads. It would be slower, and a red test would not say which part is wrong.
-3. Several answers are right. A case on hold that is closed all the same; two supervisors who click at the same moment; a button that robin sees, although the service refuses the click.
+3. Several answers are right. A case on hold that is closed all the same; two supervisors who click at the same moment; a button that Robin sees, although the service refuses the click.

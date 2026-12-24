@@ -88,7 +88,7 @@ git restore src/main/java/casedesk/cases/JpaCaseStore.java
 
 ### Step 4. Start the three programs
 
-Why: the browser test does what dana does, so everything must run.
+Why: the browser test does what Dana does, so everything must run.
 
 If the sign-in server does not run, start it in a terminal of its own, from the exercise folder:
 
@@ -113,7 +113,7 @@ cd screen
 npm run dev
 ```
 
-You should see `VITE` and a line with `Local:`. Leave it running. You need not open the page: your test opens it, as dana.
+You should see `VITE` and a line with `Local:`. Leave it running. You need not open the page: your test opens it, as Dana.
 
 ### Step 5. Write the browser test
 

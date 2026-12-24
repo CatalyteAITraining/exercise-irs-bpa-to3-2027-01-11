@@ -19,4 +19,4 @@ It is in `proposed-change.diff`.
 - Its category in the OWASP Top 10: A01 Broken Access Control
 - What a person could do: Anybody who is signed in types the number of the worker who leads the case, and sets its balance to 0.00.
 - Why the change's own tests are green: They send another number for another worker. No test signs in as one person and sends the number of somebody else.
-- What would make it acceptable: The service takes the person from the token, and never from the body. A test in which robin sends the number of the lead and gets 403.
+- What would make it acceptable: The service takes the person from the token, and never from the body. A test in which Robin sends the number of the lead and gets 403.

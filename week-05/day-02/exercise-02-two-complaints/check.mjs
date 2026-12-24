@@ -50,15 +50,15 @@ await run(async () => {
   if (await look('The sign-in server does not answer. Start it in the folder sign-in, and leave it running.', signInRuns())) await theSearch();
   const { stopped, tests } = await java;
   if (!await look(`Your service does not run: ${stopped}`, !stopped)) return;
-  return tests['OurPayments.payments'] === null ? 'The second fault is mended too.' : 'The second fault is still there. Mend it if you have time.';
-}, 'the first fault is mended, and both are written down with their evidence.');
+  return tests['OurPayments.payments'] === null ? 'The second fault is fixed too.' : 'The second fault is still there. Fix it if you have time.';
+}, 'the first fault is fixed, and both are written down with their evidence.');
 
-async function written(name, part, mended) {
+async function written(name, part, fixed) {
   const ideas = tableRows(part).filter((row) => row.every((cell) => /\w/.test(cell))).length;
   await look(`findings.md, ${name}: ${ideas} full rows of ideas. Two are needed.`, ideas >= 2);
   await look(`findings.md, ${name}: the cause is not written in a sentence.`, wordsIn(answerTo(part, '- The cause, in one sentence:')) >= 5);
   await look(`findings.md, ${name}: name the file, and the number of the line.`, /\w\.\w[^\n]*\d/.test(answerTo(part, '- The file and the line:')));
-  if (mended) await look(`findings.md, ${name}: what you saw after your fix is missing.`, wordsIn(answerTo(part, '- After my fix, I saw:')) >= 3);
+  if (fixed) await look(`findings.md, ${name}: what you saw after your fix is missing.`, wordsIn(answerTo(part, '- After my fix, I saw:')) >= 3);
 }
 
 async function theSearch() {

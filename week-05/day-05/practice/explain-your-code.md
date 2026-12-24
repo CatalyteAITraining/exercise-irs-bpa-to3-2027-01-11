@@ -8,7 +8,7 @@ Choose one piece that you can open now, together with a test that you wrote:
 
 - This morning: the points rule, and your test of its odd result.
 - Thursday afternoon: one paragraph of the payment plan, and a test that passed when it was right.
-- Wednesday morning: how you corrected the saving of a planned call, and the test that failed before that.
+- Wednesday morning: how you fixed the saving of a planned call, and the test that failed before that.
 - Monday afternoon: the search, and the test that fails on the old code.
 
 If your partner has chosen the same piece, one of you takes another. If yours isn't finished, choose the part that works and say what is missing. Write one key word for each of the four parts below. Don't write sentences.

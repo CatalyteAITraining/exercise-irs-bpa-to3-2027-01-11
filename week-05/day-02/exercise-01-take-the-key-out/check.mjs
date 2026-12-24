@@ -149,7 +149,7 @@ async function theModel() {
   const full = (heading, supplied) => tableRows(text, heading).filter((row) => row.every((cell) => /\w/.test(cell)) && !row[0].includes(supplied));
   const ways = full('## Ways in', '/closing').length;
   await look(`threat-model.md: ${ways} more ways in. Two are needed.`, ways >= 2);
-  const threats = full('## What could go wrong', 'robin closes a case that robin may not close');
+  const threats = full('## What could go wrong', 'Robin closes a case that Robin may not close');
   await look(`threat-model.md: ${threats.length} full rows of your own under "What could go wrong". Two are needed.`, threats.length >= 2);
   if (threats.length < 2) return;
   await look('threat-model.md: none of your rows names the file that stops it.', threats.some((row) => /\.(java|yml|sql|tsx?)\b/.test(row[4])));

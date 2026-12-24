@@ -159,7 +159,7 @@ ROBIN=$(node ../../../sign-in/token.mjs robin)
 
 ## Ask for somebody else's order
 
-Order 1 is robin's, and order 3 is dana's. Ask for both as robin:
+Order 1 is Robin's, and order 3 is Dana's. Ask for both as Robin:
 
 ```sh
 curl -i http://localhost:8080/api/orders/1 -H "Authorization: Bearer $ROBIN"
@@ -198,7 +198,7 @@ You should see `500`. In the second terminal, the log says `bad SQL grammar`, an
 curl -i -G http://localhost:8080/api/orders -H "Authorization: Bearer $ROBIN" --data-urlencode "item=x' or 'a' = 'a"
 ```
 
-Then send it. You should see `200` and all five orders, with dana's among them.
+Then send it. You should see `200` and all five orders, with Dana's among them.
 
 ## Test what was typed
 

@@ -1,8 +1,8 @@
 # Exercise 2: Two complaints
 
-**Goal:** After this exercise, you can go from a person's complaint to the file and the line that cause it, with written evidence, and mend one of two faults.
+**Goal:** After this exercise, you can go from a person's complaint to the file and the line that cause it, with written evidence, and fix one of two faults.
 
-**Scenario:** Two people at the case desk have complained. They say what they saw, in their own words. Nobody knows where the faults are, and all supplied tests pass. You find both. You mend the first, and the second if you have time. The desk, its people and its data are made up.
+**Scenario:** Two people at the case desk have complained. They say what they saw, in their own words. Nobody knows where the faults are, and all supplied tests pass. You find both. You fix the first, and the second if you have time. The desk, its people and its data are made up.
 
 **Where you work:** the folder `week-05/day-02/exercise-02-two-complaints` in the course folder, opened in VS Code with **File** > **Open Folder**, and your own browser. Every path below starts there. Commands go in VS Code terminals (**Terminal** > **New Terminal**). AI tools: none.
 
@@ -29,7 +29,7 @@
 It looks for these:
 
 - For each complaint, `findings.md` has two ideas with all three columns filled in, the cause in one sentence, and the file with the number of the line.
-- The first fault is mended, and you say what you saw after your fix.
+- The first fault is fixed, and you say what you saw after your fix.
 - In the browser, a search shows the cases that it should, and an empty search shows all of them.
 
 The second fix is for those who have time. The check tells you at the end whether it is done.
@@ -73,7 +73,7 @@ Why: what a person tells you is where the fault shows. That is not always where 
 3. Look in those places. Write what you saw, and whether the idea stands or falls. An idea that falls stays in the table: it saves the next person the work.
 4. Write the cause in one sentence, and the file and the number of the line.
 
-### Step 3. Mend it, and look again
+### Step 3. Fix it, and look again
 
 Why: a fix is proved by the same steps that showed the fault.
 
@@ -83,7 +83,7 @@ Change as little as you can, and save. A change in the service needs a new start
 
 Why: this time the browser can tell you that something failed, and not what.
 
-Start this 25 minutes before the end at the latest. If complaint 1 is not mended by then, write what you have, and come back to it.
+Start this 25 minutes before the end at the latest. If complaint 1 is not fixed by then, write what you have, and come back to it.
 
 1. Do what Dana did, with the cases that the complaint names. Then try two or three other cases.
 2. Write two ideas, each with a place to look.
@@ -116,7 +116,7 @@ You should see a line that starts `Done:` in less than a minute. After `Not yet:
 
 ### Finished early? Go further. Nothing here is checked
 
-1. Mend the second fault. Start the service again, do what Dana did, and run `node check.mjs` once more.
+1. Fix the second fault. Start the service again, do what Dana did, and run `node check.mjs` once more.
 2. All supplied tests passed with both faults in. Which test would have caught each one, and at which level?
 3. The log does not say for which case it failed. Research how an earlier week wrote the case number into a log line.
 

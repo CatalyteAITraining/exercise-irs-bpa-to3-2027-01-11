@@ -23,6 +23,6 @@ One of yours is stopped today: name the file and the line. One is not: write "no
 
 | Who could do what | Through which way in | What is harmed | STRIDE | What stops it today |
 |---|---|---|---|---|
-| robin closes a case that robin may not close | `POST /api/cases/{caseId}/closing` | the cases: one is dropped too early | Elevation of privilege | `AccessRules.java`, the line with `closing` |
+| Robin closes a case that Robin may not close | `POST /api/cases/{caseId}/closing` | the cases: one is dropped too early | Elevation of privilege | `AccessRules.java`, the line with `closing` |
 | | | | | |
 | | | | | |

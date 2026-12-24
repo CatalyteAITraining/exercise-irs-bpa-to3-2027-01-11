@@ -1,6 +1,6 @@
 # Exercise 1: The plan that went missing
 
-**Goal:** After this exercise, you can find a fault in the saving from the SQL that ran, write a test that shows it, and mend it.
+**Goal:** After this exercise, you can find a fault in the saving from the SQL that ran, write a test that shows it, and fix it.
 
 **Scenario:** The case desk has a new part: for each case, a worker can plan one phone call. On Wednesday morning Robin planned a call. The service said yes, and now the plan is gone. All 43 tests of the service pass. The desk, its people and its data are made up.
 
@@ -84,7 +84,7 @@ Why: another person must be able to check your cause without asking you.
 
 In `findings.md`, finish the table: does each idea stand or fall? Then fill in the first four lines. The fourth one names the cause, the file and the number of the line.
 
-Don't mend it yet.
+Don't fix it yet.
 
 ### Step 4. Write a test that shows the fault (about 13 minutes)
 
@@ -103,7 +103,7 @@ cd service
 
 You should see `Tests run: 3` and one failure, and a line that says what came instead. A `404` there means that the case has no plan. Copy that line into the fifth line of `findings.md`. If all three pass, your test doesn't do yet what Robin did.
 
-### Step 5. Mend the saving (about 8 minutes)
+### Step 5. Fix the saving (about 8 minutes)
 
 Why: the program must change the right row, and all of it.
 
@@ -133,7 +133,7 @@ cd ..
 node check.mjs
 ```
 
-You should see `Done: the fault is mended, a test proves it, and the evidence is written down.` in less than a minute. After `Not yet:`, each line says what is missing. At the end, stop both programs with **Ctrl+C**.
+You should see `Done: the fault is fixed, a test proves it, and the evidence is written down.` in less than a minute. After `Not yet:`, each line says what is missing. At the end, stop both programs with **Ctrl+C**.
 
 ### If you are stuck
 
@@ -156,4 +156,4 @@ You should see `Done: the fault is mended, a test proves it, and the evidence is
 
 1. The answer was `200`, the log said `saved`, and one row changed. Which of the three misled you most, and what did you look at next?
 2. Which of the desk's two rules does your test hold, and which one does it not?
-3. The code is mended. On the live desk, rows were already wrong. What is still to do, and who can say what they should hold?
+3. The code is fixed. On the live desk, rows were already wrong. What is still to do, and who can say what they should hold?

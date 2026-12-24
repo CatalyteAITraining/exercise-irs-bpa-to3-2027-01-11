@@ -60,7 +60,7 @@ Run `./mvnw test` in the folder `plans`. You should see `Tests run: 27, Failures
 
 Why: a row in a file says what comes out. A name says that the team has seen it, and keeps it on purpose.
 
-An odd result is one that a careful reader would take for a mistake. Take three from yesterday's rule list. It is in the course folder, at `week-05/day-03/exercise-02-the-rules-in-an-old-routine/rules.md`. No list? Compare samples that are nearly the same, such as 500109 and 500110: one column goes in differently, and what comes out may surprise you.
+An odd result is one that a careful reader would take for a mistake. Take three from yesterday's rule list. It is in the course folder, at `week-05/day-03/exercise-02-the-rules-in-an-old-routine/rules.md`. Look among its edge cases and open questions for a result that surprised you. No list? Compare samples that are nearly the same, such as 500109 and 500110: one column goes in differently, and what comes out may surprise you.
 
 File: `PaymentPlanRuleTests.java`. For each, write a small test with values from the samples. Its name says what is odd. Start it with `odd_`, as in `odd_oneCentMoreNeedsAnotherCoupon`, so that the team finds these tests. The comment above it names the case.
 

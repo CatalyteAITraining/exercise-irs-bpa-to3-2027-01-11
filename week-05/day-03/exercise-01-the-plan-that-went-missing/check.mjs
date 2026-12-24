@@ -152,4 +152,4 @@ await run(async () => {
   const sends = (name) => Object.keys(files).some((file) => file.endsWith(`/${name.split('.')[0]}.java`) && files[file].includes('MockMvc'));
   const notices = failedIn(old).filter((name) => yours.tests[name] === null && sends(name));
   await look('No test that sends requests fails on the service as it was supplied. Write one that does what the person did.', notices.length > 0);
-}, 'the fault is mended, a test proves it, and the evidence is written down.');
+}, 'the fault is fixed, a test proves it, and the evidence is written down.');

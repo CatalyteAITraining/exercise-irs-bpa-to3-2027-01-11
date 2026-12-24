@@ -153,7 +153,7 @@ Why: the key was one way in. There are more, and somebody else will ask about th
 
 File: `threat-model.md`. Start this step 20 minutes before the end at the latest. If the Java does not work by then, ask your trainer, and write this page first. You may think in pairs. Everybody writes in their own file.
 
-1. Fill in the two lines about the import key. Never write a key there. For the second, write the first three steps after a leak, in their order. Who else needs the new key?
+1. Fill in the two lines about the import key. Never write a key there. For the second, write what comes first, next and last after a leak. Who else needs the new key?
 2. Under **Ways in**, write two more. Look in `AccessRules.java`, in `openapi.yaml` and at the address of the database in `application.yml`.
 3. Under **What could go wrong**, write two threats of your own. The one that you wrote in class can be the first. Leave out the three that everybody knows: the example in the form, and the two from class.
 4. For one, find what stops it today: the file with its ending, such as `AccessRules.java`, and the line.
@@ -196,4 +196,4 @@ You should see a line that starts `Done:` in less than a minute. After `Not yet:
 
 1. The old key is in none of your files now. Who can still read it, and why does that no longer matter?
 2. Read one of your threats aloud. Can the others say which file you would open?
-3. Which of the threats with `nothing` would you mend first, and why that one?
+3. Which of the threats with `nothing` would you fix first, and why that one?

@@ -4,7 +4,7 @@ Two exercises, one in each session. Each starts from its own folder, so you need
 
 | Session | Exercise | What you do | Done when |
 |---|---|---|---|
-| Morning | [Exercise 1: The plan that went missing](exercise-01-the-plan-that-went-missing/README.md) | Find a fault in the saving from the SQL that ran, write a test that shows it, and mend it | `node check.mjs` prints a line that starts `Done:` |
+| Morning | [Exercise 1: The plan that went missing](exercise-01-the-plan-that-went-missing/README.md) | Find a fault in the saving from the SQL that ran, write a test that shows it, and fix it | `node check.mjs` prints a line that starts `Done:` |
 | Afternoon | [Exercise 2: The rules in an old routine](exercise-02-the-rules-in-an-old-routine/README.md) | Read a COBOL routine, write its rules with their lines, and check what an assistant said about it | `node check.mjs` prints a line that starts `Done:` |
 
 The folder [practice/](practice/README.md) has the lines for the day's "Your turn" slides. The folder [team/](team/runbook.md) has the form for the team block at the end of the day.

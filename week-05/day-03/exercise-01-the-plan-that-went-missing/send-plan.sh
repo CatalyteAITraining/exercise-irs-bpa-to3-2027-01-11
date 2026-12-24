@@ -1,5 +1,5 @@
 #!/bin/sh
-# Robin's plan for case 1043, as the desk would send it: a token for robin, and one PUT request.
+# Robin's plan for case 1043, as the desk would send it: a token for the sign-in name robin, and one PUT request.
 # In the exercise folder: sh send-plan.sh      In the folder service: sh ../send-plan.sh
 cd "$(dirname "$0")" || exit 1
 TOKEN=$(node ../../sign-in/token.mjs robin) || exit 1
