@@ -50,6 +50,10 @@ Run on 2026-12-23 on the writer's machine. The supplied start prints `Not yet: 4
 | limits of 60 seconds | `Step 5: with a calendar that says nothing, the service waited 10 seconds. ...` |
 | 502 for silence | `Step 5: a calendar that says nothing got 502 CALENDAR_TIMEOUT. The page says 504 CALENDAR_TIMEOUT.` |
 
+## The second stretch step
+
+`POST /api/cases` can't be asked again without harm: sent twice, it opens two cases. The caller could send a number of its own, the same one each time. The desk would keep it, and for a number it has seen it would repeat its first answer. A second penalty is refused with 409 already, so asking again records nothing twice.
+
 ## Trainer gaps
 
 - Not run on a course workstation yet. It needs the Maven libraries there, and ports 8080 and 8090 free.

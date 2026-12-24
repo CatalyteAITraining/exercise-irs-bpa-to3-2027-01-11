@@ -67,6 +67,8 @@ A wrong rule also prints a second line for step 3, because the answer's tests fa
 | 840.00 | 2022-04-15 | 2026-06-15 | 50 | 210.00 | exactly at the limit |
 | 840.00 | 2022-04-15 | 2026-07-20 | 52 | 210.00 | past the limit |
 
+First stretch step: the server uses a thread again for a later request. If the filter does not take `caseId` out at the end, that request's lines carry the wrong case.
+
 Second stretch step: for tax due April 30 and paid May 31, this rule counts 2 months, so the new test fails. Under 26 CFR 301.6651-1(b)(1), a due date on the last day of a month counts calendar months, so the answer is 1. That is why the page keeps such dates out. The check goes by the page, so keep such a test apart, or take it out before the check.
 
 ## Trainer gaps

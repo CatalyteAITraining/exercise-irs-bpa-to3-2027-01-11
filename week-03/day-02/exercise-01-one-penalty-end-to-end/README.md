@@ -12,7 +12,7 @@
 java Check.java
 ```
 
-Don't use VS Code's run button for it. You should see `Not yet: 7 left.` after about half a minute. The first run on a machine takes longer.
+Don't use VS Code's run button for it. You should see `Not yet: 7 left.` after about half a minute. What you typed here in this morning's "Your turn" steps may stay. The first run on a machine takes longer.
 
 Errors are part of this exercise. Reading them is the skill.
 
@@ -103,11 +103,19 @@ class LatePaymentRuleTests {
     private final LatePaymentRule rule = new LatePaymentRule(
             new LatePaymentSettings(new BigDecimal("0.005"), new BigDecimal("0.25")));
 
-    // your tests
+    @ParameterizedTest
+    @CsvSource({
+            "2026-04-15, 2026-07-02, 3"
+    })
+    void countsTheMonths(LocalDate dueOn, LocalDate paidOn, int months) {
+        assertEquals(months, rule.months(dueOn, paidOn));
+    }
+
+    // your rows, and a second test for amount
 }
 ```
 
-Then write week 1's kind of test: `@ParameterizedTest`, with a `@CsvSource` of rows. JUnit turns a date such as `2026-04-15` in a row into a `LocalDate`. Start with the page's two answers. Then add dates and amounts of your own, so that a wrong count of months fails, and a missing limit fails. Work each expected answer out by hand, and write amounts with two decimals: `370.00`, not `370`. To `assertEquals` those two are different.
+This is week 1's kind of test: it runs once for each row. The row is from the desk's page, and JUnit turns its dates into `LocalDate`. Add rows of your own to it, with a comma between two rows. Then write a second test in the same form for `amount`, and start with the page's answer there too. Choose dates and amounts so that a wrong count of months fails, and a missing limit fails. Work each expected answer out by hand, and write amounts with two decimals: `370.00`, not `370`. To `assertEquals` those two are different.
 
 Second terminal:
 
@@ -189,12 +197,15 @@ You should see a line that starts `Done:`. After `Not yet:`, each line names the
 
 ### If you are stuck
 
+- **You pressed a Run button (▶), and the check prints `Not yet: run this check in the exercise folder`.** The button can run the check from another folder. In this folder's terminal, type `java Check.java`.
+- **A supplied file or folder is missing**, such as `requests`. Copy your own files to another place, then use the `git restore` command below. It puts every file back as it was last committed, yours too.
+- **This exercise's whole folder is missing.** In the course folder, run `git pull --no-rebase --no-edit`. If it is still missing, run `git restore week-03/day-02/exercise-01-one-penalty-end-to-end` there.
 - **`Web server failed to start. Port 8080 was already in use.`**: a service still runs in another terminal. Stop it there with **Ctrl+C**.
 - **The answer has not changed**: the running service holds your old code. Stop it and start it again.
 - **`curl` says `Failed to connect`**: the service is not running. Look at the first terminal.
 - **`500` where you expected a refusal**: look in the first terminal for `Unexpected failure`. The next lines name the exception that has no method yet.
 - **`404` with the code `NOT_FOUND`**: the path is mistyped. An unknown case has the code `CASE_NOT_FOUND`.
-- **The check says it must run in the exercise folder**: `pwd` prints where the terminal is. Close that terminal. Open this exercise's folder with **File** > **Open Folder**. Then open a new terminal.
+- **The check still says it must run in the exercise folder**: `pwd` prints where the terminal is. Close that terminal. Open this exercise's folder with **File** > **Open Folder**. Then open a new terminal.
 - **You want to start again.** Stop the service. In the exercise folder, run `python3 ../../../reset.py week-03/day-02/exercise-01-one-penalty-end-to-end`. It removes your changes.
 
 ### Finished early?

@@ -12,7 +12,7 @@
 java Check.java
 ```
 
-Don't use VS Code's run button for it. You should see `Not yet: 4 left.` after about half a minute.
+Don't use VS Code's run button for it. You should see `Not yet: 4 left.` after about half a minute. The schema `NewCase`, if you typed it before, may stay.
 
 Errors are part of this exercise. Reading them is the skill.
 
@@ -30,6 +30,7 @@ Errors are part of this exercise. Reading them is the skill.
 - A `POST` has a `requestBody`. It holds `required: true` and `content`, and `content` is written as in an answer.
 - `$ref` points at a block that is written once. The names after `#/` are the way down to it.
 - In a schema, `minimum`, `minLength`, `maxLength` and `pattern` state a field's rule. `format: date` says that a string is a date. A pattern for a whole value starts with `^` and ends with `$`.
+- Week 1's `try` and `catch`: the call goes into `try`, and `catch` holds what to do when it throws the exception you name.
 - A timeout is a limit on waiting. The connect timeout is for reaching the other machine. The read timeout is for its answer.
 
 **Done when:** `java Check.java` prints a line that starts `Done:`.
@@ -136,7 +137,7 @@ curl -i http://localhost:8080/api/last-days/2031-04-15
 curl -i http://localhost:8080/api/last-days/2020-04-15
 ```
 
-You should see `200` with `"lastDay":"2023-04-18"`, then `502` with `CALENDAR_ERROR`. The third says nothing for ten seconds, then answers `200`. That wait is what you now stop:
+You should see `200` with `"lastDay":"2023-04-18"`, then `502` with `CALENDAR_ERROR`. The third says nothing for ten seconds, then answers `200`, as it did when you asked with your trainer. That wait is what you now stop:
 
 1. File: `src/main/resources/application.yml`. Under `calendar`, beside `url`, add `connect-timeout: 1s` and `read-timeout: 2s`.
 2. File: `src/main/java/casedesk/calendar/CalendarSettings.java`. Add `Duration connectTimeout` and `Duration readTimeout` to the record. The import is `java.time.Duration`. Spring turns `1s` into one.
@@ -161,13 +162,16 @@ You should see a line that starts `Done:`. After `Not yet:`, each line names the
 
 ### If you are stuck
 
+- **You pressed a Run button (▶), and the check prints `Not yet: run this check in the exercise folder`.** The button can run the check from another folder. In this folder's terminal, type `java Check.java`.
+- **A supplied file or folder is missing**, such as `calendar-stub`. Copy your own files to another place, then use the `git restore` command below. It puts every file back as it was last committed, yours too.
+- **This exercise's whole folder is missing.** In the course folder, run `git pull --no-rebase --no-edit`. If it is still missing, run `git restore week-03/day-02/exercise-02-the-contract-and-the-calendar` there.
 - **`openapi.yaml is not good YAML near line ...`**: look at that line and the one above it. A wrong number of spaces, a missing `:` or a missing quote does this.
 - **`$ref points at ..., and nothing is there`**: the name after `$ref` and the name of the block differ, or the block stands under the wrong parent.
 - **`describes only [...]`**: that status is missing under `responses`, or stands in the wrong column.
 - **`Address already in use`, or `Port 8080 was already in use`**: a calendar or a service still runs in another terminal. Stop it there with **Ctrl+C**.
 - **The answer has not changed**: the running service holds your old code. Stop it and start it again.
 - **`500` where you expected 504**: look in the second terminal for `Unexpected failure`. The next lines name the exception that nothing handled.
-- **The check says it must run in the exercise folder**: `pwd` prints where the terminal is. Close that terminal. Open this exercise's folder with **File** > **Open Folder**. Then open a new terminal.
+- **The check still says it must run in the exercise folder**: `pwd` prints where the terminal is. Close that terminal. Open this exercise's folder with **File** > **Open Folder**. Then open a new terminal.
 - **You want to start again.** Stop the service and the calendar. In the exercise folder, run `python3 ../../../reset.py week-03/day-02/exercise-02-the-contract-and-the-calendar`. It removes your changes.
 
 ### Finished early?
