@@ -1,0 +1,15 @@
+/* Supplied. */
+body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; color: #1b1b1b; background: #ffffff; }
+main { padding: 0 1rem; }
+input { font: inherit; border: 1px solid #565c65; }
+button { font: inherit; margin-top: 1rem; }
+label { display: block; margin-top: 1rem; }
+table { border-collapse: collapse; }
+th, td { border-bottom: 1px solid #c6cace; text-align: left; padding: 0.4rem 0.6rem; white-space: nowrap; }
+
+/* Which rule wins? */
+
+/* A field as wide as its place */
+
+/* Two parts side by side */
+

@@ -1,0 +1,25 @@
+server:
+  port: 9000
+  servlet:
+    # Every address of this server starts with /sign-in. The screen's server passes that one path on to it.
+    context-path: /sign-in
+desk:
+  # The two addresses at which a browser may open the screen: this machine's own, and a Cloud Workstation's.
+  # A workstation sets WEB_HOST. This is the only line in this program that names it.
+  screen-addresses: ["http://localhost:5173", "https://5173-${WEB_HOST:not-set.invalid}"]
+spring:
+  security:
+    oauth2:
+      authorizationserver:
+        client:
+          case-desk-screen:
+            require-proof-key: true
+            token:
+              access-token-time-to-live: 8h
+            registration:
+              client-id: case-desk-screen
+              client-authentication-methods: [none]
+              authorization-grant-types: [authorization_code]
+              redirect-uris: ["${desk.screen-addresses[0]}/", "${desk.screen-addresses[1]}/"]
+              post-logout-redirect-uris: ["${desk.screen-addresses[0]}/", "${desk.screen-addresses[1]}/"]
+              scopes: [openid, profile]
