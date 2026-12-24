@@ -8,15 +8,13 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "case_worker")
 public class CaseWorker {
-
     @Id
     private String workerNo;
 
     private String workerName;
     private String office;
 
-    protected CaseWorker() {
-    }
+    protected CaseWorker() { }
 
     public CaseWorker(String workerNo, String workerName, String office) {
         this.workerNo = workerNo;

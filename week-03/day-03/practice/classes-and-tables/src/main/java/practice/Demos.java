@@ -32,12 +32,9 @@ public class Demos {
                 case "count" -> report.casesByIssue("open").forEach(row -> say(row.toString()));
                 case "returning" -> say("The new taxpayer has number "
                         + insert.add("TP-0150", "Gail Stone", "Akron"));
-                case "without" -> addOnClosedCase(() ->
-                        newWorkers.addWithoutTransaction("W21", "Jo Park", 1052));
-                case "with" -> addOnClosedCase(() ->
-                        newWorkers.addInTransaction("W22", "Max Reed", 1052));
+                case "add-worker" -> addOnClosedCase(() -> newWorkers.add("W21", "Jo Park", 1052));
                 default -> say("Name a demo: save-new, lazy, store, same-key, list, list-joined, count, "
-                        + "returning, without or with.");
+                        + "returning or add-worker.");
             }
         };
     }
@@ -75,15 +72,21 @@ public class Demos {
         }
 
         public void sameKey() {
-            workers.save(new CaseWorker("W12", "Ada Brand", "Akron"));
+            workers.save(new CaseWorker(
+                "W12", "Ada Brand", "Akron"));
             say("Saved W12, Ada Brand, Akron. No error.");
         }
 
         @Transactional
         public void lazy() {
-            FiledReturn filed = returns.findByReturnNo("R-1003").orElseThrow();
-            say("Read return " + filed.getReturnNo() + ". Next: its taxpayer's name.");
-            say("Filed by " + filed.getTaxpayer().getFullName());
+            FiledReturn filed =
+                returns.findByReturnNo("R-1003")
+                       .orElseThrow();
+
+            say("Read return " + filed.getReturnNo());
+
+            say("Filed by "
+                + filed.getTaxpayer().getFullName());
         }
 
         @Transactional

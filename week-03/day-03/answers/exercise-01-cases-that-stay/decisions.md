@@ -43,7 +43,7 @@ Each was run on 2026-12-23 on the writer's machine, with PostgreSQL 15 and Java 
 | `COUNT(*)`; the wrong order | step 6: the count, or the order |
 | the return not looked up first | step 5: 409 instead of 404 |
 | the SQL still blank | step 6: the SQL in OfficeReport is still blank |
-| the getters still in the comment | the project does not build, and the check says so |
+| the get methods still in the comment | the project does not build, and the check says so |
 | a field with no column; the join column not named | steps 2 to 4: the service does not start, with the missing column |
 | no reasons written | step 7 |
 

@@ -20,11 +20,10 @@ public class IssueReport {
                 SELECT issue, COUNT(*) AS cases
                 FROM tax_case
                 WHERE status = :status
-                GROUP BY issue
-                ORDER BY issue
+                GROUP BY issue ORDER BY issue
                 """)
-                .param("status", status)
-                .query(IssueCount.class)
-                .list();
+            .param("status", status)
+            .query(IssueCount.class)
+            .list();
     }
 }

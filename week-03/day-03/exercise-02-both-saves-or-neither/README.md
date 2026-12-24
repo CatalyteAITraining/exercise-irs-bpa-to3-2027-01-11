@@ -153,6 +153,8 @@ You should see a line that starts `Done:`. After `Not yet:`, each line names the
 
 ### If you are stuck
 
+- **You pressed a Run button (▶), and the check prints `Not yet: run this check in the exercise folder` or `Not yet: the check cannot reach the database server`.** The button can run the check from another folder, or in a terminal that has not loaded the connection. Type `java Check.java` in your own terminal, in this folder, after `source ../../../week-02/connect.sh`.
+- **This exercise's whole folder is missing.** In the course folder, run `git pull --no-rebase --no-edit`. If it is still missing, run `git restore week-03/day-03/exercise-02-both-saves-or-neither` there. If only a supplied file is gone, start again with the last item in this list.
 - **`Found non-empty schema(s) "public" but no schema history table`**: the database still has this morning's tables. Stop the service, and do step 1 again.
 - **`Migration of schema "public" to version "3 - late payment penalty" failed!`**: the SQL has a mistake, and the line with `ERROR` names it. Nothing was kept, so correct the file and start again.
 - **The service starts, but still says version 2**: look at the file's name. It needs a capital `V` and two underscores.

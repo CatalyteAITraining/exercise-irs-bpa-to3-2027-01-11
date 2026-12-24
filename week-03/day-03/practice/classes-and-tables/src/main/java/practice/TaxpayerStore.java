@@ -14,8 +14,10 @@ public class TaxpayerStore {
         this.taxpayers = taxpayers;
     }
 
-    public Optional<TaxpayerView> find(String taxpayerRef) {
-        return taxpayers.findByTaxpayerRef(taxpayerRef)
-                .map(found -> new TaxpayerView(found.getFullName(), found.getCity()));
+    public Optional<TaxpayerView>
+            find(String ref) {
+        return taxpayers.findByTaxpayerRef(ref)
+            .map(t -> new TaxpayerView(
+                t.getFullName(), t.getCity()));
     }
 }

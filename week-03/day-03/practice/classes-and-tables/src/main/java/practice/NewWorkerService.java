@@ -14,27 +14,21 @@ public class NewWorkerService {
         this.jdbc = jdbc;
     }
 
-    public void addWithoutTransaction(String workerNo, String name, int firstCaseId) {
-        saveBoth(workerNo, name, firstCaseId);
+    // Supplied without a transaction. In "Your turn", you type @Transactional on the line above the method.
+    public void add(String workerNo,
+            String name, int firstCaseId) {
+        insertWorker(workerNo, name);
+        if (isClosed(firstCaseId)) {
+            throw new IllegalStateException(
+                "The first case is closed.");
+        }
+        assign(firstCaseId, workerNo);
     }
 
-    @Transactional
-    public void addInTransaction(String workerNo, String name, int firstCaseId) {
-        saveBoth(workerNo, name, firstCaseId);
-    }
-
-    private void saveBoth(String workerNo, String name, int firstCaseId) {
+    private void insertWorker(String workerNo, String name) {
         jdbc.sql("INSERT INTO case_worker (worker_no, worker_name, office) VALUES (:workerNo, :name, 'Dayton')")
                 .param("workerNo", workerNo)
                 .param("name", name)
-                .update();
-        if (isClosed(firstCaseId)) {
-            throw new IllegalStateException("Case " + firstCaseId + " is closed.");
-        }
-        jdbc.sql("INSERT INTO case_assignment (case_id, worker_no, assigned_on, role) "
-                + "VALUES (:caseId, :workerNo, CURRENT_DATE, 'lead')")
-                .param("caseId", firstCaseId)
-                .param("workerNo", workerNo)
                 .update();
     }
 
@@ -43,5 +37,13 @@ public class NewWorkerService {
                 .param("caseId", caseId)
                 .query(Boolean.class)
                 .single();
+    }
+
+    private void assign(int caseId, String workerNo) {
+        jdbc.sql("INSERT INTO case_assignment (case_id, worker_no, assigned_on, role) "
+                + "VALUES (:caseId, :workerNo, CURRENT_DATE, 'lead')")
+                .param("caseId", caseId)
+                .param("workerNo", workerNo)
+                .update();
     }
 }

@@ -13,7 +13,6 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "tax_return")
 public class FiledReturn {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer returnId;
@@ -24,8 +23,7 @@ public class FiledReturn {
     @JoinColumn(name = "taxpayer_id")
     private Taxpayer taxpayer;
 
-    protected FiledReturn() {
-    }
+    protected FiledReturn() { }
 
     public Integer getReturnId() {
         return returnId;

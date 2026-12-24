@@ -86,12 +86,12 @@ You should see `404` and `CASE_NOT_FOUND`: the new case is gone. The table has 1
 
 Why: the class says once which column stands behind each field, and Hibernate does the rest.
 
-File: `src/main/java/casedesk/cases/TaxCase.java`. Its five plain fields, its constructor for a new case and its getters are there. Use `TaxReturn.java` as the model, and `db/tables.sql` for the columns.
+File: `src/main/java/casedesk/cases/TaxCase.java`. Its five plain fields, its constructor for a new case and its get methods are there. Use `TaxReturn.java` as the model, and `db/tables.sql` for the columns.
 
 - Connect the class to its table, with the annotations that `TaxReturn` has. Copy its imports too: Spring has another `@Id`, which doesn't work here.
 - Write the field for the key, `caseId`. The database makes it.
 - Write the link: a field `taxReturn` of type `TaxReturn`, for the column `return_id`.
-- Then delete the line with `/*` and the line with `*/`, so that the constructor and the last two getters count.
+- Then delete the line with `/*` and the line with `*/`, so that the constructor and the last two get methods count.
 
 First terminal: start the service, as in step 1. You should see `Started CaseDeskApplication`: Hibernate compared your class with the table, and they agree. That counts only when `@Entity` stands above the class; without it, Hibernate never looks. If you see `Schema validation: missing column`, the name in the square brackets is the one to correct. If you never wrote that name, `@JoinColumn` is missing.
 
@@ -182,6 +182,8 @@ You should see a line that starts `Done:`. After `Not yet:`, each line names the
 
 ### If you are stuck
 
+- **You pressed a Run button (▶), and the check prints `Not yet: run this check in the exercise folder` or `Not yet: the check cannot reach the database server`.** The button can run the check from another folder, or in a terminal that has not loaded the connection. Type `java Check.java` in your own terminal, in this folder, after `source ../../../week-02/connect.sh`.
+- **This exercise's whole folder is missing.** In the course folder, run `git pull --no-rebase --no-edit`. If it is still missing, run `git restore week-03/day-03/exercise-01-cases-that-stay` there. If only a supplied file is gone, start again with the last item in this list.
 - **`required a single bean, but 2 were found`**: the old store is still there. Delete `InMemoryCaseStore.java`.
 - **`500`, and `no session` in the first terminal**: the store asked for the return after the persistence context closed. Look at the query in `TaxCaseRepository`.
 - **The check says that the office Akron is missing**: look at your joins, and at where you test the status.

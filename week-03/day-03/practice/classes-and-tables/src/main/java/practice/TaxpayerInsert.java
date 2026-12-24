@@ -15,14 +15,13 @@ public class TaxpayerInsert {
 
     public int add(String ref, String name, String city) {
         return jdbc.sql("""
-                INSERT INTO taxpayer (taxpayer_ref, full_name, city)
+                INSERT INTO taxpayer
+                  (taxpayer_ref, full_name, city)
                 VALUES (:ref, :name, :city)
                 RETURNING taxpayer_id
                 """)
-                .param("ref", ref)
-                .param("name", name)
-                .param("city", city)
-                .query(Integer.class)
-                .single();
+            .param("ref", ref).param("name", name)
+            .param("city", city)
+            .query(Integer.class).single();
     }
 }

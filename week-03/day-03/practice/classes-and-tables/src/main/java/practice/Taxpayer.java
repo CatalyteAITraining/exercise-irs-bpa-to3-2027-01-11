@@ -10,17 +10,16 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "taxpayer")
 public class Taxpayer {
-
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(
+        strategy = GenerationType.IDENTITY)
     private Integer taxpayerId;
 
     private String taxpayerRef;
     private String fullName;
     private String city;
 
-    protected Taxpayer() {
-    }
+    protected Taxpayer() { }
 
     public Taxpayer(String taxpayerRef, String fullName, String city) {
         this.taxpayerRef = taxpayerRef;
