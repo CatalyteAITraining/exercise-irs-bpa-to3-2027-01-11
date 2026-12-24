@@ -4,7 +4,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { BREAKS, isSupplied } from './break.mjs';
-import { HERE, answers, expect, look, run, runBrowserTests, startScreen, startStandIn, tableRows, wordsIn } from './check-tools.mjs';
+import { HERE, answers, expect, look, open, openBrowser, run, runBrowserTests, startScreen, startStandIn, tableRows, wordsIn } from './check-tools.mjs';
 
 await run(async () => {
   const mended = await look('Something is still broken. Type: node break.mjs back', () => expect(existsSync(join(HERE, '.broken'))).toBe(false));
@@ -23,7 +23,10 @@ await run(async () => {
   if (!await look('The sign-in server does not answer. Start it in the folder sign-in, and leave it running.', async () => expect(await answers('http://localhost:9000/sign-in/oauth2/jwks')).toBe(true))) return;
 
   const failed = (tests) => Object.entries(tests).filter(([, error]) => error).map(([name, error]) => `${name} (${error})`);
-  const asItIs = await startStandIn(await startScreen());
+  // Vite is slow the first time it sends a page. One visit first, so that no test waits for that.
+  const browser = await openBrowser();
+  const visit = async (address) => { await open(await browser.newPage(), address); return address; };
+  const asItIs = await startStandIn(await visit(await startScreen()));
   const first = failed(await runBrowserTests(files, asItIs.proxy));
   if (!await look(`Browser tests: with nothing broken, one fails. ${first[0]}`, () => expect(first).toEqual([]))) return;
   const { from, to } = BREAKS[4];
@@ -31,7 +34,7 @@ await run(async () => {
     name: 'break-four', enforce: 'pre',
     transform: (code, id) => (id.split('?')[0].endsWith('/CaseDesk.tsx') ? code.replaceAll('\r\n', '\n').replace(from, to) : null),
   };
-  const broken = await startStandIn(await startScreen([breakFour], '.check-broken'));
+  const broken = await startStandIn(await visit(await startScreen([breakFour], '.check-broken')));
   const second = failed(await runBrowserTests(files, broken.proxy));
   await look('Your new test: with break 4 in the screen, every browser test still passes. What should the person see when the list fails?', () => expect(second.length).toBeGreaterThan(0));
 }, 'nothing is broken any more, and your new test notices the one that nothing noticed.');

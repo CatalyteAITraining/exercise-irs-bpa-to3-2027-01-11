@@ -2,15 +2,19 @@
 
 We read these files together. Nothing here is run today, and you type nothing. Your own first deploy comes with the capstone.
 
-## 1. What the build leaves: `1-the-build/`
+## Open the folder again
 
-Open `files.txt`, and then `index.html`. The command `npx vite build` made them from this morning's screen.
+The exercise is over. In terminals 1, 2 and 3, press **Ctrl+C**. Then in VS Code open the folder `week-04` with **File** > **Open Folder**. You need it for these files, which are in `day-05/practice/deploy`, and then for your own code of the week.
+
+## What the build leaves
+
+In `1-the-build/`, open `files.txt`, and then `index.html`. The command `npx vite build` made them from this morning's screen.
 
 **Your turn, 1 minute:** where are your components? Find the line that names the file.
 
-## 2. The files go to a web server: `2-the-web-server/`
+## The files go to a web server
 
-`case-desk.conf` holds three rules for the web server nginx. A builder image takes the build's files and these rules, and makes a new image from them.
+`2-the-web-server/case-desk.conf` holds three rules for the web server nginx. A builder image takes the build's files and these rules, and makes a new image from them.
 
 **Your turn, on paper:** what does the server send for each address?
 
@@ -20,7 +24,9 @@ Open `files.txt`, and then `index.html`. The command `npx vite build` made them 
 | `/config.json` | |
 | `/cases/1050` | |
 
-## 3. The cluster runs the image: `3-the-cluster/`
+## The cluster runs the image
+
+In `3-the-cluster/`:
 
 - `screen.yaml`: the Deployment and the service, the two objects that you know from last Friday. New is the end of the Deployment: it puts the settings into the pod as a file.
 - `settings-test.yaml` and `settings-production.yaml`: one object, a config map, written once for each place.

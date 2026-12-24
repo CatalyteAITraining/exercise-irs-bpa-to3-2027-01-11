@@ -2,7 +2,7 @@
 
 **Goal:** After this exercise, you can say which test notices a broken part of an application, and write the test that is missing.
 
-**Scenario:** The case desk has 31 Java tests and a browser test, and all of them pass. Before the desk trusts that, you break the application on purpose, one part at a time. One break is noticed by nothing. The desk and its data are made up.
+**Scenario:** The case desk has 31 Java tests and a browser test, and all of them pass. Before the desk trusts that, you break the application on purpose, one part at a time. Each time, you say first which test will notice. The desk and its data are made up.
 
 **Where you work:** the folder `week-04/day-05/exercise-01-break-it-on-purpose` in the course folder, opened in VS Code with **File** > **Open Folder**. Every path below starts there. AI tools: none.
 
@@ -42,7 +42,7 @@ Is the row of break 3 full? If not, fill it now, from what you saw together.
 Why: `201` is what the service says. Which test looks further?
 
 1. In `what-noticed.md`, in the row of break 2, write which test you expect to notice. Do it before you run anything. "Nothing" is a possible answer.
-2. In the fourth terminal:
+2. In the fourth terminal, in the exercise's folder (type `cd ..` if it is still in `screen`):
 
 ```sh
 node break.mjs 2
@@ -136,6 +136,8 @@ Leave the three programs running if you go on with "Finished early?".
 
 ### If you are stuck
 
+- **`Cannot find module`, with `break.mjs` or `check.mjs`**: the fourth terminal is still in `screen`. Type `cd ..`.
+- **`empty-list.spec.ts` fails**: it still looks for `has 12 cases`, from this morning. Write `has no cases` again.
 - **All tests pass after break 2**: the service still runs the code from before the break. Stop it and start it again.
 - **`Something is broken already`**: type `node break.mjs back` first.
 - **`... is not as it was supplied, so nothing was changed`**: you changed that file. The message gives the command that puts it back.

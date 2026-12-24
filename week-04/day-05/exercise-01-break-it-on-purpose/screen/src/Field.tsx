@@ -7,7 +7,7 @@ interface FieldProps {
   error?: string;
 }
 
-/** One labelled input, with room for a message about it. */
+/** One labeled input, with room for a message about it. */
 export default function Field({ id, label, value, onChange, error }: FieldProps) {
   return (
     <>

@@ -2,7 +2,9 @@
 
 You explain a piece of code that you wrote this week, and its test, to one partner. Then your partner asks one question, and you answer it alone. About 8 minutes for each of you, after 4 minutes to prepare. Nobody gives a mark.
 
-## 1. Choose (4 minutes, alone)
+## Choose (4 minutes, alone)
+
+In VS Code the folder `week-04` is open. If it isn't, open it with **File** > **Open Folder**.
 
 Choose one piece that you can open now, together with a test that you wrote:
 
@@ -12,7 +14,7 @@ Choose one piece that you can open now, together with a test that you wrote:
 
 If yours isn't finished, choose the part that works and say what is missing. Write one key word for each of the four parts below. Don't write sentences.
 
-## 2. Explain (4 minutes)
+## Explain (4 minutes)
 
 1. **What it is for.** One sentence about the person at the desk, before any line of code.
 2. **What happens, in order.** Follow one request or one click through your code.
@@ -21,7 +23,7 @@ If yours isn't finished, choose the part that works and say what is missing. Wri
 
 Show the code, but don't read the lines aloud. Did an AI tool help you? Say with what, and how you checked it.
 
-## 3. One question (3 minutes)
+## One question (3 minutes)
 
 **Partner:** choose one question, the one whose answer you don't know yet. Then listen. Don't help, and don't answer.
 
@@ -34,7 +36,7 @@ Show the code, but don't read the lines aloud. Did an AI tool help you? Say with
 
 **You:** answer alone. You may open the code, and you may run it. If you don't know, say so, and say how you would find out. That is a good answer. A guess that sounds sure is not.
 
-## 4. Before you change places (1 minute)
+## Before you change places (1 minute)
 
 **Partner:** say one thing that you understood, and one thing that is still not clear.
 

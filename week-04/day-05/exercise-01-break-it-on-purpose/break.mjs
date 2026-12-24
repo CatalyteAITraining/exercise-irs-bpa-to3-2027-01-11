@@ -25,7 +25,7 @@ export const BREAKS = {
     from: '"/api/cases/*/penalties").hasRole("SUPERVISOR")', to: '"/api/cases/*/penalties").authenticated()',
   },
   4: {
-    says: 'When the list can\'t be loaded, the screen says nothing, and waits for ever.', file: 'screen/src/CaseDesk.tsx', supplied: 'c70ade3a18310837',
+    says: 'When the list can\'t be loaded, the screen says nothing, and waits forever.', file: 'screen/src/CaseDesk.tsx', supplied: 'c70ade3a18310837',
     from: "        // A call that we stopped ourselves is not a failure.\n        if (!signal?.aborted) setState('failed');\n", to: '',
   },
 };

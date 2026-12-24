@@ -4,12 +4,12 @@ You type these with your trainer. Today you work in the exercise's folder from t
 
 - Before the first talk: [start the three programs](#start-the-three-programs)
 - During the first talk: [a test that answers for the service](#51-answer-in-place-of-the-service) and [read a trace](#read-a-trace)
-- After the break: [deploy/](deploy/README.md), files that we read together
+- After the break: [deploy/](deploy/README.md), files that we read together. You open another folder for it: `week-04`
 - After that: [explain-your-code.md](explain-your-code.md)
 
 ## Start the three programs
 
-First stop whatever still runs, with **Ctrl+C**. In VS Code, open `week-04/day-05/exercise-01-break-it-on-purpose` with **File** > **Open Folder**. You need four terminals, each opened with **+**. Leave the first three running.
+First stop whatever still runs, with **Ctrl+C**. In VS Code, open `week-04/day-05/exercise-01-break-it-on-purpose` with **File** > **Open Folder**. You need four terminals now, and a fifth in the exercise. Open each one with **+**. Leave the first three running.
 
 **First terminal**, the sign-in server:
 
@@ -52,7 +52,7 @@ You should see `1 passed`.
 
 ## 5.1 Answer in place of the service
 
-Your database has 12 cases in it. What does the screen show when there are none? Don't empty the database. Let the test give the answer.
+Your database is full of cases. What does the screen show when there are none? Don't empty the database. Let the test give the answer.
 
 Make a new file, `screen/e2e/empty-list.spec.ts`:
 
@@ -61,17 +61,20 @@ import { expect, test } from '@playwright/test';
 import { signIn } from './sign-in';
 
 test('a desk without cases says so', async ({ page }) => {
-  await page.route('**/api/cases', (route) => route.fulfill({ json: [] }));
+  await page.route('**/api/cases', (route) =>
+    route.fulfill({ status: 200, json: [] }));
   await signIn(page, 'robin');
   await expect(page.getByText('The desk has no cases.')).toBeVisible();
 });
 ```
 
-The line with `page.route` comes before the sign-in, because the page asks for its list as soon as you are signed in. In the fourth terminal:
+`status: 200` says that all went well, and `json: []` is an empty list. `page.route` comes before the sign-in, because the page asks for its list as soon as you are signed in. In the fourth terminal:
 
 ```sh
 npm run e2e -- empty-list
 ```
+
+What stands behind `--` goes on to the test program: here, run only the file with this name.
 
 You should see `1 passed`. The service still runs, and nobody asked it.
 
@@ -88,7 +91,7 @@ npx playwright trace requests
 npx playwright trace close
 ```
 
-You should see the test's steps, with a mark at the step that failed. In the list of requests, look for `cases`, at the end. It stands there two times. The first has `ERR`: React runs an effect twice while you develop, and the first call is stopped. The second has 200, and the word `fulfilled`: your test gave that answer.
+You should see the test's steps, with a mark at the step that failed. In the list of requests, look for `cases`, at the end. It stands there two times. The first has `ERR`: React runs an effect twice while you develop, and the first call is stopped. The second has 200, and the word `fulfilled`: your test gave that answer. On some screens the first line says it too.
 
 Put the right words back, save, and run the test once more. You should see `1 passed`. The file may stay.
 

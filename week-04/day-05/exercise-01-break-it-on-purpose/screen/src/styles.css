@@ -1,4 +1,4 @@
-/* Colours and letters. */
+/* Colors and letters. */
 body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; color: #1b1b1b; background: #ffffff; }
 h1, h2, th { color: #1f4e5f; }
 input { font: inherit; border: 1px solid #565c65; }
@@ -24,7 +24,7 @@ th, td { padding: 0.4rem 0.6rem; }
 /* A table can't get narrower than its words. On a small screen it slides inside its own box. */
 .wide { overflow-x: auto; }
 
-/* A case's status: a word on a colour. The word is needed too, because not everybody sees the colour. */
+/* A case's status: a word on a color. The word is needed too, because not everybody sees the color. */
 .status { padding: 0.1rem 0.5rem; border-radius: 1rem; }
 .status-open { color: #0b5c2b; background: #e6f4ea; }
 .status-on-hold { color: #6b4200; background: #fff4d6; }
