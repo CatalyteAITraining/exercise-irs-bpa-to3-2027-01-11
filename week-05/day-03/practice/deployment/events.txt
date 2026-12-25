@@ -1,7 +1,7 @@
 # case-desk, project desk-live
-LAST SEEN   TYPE      REASON      OBJECT                          MESSAGE
-4m          Normal    Scheduled   pod/case-desk-7c9d5b8f6-x2k4p   Successfully assigned desk-live/case-desk-7c9d5b8f6-x2k4p to worker-2
-4m          Normal    Pulled      pod/case-desk-7c9d5b8f6-x2k4p   Successfully pulled image "case-desk:1.8"
-4m          Normal    Created     pod/case-desk-7c9d5b8f6-x2k4p   Created container case-desk
-4m          Normal    Started     pod/case-desk-7c9d5b8f6-x2k4p   Started container case-desk
-12s         Warning   BackOff     pod/case-desk-7c9d5b8f6-x2k4p   Back-off restarting failed container case-desk
+LAST SEEN   TYPE      REASON      OBJECT                           MESSAGE
+4m          Normal    Scheduled   pod/case-desk-64bb7fdf55-vblqs   Successfully assigned desk-live/case-desk-64bb7fdf55-vblqs to node-3
+90s         Warning   BackOff     pod/case-desk-64bb7fdf55-vblqs   Back-off restarting failed container case-desk in pod case-desk-64bb7fdf55-vblqs_desk-live(39616331-4cb5-4a7e-a585-1c4bd419feec)
+18s         Normal    Started     pod/case-desk-64bb7fdf55-vblqs   Container started
+18s         Normal    Created     pod/case-desk-64bb7fdf55-vblqs   Container created
+18s         Normal    Pulled      pod/case-desk-64bb7fdf55-vblqs   Container image "image-registry.openshift-image-registry.svc:5000/desk-live/case-desk:2.4.0" already present on machine and can be accessed by the pod
