@@ -41,5 +41,5 @@ In `3-the-cluster/`:
 ## What is true of these files, and what is not
 
 - The build is real. With the first two folders we made an image on 2026-12-23, started it in a container, and asked for the addresses in the table.
-- Nobody has given the files in `3-the-cluster/` to a cluster. All names and addresses in them are made up.
+- On 2026-12-24 we gave the files in `3-the-cluster/` to a real cluster, and they worked: at one address it sent the page and `config.json`, and for `/api/cases` the case service, in a later version, answered that we had to sign in. For that we changed three things: where the image is, the host name, and the name of the config map. The names and addresses that you see in the files are made up.
 - This morning's screen doesn't read `config.json` yet. Here its sign-in server shares the screen's address, because Vite passes the requests on. For a sign-in server at an address of its own, the screen would first have to ask for this file.
