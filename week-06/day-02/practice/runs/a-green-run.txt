@@ -1,0 +1,77 @@
+# Printed by ./pipeline on 2026-12-24, for the case desk with one failing test. Some of Maven's lines are cut out, and the others are as they were.
+
+Pipeline `release`, run on this machine. Jobs: tests, secrets, release
+
+JOB tests, waiting for no other job
+  service postgres: not started here. On GitHub it runs beside the job; here the job uses this machine's own
+  step 1  uses actions/checkout@v7: not run here (your files are already in this folder)
+  step 2  uses actions/setup-java@v6: not run here (this machine's own Java is used)
+  step 3  Run the tests
+      | [INFO] Scanning for projects...
+      | [INFO] -------------------------< casedesk:case-desk >-------------------------
+      | [INFO] Building case-desk 2.4.0
+      | [INFO]   from pom.xml
+      | [INFO] --------------------------------[ jar ]---------------------------------
+      | [INFO] --- resources:3.5.0:resources (default-resources) @ case-desk ---
+      | [INFO] Copying 1 resource from src/main/resources to target/classes
+      | [INFO] Copying 5 resources from src/main/resources to target/classes
+      | [INFO] --- compiler:3.16.0:compile (default-compile) @ case-desk ---
+      | [INFO] Recompiling the module because of changed source code.
+      | [INFO] Compiling 30 source files with javac [debug parameters release 21] to target/classes
+      | [INFO] --- resources:3.5.0:testResources (default-testResources) @ case-desk ---
+      | [INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ case-desk ---
+      | [INFO] Recompiling the module because of changed dependency.
+      | [INFO] Compiling 6 source files with javac [debug parameters release 21] to target/test-classes
+      | [INFO] --- surefire:3.6.1:test (default-test) @ case-desk ---
+      | [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+      | [INFO] -------------------------------------------------------
+      | [INFO]  T E S T S
+      | [INFO] -------------------------------------------------------
+      | [INFO] Running casedesk.web.AccessTests
+      | [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.190 s -- in casedesk.web.AccessTests
+      | [INFO] Running casedesk.cases.CaseApiTests
+      | [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.229 s -- in casedesk.cases.CaseApiTests
+      | [INFO] Running casedesk.closing.ClosingRuleTests
+      | [ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.036 s <<< FAILURE! -- in casedesk.closing.ClosingRuleTests
+      | [ERROR] casedesk.closing.ClosingRuleTests.aCaseMayStillOweFiveDollars(BigDecimal, boolean)[4] -- Time elapsed: 0.004 s <<< FAILURE!
+      | org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+      | 	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1199)
+      | 	at casedesk.closing.ClosingRuleTests.aCaseMayStillOweFiveDollars(ClosingRuleTests.java:18)
+      | 
+      | [INFO] Running casedesk.closing.ClosingApiTests
+      | [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in casedesk.closing.ClosingApiTests
+      | [INFO] Running casedesk.payments.PaymentImportTests
+      | [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.647 s -- in casedesk.payments.PaymentImportTests
+      | [INFO] Results:
+      | [ERROR] Failures: 
+      | [ERROR]   ClosingRuleTests.aCaseMayStillOweFiveDollars:18 expected: <true> but was: <false>
+      | [ERROR] Tests run: 15, Failures: 1, Errors: 0, Skipped: 0
+      | [INFO] ------------------------------------------------------------------------
+      | [ERROR] BUILD FAILURE
+      | [INFO] ------------------------------------------------------------------------
+      | [INFO] Total time:  7.990 s
+      | [INFO] Finished at: 2026-12-24T17:30:24-05:00
+      | [INFO] ------------------------------------------------------------------------
+      | [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project case-desk: There are test failures.
+JOB tests: PASSED (9 s)
+
+JOB secrets, waiting for no other job
+  step 1  uses actions/checkout@v7: not run here (your files are already in this folder)
+  step 2  Look for keys in the files
+      | 5:30PM INF scanned ~144130 bytes (144.13 KB) in 22.3ms
+      | 5:30PM INF no leaks found
+JOB secrets: PASSED (0 s)
+
+JOB release, after tests and secrets
+  step 1  uses actions/checkout@v7: not run here (your files are already in this folder)
+  step 2  uses actions/setup-java@v6: not run here (this machine's own Java is used)
+  step 3  Build the release
+      | RELEASED: release/case-desk-fea26dd.jar
+  step 4  uses actions/upload-artifact@v7: not run here (nothing is uploaded from this machine)
+JOB release: PASSED (3 s)
+
+RESULT
+  tests    passed  
+  secrets  passed  
+  release  passed  
+The run PASSED.

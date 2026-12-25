@@ -1,0 +1,29 @@
+# The settings of every start. A value written as ${NAME} comes from the environment,
+# or from local.properties, which Git ignores.
+spring:
+  application:
+    name: tool-shed
+  config:
+    import: "optional:file:./local.properties"
+  datasource:
+    url: ${TOOLSHED_DB_URL}
+    username: ${TOOLSHED_DB_USER}
+    password: ${TOOLSHED_DB_PASSWORD}
+    hikari:
+      # How long a request waits for a connection. Without this line it is 30 seconds.
+      connection-timeout: 2000
+  mvc:
+    problemdetails:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-components: always
+      group:
+        readiness:
+          include: readinessState,db

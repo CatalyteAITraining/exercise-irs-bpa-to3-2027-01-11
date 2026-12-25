@@ -1,0 +1,13 @@
+# Dev gets few requests, so the service asks for less of the processor there.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: case-desk
+spec:
+  template:
+    spec:
+      containers:
+        - name: case-desk
+          resources:
+            requests:
+              cpu: 50m

@@ -1,0 +1,7 @@
+# Dev logs more than the other environments.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: case-desk-settings
+data:
+  LOGGING_LEVEL_CASEDESK: DEBUG

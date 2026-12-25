@@ -1,0 +1,36 @@
+# Printed by Docker's builder on 2026-12-24, on a workstation. The lines about downloads are left out.
+Step 1/10 : FROM registry.access.redhat.com/ubi9/openjdk-21:1.23 AS build
+ ---> 668700248b0a
+Step 2/10 : WORKDIR /build
+ ---> Running in 40318b785dab
+ ---> Removed intermediate container 40318b785dab
+ ---> 10fe1aa469db
+Step 3/10 : COPY pom.xml .
+ ---> fd98025b3529
+Step 4/10 : COPY src src
+ ---> 9262656a25a0
+Step 5/10 : RUN mvn -B -DskipTests package
+ ---> Running in a7bfa47ed965
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< casedesk:case-desk >-------------------------
+[INFO] Building case-desk 2.4.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ case-desk ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  11.714 s
+[INFO] Finished at: 2026-12-24T20:52:37Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-resources-plugin:3.5.0:resources (default-resources) on project case-desk: Cannot create resource output directory: /build/target/classes -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+ ---> Removed intermediate container a7bfa47ed965
+The command '/bin/sh -c mvn -B -DskipTests package' returned a non-zero code: 1

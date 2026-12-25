@@ -1,0 +1,22 @@
+#!/bin/sh
+# The loans that version 1.0.0 saved:   ./saved-loans load   ./saved-loans show
+# "load" empties the database that TOOLSHED_DB_URL names, and puts the shed's saved loans into it, as 1.0.0 left them. Do it as often as you like.
+# "show" prints the loans that are there now, with the columns that 1.0.0 knows. It needs psql, and the user in local.properties.
+cd "$(dirname "$0")" || exit 2
+setting() { sed -n "s/^$1=//p" local.properties | tr -d '\r'; }
+[ -f local.properties ] || { echo "There is no local.properties in this folder." >&2; exit 2; }
+
+address=$(setting TOOLSHED_DB_URL | sed -e 's#^jdbc:postgresql://##' -e 's#?.*##')
+name=${address#*/}; server=${address%%/*}
+host=${server%%:*}; port=${server#*:}; [ "$port" = "$server" ] && port=5432
+case $name in toolshed*) ;; *) echo "TOOLSHED_DB_URL does not name a database of the tool shed, so nothing was changed." >&2; exit 2 ;; esac
+password=$(setting TOOLSHED_DB_PASSWORD); [ -n "$password" ] && export PGPASSWORD="$password"
+ask() { psql -h "$host" -p "$port" -U "$(setting TOOLSHED_DB_USER)" -d "$name" -X -q -v ON_ERROR_STOP=1 "$@"; }
+show() { ask -c "SELECT loan_id, tool_code, member, lent_on, returned_on FROM loan ORDER BY loan_id"; }
+
+case $1 in
+    load) { echo "SET client_min_messages = warning; DROP SCHEMA public CASCADE; CREATE SCHEMA public;"; cat saved-loans.sql; } | ask -1 -o /dev/null || exit 1
+          echo "The database $name holds the shed's saved loans, as 1.0.0 left them."; show ;;
+    show) show ;;
+    *) echo "Usage: ./saved-loans load   or   ./saved-loans show" >&2; exit 2 ;;
+esac

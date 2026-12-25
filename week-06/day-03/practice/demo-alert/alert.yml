@@ -1,0 +1,15 @@
+# One alert rule, for the trainer's demo. The times are short, so that five recorded minutes are enough to see it.
+# In a real night, an import that sends payments all the time would get minutes here, and not seconds.
+groups:
+  - name: case-desk
+    rules:
+      - alert: PaymentImportStopped
+        # No payment was saved in the last minute,
+        expr: increase(casedesk_payments_imported_total[1m]) == 0
+        # and that has been so for 30 seconds.
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: The nightly import has saved no payment for a minute and a half.
+          look_first: Search the service's log for lines that say "Import refused".

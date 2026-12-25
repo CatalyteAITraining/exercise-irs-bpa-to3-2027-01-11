@@ -1,0 +1,21 @@
+# The parcel lists' pipeline. ./pipeline reads this file and runs its jobs on this machine.
+name: parcels
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  lists:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Look at every parcel
+        run: ./ci/check-lists.sh
+
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Send the lists
+        run: ./ci/send.sh

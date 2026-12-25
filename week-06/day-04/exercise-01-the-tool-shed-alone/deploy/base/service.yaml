@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: tool-shed
+  labels:
+    app: tool-shed
+spec:
+  selector:
+    app: tool-shed
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Prints the files that one environment would get: ./render dev   or   ./render test
+# Nothing is sent anywhere. It is the same output that the platform's tool would apply.
+cd "$(dirname "$0")" || exit 2
+if [ ! -f "deploy/overlays/$1/kustomization.yaml" ]; then
+    echo "Usage: ./render dev   or   ./render test" >&2; exit 2
+fi
+if command -v kustomize >/dev/null 2>&1; then exec kustomize build "deploy/overlays/$1"
+elif command -v oc >/dev/null 2>&1; then exec oc kustomize "deploy/overlays/$1"
+elif command -v kubectl >/dev/null 2>&1; then exec kubectl kustomize "deploy/overlays/$1"
+fi
+echo "None of kustomize, oc and kubectl is installed on this machine. Tell your trainer." >&2; exit 127

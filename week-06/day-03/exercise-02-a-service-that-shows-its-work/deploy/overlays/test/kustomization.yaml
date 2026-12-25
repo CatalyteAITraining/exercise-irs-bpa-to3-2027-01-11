@@ -1,0 +1,16 @@
+# The test environment: the base, and what test has of its own.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: casedesk-test
+resources:
+  - ../../base
+images:
+  - name: case-desk
+    newName: registry.example.com/casedesk/case-desk
+    newTag: "2.4.0"
+replicas:
+  - name: case-desk
+    count: 3
+patches:
+  - path: settings.yaml
+  - path: size.yaml

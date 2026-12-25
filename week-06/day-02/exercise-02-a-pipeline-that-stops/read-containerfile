@@ -1,0 +1,3 @@
+#!/bin/sh
+# Reads the Containerfile and says what it understood. It builds nothing.
+cd "$(dirname "$0")" && exec python3 tools/containerfile.py "$@"

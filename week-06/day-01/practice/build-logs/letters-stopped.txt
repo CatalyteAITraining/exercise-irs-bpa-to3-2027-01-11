@@ -1,0 +1,58 @@
+# Printed by Docker's builder on 2026-12-24, on a workstation. The lines about downloads are left out.
+Step 1/11 : FROM registry.access.redhat.com/ubi9/openjdk-21:1.23 AS build
+ ---> 668700248b0a
+Step 2/11 : COPY pom.xml .
+ ---> 852cfcacf68a
+Step 3/11 : COPY src src
+ ---> 05d9520dc7b3
+Step 4/11 : RUN mvn -B -DskipTests package
+ ---> Running in a8239896b459
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< practice:letters >--------------------------
+[INFO] Building letters 1.2.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ letters ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ letters ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 4 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ letters ---
+[INFO] skip non existing resourceDirectory /home/default/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ letters ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ letters ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ letters ---
+[INFO] Building jar: /home/default/target/letters-1.2.0.jar
+[INFO] 
+[INFO] --- spring-boot:4.2.1:repackage (repackage) @ letters ---
+[INFO] Replacing main artifact /home/default/target/letters-1.2.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /home/default/target/letters-1.2.0.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.758 s
+[INFO] Finished at: 2026-12-24T22:12:06Z
+[INFO] ------------------------------------------------------------------------
+ ---> Removed intermediate container a8239896b459
+ ---> e3017e09bd4b
+Step 5/11 : FROM registry.access.redhat.com/ubi9/openjdk-21-runtime:1.23
+ ---> 14e5af876865
+Step 6/11 : WORKDIR /letters
+ ---> Running in 5cdd79fd0a50
+ ---> Removed intermediate container 5cdd79fd0a50
+ ---> 9a31a994d06d
+Step 7/11 : RUN mkdir outbox
+ ---> Running in 532b9bcca8e9
+mkdir: cannot create directory ‘outbox’: Permission denied
+The command '/bin/sh -c mkdir outbox' returned a non-zero code: 1

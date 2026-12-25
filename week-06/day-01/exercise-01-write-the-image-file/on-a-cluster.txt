@@ -1,0 +1,144 @@
+What a real cluster printed, on 2026-12-24.
+Real names are replaced: the project is casedesk-dev. Lines with only ... show where something is left out, and a line that ends with ... is cut short.
+
+
+=== 1. The cluster builds the image from this Containerfile
+
+$ oc start-build case-desk-build-2-4-0 --from-dir=v240 --follow --wait
+Uploading directory "v240" as binary input for the build ...
+
+Uploading finished
+build.build.openshift.io/case-desk-build-2-4-0-1 started
+Receiving source from STDIN as archive ...
+...
+Pulling image registry.access.redhat.com/ubi9/openjdk-21-runtime:1.23 ...
+Trying to pull registry.access.redhat.com/ubi9/openjdk-21-runtime:1.23...
+...
+Pulling image registry.access.redhat.com/ubi9/openjdk-21:1.23 ...
+Trying to pull registry.access.redhat.com/ubi9/openjdk-21:1.23...
+...
+[1/2] STEP 1/6: FROM registry.access.redhat.com/ubi9/openjdk-21:1.23 AS build
+[1/2] STEP 2/6: USER root
+--> fb66a7d850b2
+[1/2] STEP 3/6: WORKDIR /build
+--> b70ddc2bb70c
+[1/2] STEP 4/6: COPY pom.xml .
+--> 567c1f5f9225
+[1/2] STEP 5/6: COPY src src
+--> 51a244fe2ffd
+[1/2] STEP 6/6: RUN mvn -B -DskipTests package
+[INFO] Scanning for projects...
+...
+[INFO] -------------------------< casedesk:case-desk >-------------------------
+[INFO] Building case-desk 2.4.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+...
+[INFO] --- resources:3.5.0:resources (default-resources) @ case-desk ---
+...
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 5 resources from src/main/resources to target/classes
+...
+[INFO] --- compiler:3.16.0:compile (default-compile) @ case-desk ---
+...
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 30 source files with javac [debug parameters release 21] to target/classes
+...
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ case-desk ---
+[INFO] skip non existing resourceDirectory /build/src/test/resources
+...
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ case-desk ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug parameters release 21] to target/test-classes
+...
+[INFO] --- surefire:3.6.1:test (default-test) @ case-desk ---
+...
+[INFO] Tests are skipped.
+...
+[INFO] --- jar:3.5.1:jar (default-jar) @ case-desk ---
+...
+[INFO] Building jar: /build/target/case-desk-2.4.0.jar
+...
+[INFO] --- spring-boot:4.2.1:repackage (repackage) @ case-desk ---
+...
+[INFO] Replacing main artifact /build/target/case-desk-2.4.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /build/target/case-desk-2.4.0.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  22.855 s
+[INFO] Finished at: 2026-12-24T23:29:01Z
+[INFO] ------------------------------------------------------------------------
+--> 68f1dfc11d05
+[2/2] STEP 1/7: FROM registry.access.redhat.com/ubi9/openjdk-21-runtime:1.23
+[2/2] STEP 2/7: COPY --from=build /build/target/case-desk-2.4.0.jar /deployments/case-desk.jar
+--> d774f5561b5c
+[2/2] STEP 3/7: USER 185
+--> 497955a1245b
+[2/2] STEP 4/7: EXPOSE 8080
+--> 143b1052302f
+[2/2] STEP 5/7: ENTRYPOINT ["java","-jar","/deployments/case-desk.jar"]
+--> 32b441ff3929
+[2/2] STEP 6/7: ENV "OPENSHIFT_BUILD_NAME"="case-desk-build-2-4-0-1" "OPENSHIFT_BUILD_NAMESPACE"="casedesk-dev"
+--> 930dad427c1c
+[2/2] STEP 7/7: LABEL "io.openshift.build.name"="case-desk-build-2-4-0-1" "io.openshift.build.namespace"="casedesk-dev"
+[2/2] COMMIT temp.builder.openshift.io/casedesk-dev/case-desk-build-2-4-0-1:99d2642f
+--> 6912f3b76c49
+Successfully tagged temp.builder.openshift.io/casedesk-dev/case-desk-build-2-4-0-1:99d2642f
+6912f3b76c499f764ddda752ecaac54a7777693ac4c44e8a7a2a8714c48dca99
+
+Pushing image image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.0 ...
+...
+Successfully pushed image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk@sha256:fee00ea9de29f6e6f51abbca90c02ade70517f1f99d0db7a2d70916a56ab43b2
+Push successful
+
+$ oc get builds -l buildconfig=case-desk-build-2-4-0
+NAME                      TYPE     FROM     STATUS     STARTED              DURATION
+case-desk-build-2-4-0-1   Docker   Binary   Complete   About a minute ago   1m26s
+
+
+=== 2. The same build with the fault of build-2.txt
+
+$ oc start-build case-desk-build-stops --from-dir=stops --follow --wait
+...
+[1/2] STEP 1/5: FROM registry.access.redhat.com/ubi9/openjdk-21:1.23 AS build
+[1/2] STEP 2/5: WORKDIR /build
+--> ed6ca9fcdc78
+[1/2] STEP 3/5: COPY pom.xml .
+--> 7d5522f071d2
+[1/2] STEP 4/5: COPY src src
+--> 2772a47a61f6
+[1/2] STEP 5/5: RUN mvn -B -DskipTests package
+[INFO] Scanning for projects...
+...
+[INFO] -------------------------< casedesk:case-desk >-------------------------
+[INFO] Building case-desk 2.4.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+...
+[INFO] --- resources:3.5.0:resources (default-resources) @ case-desk ---
+...
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  11.729 s
+[INFO] Finished at: 2026-12-24T23:31:41Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-resources-plugin:3.5.0:resources (default-resources) on project case-desk: Cannot create resource output directory: /build/target/classes -> [Help 1]
+...
+error: build error: building at STEP "RUN mvn -B -DskipTests package": while running runtime: exit status 1
+error: the build casedesk-dev/case-desk-build-stops-1 status is "Failed"
+
+$ oc get builds -l buildconfig=case-desk-build-stops
+NAME                      TYPE     FROM     STATUS                       STARTED          DURATION
+case-desk-build-stops-1   Docker   Binary   Failed (DockerBuildFailed)   57 seconds ago   56s
+
+
+=== 3. The user number that the platform picked
+
+$ oc exec pod/case-desk-64bb7fdf55-mhz9j -- id
+uid=1008750000(1008750000) gid=0(root) groups=0(root),1008750000
+
+$ oc get project <this project> -o yaml | grep sa.scc
+...
+    openshift.io/sa.scc.uid-range: 1008750000/10000

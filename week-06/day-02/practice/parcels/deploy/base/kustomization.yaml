@@ -1,0 +1,6 @@
+# What is the same in every environment.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - settings.yaml
+  - deployment.yaml

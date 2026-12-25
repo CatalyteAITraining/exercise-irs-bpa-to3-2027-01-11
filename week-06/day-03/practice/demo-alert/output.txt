@@ -1,0 +1,18 @@
+$ promtool check rules alert.yml
+Checking alert.yml
+  SUCCESS: 1 rules found
+
+
+$ promtool test rules alert-test.yml
+Processing test file: alert-test.yml
+  SUCCESS
+
+
+$ promtool test rules one-line-changed.yml      (a copy that asks for "firing" at 155 seconds, and not at 160)
+Processing test file: one-line-changed.yml
+  FAILED:
+    expr: "ALERTS", time: 2m35s,
+        exp: {__name__="ALERTS", alertname="PaymentImportStopped", alertstate="firing", severity="warning"} 1E+00
+        got: {__name__="ALERTS", alertname="PaymentImportStopped", alertstate="pending", severity="warning"} 1E+00
+
+

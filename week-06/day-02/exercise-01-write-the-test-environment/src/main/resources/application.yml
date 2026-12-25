@@ -1,0 +1,54 @@
+# The settings of every start. A value written as ${NAME} comes from the environment,
+# or from local.properties, which Git ignores.
+spring:
+  application:
+    name: case-desk
+  config:
+    import: "optional:file:./local.properties"
+  datasource:
+    url: ${CASEDESK_DB_URL}
+    username: ${CASEDESK_DB_USER}
+    password: ${CASEDESK_DB_PASSWORD}
+    hikari:
+      # How long a request waits for a connection. Without this line it is 30 seconds.
+      connection-timeout: 2000
+      data-source-properties:
+        # Without this, PostgreSQL adds the values of a refused row to its error, and they land in our log.
+        logServerErrorDetail: false
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Flyway makes the tables, and Hibernate changes none. At the start it checks that the classes and the tables agree.
+      ddl-auto: validate
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # The service takes a token only if the sign-in server signed it, with a key from this address,
+          jwk-set-uri: ${CASEDESK_SIGN_IN_KEYS:http://localhost:9000/sign-in/oauth2/jwks}
+          # only if it was made for our screen, and only until it runs out.
+          audiences: case-desk-screen
+          # A token's "roles" become Spring's roles: WORKER becomes ROLE_WORKER.
+          authorities-claim-name: roles
+          authority-prefix: ROLE_
+logging:
+  level:
+    # ErrorHandler already writes one line about a refused row. This stops Hibernate from adding two more.
+    org.hibernate.orm.jdbc.error: "OFF"
+casedesk:
+  # The nightly import sends this key. Without one, the service starts and refuses every import.
+  import-key: ${CASEDESK_IMPORT_KEY:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # The only two pages of Actuator that anybody can ask for.
+        include: health,prometheus
+  endpoint:
+    health:
+      # A health answer also names the parts that it asked.
+      show-components: always
+      group:
+        readiness:
+          include: readinessState,db

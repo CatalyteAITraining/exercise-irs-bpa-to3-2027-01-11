@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: case-desk
+  labels:
+    app: case-desk
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: case-desk
+  template:
+    metadata:
+      labels:
+        app: case-desk
+    spec:
+      securityContext:
+        # The platform refuses an image whose user is root. It picks the user's number itself, so no number stands here.
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: case-desk
+          image: case-desk
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: case-desk-settings
+          env:
+            # The password and the import key are not in Git. The platform keeps them in a Secret named case-desk-secrets.
+            - name: CASEDESK_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: case-desk-secrets
+                  key: db-password
+            - name: CASEDESK_IMPORT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: case-desk-secrets
+                  key: import-key
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            # The service gets this long to start before the platform asks for the first time.
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            timeoutSeconds: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 320Mi
+            limits:
+              memory: 640Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]

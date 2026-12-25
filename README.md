@@ -177,3 +177,4 @@ Each exercise says how to run its check and what `Done:` means. If you need help
 `answers/<exercise folder>/` holds a worked answer: the finished files, `commands.sh`, which runs the
 check on the answer, and `decisions.md`, which gives each change, its reason, and the line of the
 day's reading it rests on. Try the exercise before you open the answer.
+The exercise that you do alone on the Friday of week 6 is judged: your trainer gives you its answer after the recap.

@@ -1,0 +1,92 @@
+What a real cluster printed, on 2026-12-24.
+Real names are replaced: the project is casedesk-dev. Lines with only ... show where something is left out.
+
+
+=== 1. Who may do what
+
+$ oc apply -f access.yaml
+serviceaccount/case-desk created
+serviceaccount/case-desk-release created
+role.rbac.authorization.k8s.io/case-desk-release-changes-deployments created
+rolebinding.rbac.authorization.k8s.io/case-desk-release-changes-deployments created
+
+$ oc describe role case-desk-release-changes-deployments
+Name:         case-desk-release-changes-deployments
+Labels:       <none>
+Annotations:  <none>
+PolicyRule:
+  Resources         Non-Resource URLs  Resource Names  Verbs
+  ---------         -----------------  --------------  -----
+  deployments.apps  []                 []              [get list patch]
+
+$ oc describe rolebinding case-desk-release-changes-deployments
+Name:         case-desk-release-changes-deployments
+Labels:       <none>
+Annotations:  <none>
+Role:
+  Kind:  Role
+  Name:  case-desk-release-changes-deployments
+Subjects:
+  Kind            Name               Namespace
+  ----            ----               ---------
+  ServiceAccount  case-desk-release  
+
+$ oc auth can-i get configmaps --as=system:serviceaccount:casedesk-dev:case-desk
+no
+
+$ oc auth can-i get configmaps --as=system:serviceaccount:casedesk-dev:case-desk-release
+no
+
+$ oc auth can-i patch deployments.apps --as=system:serviceaccount:casedesk-dev:case-desk
+no
+
+$ oc auth can-i patch deployments.apps --as=system:serviceaccount:casedesk-dev:case-desk-release
+yes
+
+$ oc auth can-i delete pods --as=system:serviceaccount:casedesk-dev:case-desk
+no
+
+$ oc auth can-i delete pods --as=system:serviceaccount:casedesk-dev:case-desk-release
+no
+
+
+=== 2. Can this question be answered with no? Nothing listens on port 5433
+
+$ oc exec stranger -- bash -c 'timeout 5 bash -c "</dev/tcp/case-desk-db/5433" && echo reached || echo "not reached"'
+not reached
+
+
+=== 3. Who may call the database
+
+$ oc exec pod/case-desk-64bb7fdf55-44fbj -- bash -c 'timeout 5 bash -c "</dev/tcp/case-desk-db/5432" && echo reached || echo "not reached"'
+reached
+
+$ oc exec stranger -- bash -c 'timeout 5 bash -c "</dev/tcp/case-desk-db/5432" && echo reached || echo "not reached"'
+reached
+
+$ oc apply -f network.yaml
+networkpolicy.networking.k8s.io/case-desk-db-only-from-the-service created
+
+$ oc describe networkpolicy case-desk-db-only-from-the-service
+Name:         case-desk-db-only-from-the-service
+Namespace:    casedesk-dev
+Created on:   2026-12-24 19:33:28 -0500 EST
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=case-desk-db
+  Allowing ingress traffic:
+    To Port: 5432/TCP
+    From:
+      PodSelector: app=case-desk
+  Not affecting egress traffic
+  Policy Types: Ingress
+
+$ oc get networkpolicy allow-same-namespace -o 'jsonpath={.metadata.name}{"  spec: "}{.spec}{"\n"}'
+allow-same-namespace  spec: {"ingress":[{"from":[{"podSelector":{}}]}],"podSelector":{},"policyTypes":["Ingress"]}
+
+$ oc exec pod/case-desk-64bb7fdf55-44fbj -- bash -c 'timeout 5 bash -c "</dev/tcp/case-desk-db/5432" && echo reached || echo "not reached"'
+reached
+
+$ oc exec stranger -- bash -c 'timeout 5 bash -c "</dev/tcp/case-desk-db/5432" && echo reached || echo "not reached"'
+reached

@@ -1,0 +1,133 @@
+What a real cluster printed for test, on 2026-12-24.
+The lines that begin with a pod's name come from a second command that watched at the same time: oc get pods -l app=case-desk -w
+Where the watch repeated a line, it stands here once. A copy that was told to stop shows Error for a moment: that is the old one going away.
+Real names are replaced: the project is casedesk-dev. Lines with only ... show where something is left out.
+
+
+=== 1. 2.4.0 is promoted: one line in Git, then apply
+
+$ oc get pods -l app=case-desk
+NAME                        READY   STATUS    RESTARTS   AGE
+case-desk-f4484f9ff-ghl5g   1/1     Running   0          23s
+case-desk-f4484f9ff-kjmc6   1/1     Running   0          23s
+case-desk-f4484f9ff-nscm2   1/1     Running   0          23s
+
+$ oc apply -k test
+...
+configmap/case-desk-settings unchanged
+service/case-desk unchanged
+deployment.apps/case-desk configured
+route.route.openshift.io/case-desk unchanged
+
+$ oc rollout status deployment/case-desk --timeout=240s
+case-desk-6f895cdc66-5d4vt   0/1     Pending   0          0s
+case-desk-6f895cdc66-5d4vt   0/1     ContainerCreating   0          0s
+Waiting for deployment "case-desk" rollout to finish: 1 out of 3 new replicas have been updated...
+case-desk-6f895cdc66-5d4vt   0/1     Running             0          1s
+case-desk-6f895cdc66-5d4vt   1/1     Running             0          18s
+case-desk-f4484f9ff-kjmc6    1/1     Terminating         0          42s
+case-desk-6f895cdc66-tgfws   0/1     Pending             0          0s
+Waiting for deployment "case-desk" rollout to finish: 2 out of 3 new replicas have been updated...
+case-desk-6f895cdc66-tgfws   0/1     ContainerCreating   0          0s
+case-desk-f4484f9ff-kjmc6    0/1     Error               0          43s
+case-desk-6f895cdc66-tgfws   0/1     Running             0          1s
+case-desk-6f895cdc66-tgfws   1/1     Running             0          18s
+case-desk-f4484f9ff-ghl5g    1/1     Terminating         0          60s
+case-desk-6f895cdc66-4g8nj   0/1     Pending             0          0s
+Waiting for deployment "case-desk" rollout to finish: 1 old replicas are pending termination...
+case-desk-6f895cdc66-4g8nj   0/1     ContainerCreating   0          0s
+case-desk-f4484f9ff-ghl5g    0/1     Error               0          60s
+case-desk-6f895cdc66-4g8nj   0/1     Running             0          2s
+case-desk-6f895cdc66-4g8nj   1/1     Running             0          18s
+case-desk-f4484f9ff-nscm2    1/1     Terminating         0          78s
+deployment "case-desk" successfully rolled out
+
+$ oc get replicaset -l app=case-desk
+NAME                   DESIRED   CURRENT   READY   AGE
+case-desk-6f895cdc66   3         3         3       65s
+case-desk-f4484f9ff    0         0         0       89s
+
+$ oc get deployment case-desk -o wide
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                            SELECTOR
+case-desk   3/3     3            3           89s   case-desk    image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.0   app=case-desk
+
+
+=== 2. The promotion is taken back with git revert, then apply
+
+$ git log --oneline
+53f52b0 Revert "Promote 2.4.0 to test"
+b11888e Promote 2.4.0 to test
+1000643 Test runs 2.3.0
+
+$ oc apply -k test
+...
+configmap/case-desk-settings unchanged
+service/case-desk unchanged
+deployment.apps/case-desk configured
+route.route.openshift.io/case-desk unchanged
+
+$ oc rollout status deployment/case-desk --timeout=240s
+case-desk-f4484f9ff-5646g    0/1     Pending   0          0s
+case-desk-f4484f9ff-5646g    0/1     ContainerCreating   0          0s
+Waiting for deployment "case-desk" rollout to finish: 1 out of 3 new replicas have been updated...
+case-desk-f4484f9ff-5646g    0/1     Running             0          2s
+case-desk-f4484f9ff-5646g    1/1     Running             0          18s
+case-desk-6f895cdc66-5d4vt   1/1     Terminating         0          83s
+case-desk-f4484f9ff-thtfj    0/1     Pending             0          0s
+Waiting for deployment "case-desk" rollout to finish: 2 out of 3 new replicas have been updated...
+case-desk-f4484f9ff-thtfj    0/1     ContainerCreating   0          0s
+case-desk-6f895cdc66-5d4vt   0/1     Error               0          84s
+case-desk-f4484f9ff-thtfj    0/1     Running             0          2s
+case-desk-f4484f9ff-thtfj    1/1     Running             0          18s
+case-desk-6f895cdc66-tgfws   1/1     Terminating         0          83s
+case-desk-f4484f9ff-nsckw    0/1     Pending             0          0s
+Waiting for deployment "case-desk" rollout to finish: 1 old replicas are pending termination...
+case-desk-f4484f9ff-nsckw    0/1     ContainerCreating   0          0s
+case-desk-6f895cdc66-tgfws   0/1     Error               0          83s
+case-desk-f4484f9ff-nsckw    0/1     Running             0          1s
+case-desk-f4484f9ff-nsckw    1/1     Running             0          17s
+case-desk-6f895cdc66-4g8nj   1/1     Terminating         0          82s
+deployment "case-desk" successfully rolled out
+
+$ oc get replicaset -l app=case-desk
+NAME                   DESIRED   CURRENT   READY   AGE
+case-desk-6f895cdc66   0         0         0       2m9s
+case-desk-f4484f9ff    3         3         3       2m33s
+
+$ oc get deployment case-desk -o wide
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                                                            SELECTOR
+case-desk   3/3     3            3           2m33s   case-desk    image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.3.0   app=case-desk
+
+
+=== 3. Another version, whose new copy never gets ready
+
+$ oc apply -k never
+configmap/case-desk-settings unchanged
+service/case-desk unchanged
+deployment.apps/case-desk configured
+route.route.openshift.io/case-desk unchanged
+
+$ oc rollout status deployment/case-desk --timeout=100s
+Waiting for deployment "case-desk" rollout to finish: 1 out of 3 new replicas have been updated...
+error: timed out waiting for the condition
+
+$ oc get pods -l app=case-desk
+NAME                         READY   STATUS    RESTARTS   AGE
+case-desk-5f5db98d54-gw5cs   0/1     Running   0          100s
+case-desk-f4484f9ff-5646g    1/1     Running   0          2m45s
+case-desk-f4484f9ff-nsckw    1/1     Running   0          2m9s
+case-desk-f4484f9ff-thtfj    1/1     Running   0          2m27s
+
+$ oc get replicaset -l app=case-desk
+NAME                   DESIRED   CURRENT   READY   AGE
+case-desk-5f5db98d54   1         1         0       100s
+case-desk-6f895cdc66   0         0         0       3m50s
+case-desk-f4484f9ff    3         3         3       4m14s
+
+$ curl -sS -i https://casedesk.apps.example.com/actuator/health/readiness
+HTTP/1.1 200 OK
+x-request-id: 2adf5600-4d16-4d29-8d62-a2edb1e2fa5d
+...
+content-type: application/vnd.spring-boot.actuator.v3+json
+...
+{"components":{"db":{"status":"UP"},"readinessState":{"status":"UP"}},"status":"UP"}

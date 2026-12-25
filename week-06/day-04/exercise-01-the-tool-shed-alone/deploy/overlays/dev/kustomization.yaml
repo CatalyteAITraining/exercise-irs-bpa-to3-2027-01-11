@@ -1,0 +1,11 @@
+# The dev environment: the base, and what dev has of its own.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: toolshed-dev
+resources:
+  - ../../base
+images:
+  # The name that the base uses, the image that it stands for, and its version.
+  - name: tool-shed
+    newName: registry.example.com/toolshed/tool-shed
+    newTag: "1.0.0"

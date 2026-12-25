@@ -1,0 +1,52 @@
+# Plays the numbers of recorded.txt to the rule, five seconds for each number, and says what the alert must do:
+#   promtool test rules alert-test.yml
+rule_files:
+  - alert.yml
+evaluation_interval: 5s
+tests:
+  - interval: 5s
+    input_series:
+      - series: casedesk_payments_imported_total
+        values: >-
+          0 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+          16 16 16 16 16 16 16 16 16 16 16 16 16 16 16
+          16 16 16 16 16 16 16 16 16 16 16 16 16 16 16
+          16 17 18 19 20 21 22 23 24 25 26 27 28 29 30
+          31
+    promql_expr_test:
+      # The import works. The alert is silent.
+      - expr: ALERTS
+        eval_time: 70s
+        exp_samples: []
+      # Fifty seconds after the last saved payment: still silent.
+      - expr: ALERTS
+        eval_time: 125s
+        exp_samples: []
+      # No payment in the last minute. The alert is pending: it waits.
+      - expr: ALERTS
+        eval_time: 130s
+        exp_samples:
+          - labels: 'ALERTS{alertname="PaymentImportStopped", alertstate="pending", severity="warning"}'
+            value: 1
+      # Still pending.
+      - expr: ALERTS
+        eval_time: 155s
+        exp_samples:
+          - labels: 'ALERTS{alertname="PaymentImportStopped", alertstate="pending", severity="warning"}'
+            value: 1
+      # Pending for 30 seconds: now it fires.
+      - expr: ALERTS
+        eval_time: 160s
+        exp_samples:
+          - labels: 'ALERTS{alertname="PaymentImportStopped", alertstate="firing", severity="warning"}'
+            value: 1
+      # It goes on for as long as nothing is saved.
+      - expr: ALERTS
+        eval_time: 225s
+        exp_samples:
+          - labels: 'ALERTS{alertname="PaymentImportStopped", alertstate="firing", severity="warning"}'
+            value: 1
+      # The first payment is saved again. The alert is over.
+      - expr: ALERTS
+        eval_time: 230s
+        exp_samples: []
