@@ -1,0 +1,7 @@
+/mvnw text eol=lf
+*.sql text eol=lf
+*.sh text eol=lf
+/pipeline text eol=lf
+/render text eol=lf
+/read-containerfile text eol=lf
+/saved-loans text eol=lf

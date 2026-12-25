@@ -1,0 +1,50 @@
+What a real cluster printed, on 2026-12-24, for the case desk with the answer of this exercise in it.
+Real names are replaced: the project is casedesk-dev. Lines with only ... show where something is left out.
+
+
+=== 1. The log of two copies, for one payment
+
+$ sh send-payment.sh night-2 1049 https://casedesk.apps.example.com
+HTTP/1.1 201 Created
+x-request-id: night-2
+...
+
+$ oc get pods -l app=case-desk
+NAME                         READY   STATUS    RESTARTS   AGE
+case-desk-74f7fd9c5c-xgzzl   1/1     Running   0          55s
+case-desk-74f7fd9c5c-xk74x   1/1     Running   0          33s
+
+$ oc logs -l app=case-desk --prefix --tail=-1 | grep night-2
+[pod/case-desk-74f7fd9c5c-xk74x/case-desk] {"@timestamp":"2026-12-24T23:47:01.935087454Z","log":{"level":"DEBUG","logger":"casedesk.web.ImportKeyFilter"},"process":{"pid":1,"thread":{"name":"http-nio-8080-exec-4"}},"service":{"name":"case-desk","version":"2.4.0"},"message":"Import key accepted","requestId":"night-2","ecs":{"version":"8.11"}}
+[pod/case-desk-74f7fd9c5c-xk74x/case-desk] {"@timestamp":"2026-12-24T23:47:02.018635763Z","log":{"level":"INFO","logger":"casedesk.payments.PaymentImportController"},"process":{"pid":1,"thread":{"name":"http-nio-8080-exec-4"}},"service":{"name":"case-desk","version":"2.4.0"},"message":"Payment imported caseId=1049","requestId":"night-2","ecs":{"version":"8.11"}}
+
+
+=== 2. The counter, through the Route, with one copy
+
+$ curl -sS https://casedesk.apps.example.com/actuator/prometheus | grep casedesk_
+# HELP casedesk_payments_imported_total Payments saved by the nightly import since the service started
+# TYPE casedesk_payments_imported_total counter
+casedesk_payments_imported_total 0.0
+
+$ sh send-payment.sh night-1 1049 https://casedesk.apps.example.com
+HTTP/1.1 201 Created
+x-request-id: night-1
+...
+
+$ curl -sS https://casedesk.apps.example.com/actuator/prometheus | grep casedesk_
+# HELP casedesk_payments_imported_total Payments saved by the nightly import since the service started
+# TYPE casedesk_payments_imported_total counter
+casedesk_payments_imported_total 1.0
+
+$ sh send-payment.sh night-3 9999 https://casedesk.apps.example.com
+HTTP/1.1 409 Conflict
+x-request-id: night-3
+...
+content-type: application/problem+json
+...
+{"detail":"The database refused this: it breaks one of its rules.","status":409,"title":"Conflict","code":"DATABASE_RULE"}
+
+$ curl -sS https://casedesk.apps.example.com/actuator/prometheus | grep casedesk_
+# HELP casedesk_payments_imported_total Payments saved by the nightly import since the service started
+# TYPE casedesk_payments_imported_total counter
+casedesk_payments_imported_total 1.0

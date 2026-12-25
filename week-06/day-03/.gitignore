@@ -1,0 +1,2 @@
+# The service's log, when a learner writes it to a file with tee.
+service.log

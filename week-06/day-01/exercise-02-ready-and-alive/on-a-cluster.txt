@@ -1,0 +1,204 @@
+What a real cluster printed, on 2026-12-24.
+Lines with a time are ours. After such a line, the pod's lines come from: oc get pods -l app=case-desk -w
+Real names are replaced: the project is casedesk-dev. Lines with only ... show where something is left out, and a line that ends with ... is cut short.
+
+
+=== 1. A pod with both checks
+
+$ oc get pods -l app=case-desk
+NAME                         READY   STATUS    RESTARTS   AGE
+case-desk-64bb7fdf55-5swmh   1/1     Running   0          22s
+
+$ oc describe pod/case-desk-64bb7fdf55-5swmh
+Name:                 case-desk-64bb7fdf55-5swmh
+...
+Status:               Running
+...
+Controlled By:  ReplicaSet/case-desk-64bb7fdf55
+Containers:
+  case-desk:
+...
+    Image:          image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.0
+...
+    Port:           8080/TCP
+...
+    State:          Running
+      Started:      Thu, 24 Dec 2026 19:15:31 -0500
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  640Mi
+    Requests:
+      cpu:      50m
+      memory:   320Mi
+    Liveness:   http-get http://:8080/actuator/health/liveness delay=60s timeout=3s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:8080/actuator/health/readiness delay=0s timeout=3s period=5s #success=1 #failure=3
+    Environment Variables from:
+      case-desk-settings  ConfigMap  Optional: false
+    Environment:
+      CASEDESK_DB_PASSWORD:  <set to the key 'db-password' in secret 'case-desk-secrets'>  Optional: false
+      CASEDESK_IMPORT_KEY:   <set to the key 'import-key' in secret 'case-desk-secrets'>   Optional: false
+...
+Conditions:
+  Type                        Status
+...
+  Ready                       True 
+  ContainersReady             True 
+...
+Events:
+  Type     Reason          Age                From               Message
+  ----     ------          ----               ----               -------
+  Normal   Scheduled       22s                default-scheduler  Successfully assigned casedesk-dev/case-desk-64bb7fdf55-5swmh to node-4
+...
+  Normal   Pulled          22s                kubelet            spec.containers{case-desk}: Container image "image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.0" already present on machine and can be accessed by t ...
+  Normal   Created         22s                kubelet            spec.containers{case-desk}: Container created
+  Normal   Started         22s                kubelet            spec.containers{case-desk}: Container started
+  Warning  Unhealthy       10s (x4 over 21s)  kubelet            spec.containers{case-desk}: Readiness probe failed: Get "http://192.0.2.6:8080/actuator/health/readiness": dial tcp 192.0.2.6:8080: connect: connection refused
+
+
+=== 2. The database is taken away, and brought back
+
+$ oc get pods -l app=case-desk
+NAME                         READY   STATUS    RESTARTS   AGE
+case-desk-64bb7fdf55-5swmh   1/1     Running   0          22s
+
+$ oc get endpointslices -l kubernetes.io/service-name=case-desk -o 'jsonpath={range .items[*].endpoints[*]}{.targetRef.name}{"  ready: "}{.conditions.ready}{"\n"}{end}'
+case-desk-64bb7fdf55-5swmh  ready: true
+
+# 00:15:53 the database goes away
+$ oc scale deployment/case-desk-db --replicas=0
+NAME                         READY   STATUS    RESTARTS   AGE
+case-desk-64bb7fdf55-5swmh   1/1     Running   0          23s
+deployment.apps/case-desk-db scaled
+case-desk-64bb7fdf55-5swmh   0/1     Running   0          70s
+
+$ oc get pods -l app=case-desk
+NAME                         READY   STATUS    RESTARTS   AGE
+case-desk-64bb7fdf55-5swmh   0/1     Running   0          78s
+
+$ oc get endpointslices -l kubernetes.io/service-name=case-desk -o 'jsonpath={range .items[*].endpoints[*]}{.targetRef.name}{"  ready: "}{.conditions.ready}{"\n"}{end}'
+case-desk-64bb7fdf55-5swmh  ready: false
+
+$ oc describe pod/case-desk-64bb7fdf55-5swmh
+...
+    Restart Count:  0
+...
+Events:
+...
+  Normal   Scheduled       78s                default-scheduler  Successfully assigned casedesk-dev/case-desk-64bb7fdf55-5swmh to node-4
+...
+  Normal   Pulled          78s                kubelet            spec.containers{case-desk}: Container image "image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.0" already present on machine and can be accessed by t ...
+  Normal   Created         78s                kubelet            spec.containers{case-desk}: Container created
+  Normal   Started         78s                kubelet            spec.containers{case-desk}: Container started
+  Warning  Unhealthy       66s (x4 over 77s)  kubelet            spec.containers{case-desk}: Readiness probe failed: Get "http://192.0.2.6:8080/actuator/health/readiness": dial tcp 192.0.2.6:8080: connect: connection refused
+  Warning  Unhealthy       2s (x5 over 19s)   kubelet            spec.containers{case-desk}: Readiness probe failed: HTTP probe failed with statuscode: 503
+
+$ curl -sS -i https://casedesk.apps.example.com/actuator/health/readiness
+HTTP/1.0 503 Service Unavailable
+...
+content-type: text/html
+
+...
+      <h1>Application is not available</h1>
+...
+
+# 00:16:49 the database comes back
+$ oc scale deployment/case-desk-db --replicas=1
+NAME                         READY   STATUS    RESTARTS   AGE
+case-desk-64bb7fdf55-5swmh   0/1     Running   0          79s
+deployment.apps/case-desk-db scaled
+case-desk-64bb7fdf55-5swmh   1/1     Running   0          85s
+
+$ oc get pods -l app=case-desk
+NAME                         READY   STATUS    RESTARTS   AGE
+case-desk-64bb7fdf55-5swmh   1/1     Running   0          2m15s
+
+$ oc get endpointslices -l kubernetes.io/service-name=case-desk -o 'jsonpath={range .items[*].endpoints[*]}{.targetRef.name}{"  ready: "}{.conditions.ready}{"\n"}{end}'
+case-desk-64bb7fdf55-5swmh  ready: true
+
+
+=== 3. The same, with the database wrongly in the liveness check
+
+$ oc get pods -l app=case-desk
+NAME                         READY   STATUS    RESTARTS   AGE
+case-desk-7bf878f7c7-qsw7v   1/1     Running   0          89s
+
+# 00:19:16 the database goes away
+$ oc scale deployment/case-desk-db --replicas=0
+NAME                         READY   STATUS    RESTARTS   AGE
+case-desk-7bf878f7c7-qsw7v   1/1     Running   0          89s
+deployment.apps/case-desk-db scaled
+case-desk-7bf878f7c7-qsw7v   0/1     Running   0          2m15s
+case-desk-7bf878f7c7-qsw7v   0/1     Running   1 (2s ago)   2m26s
+case-desk-7bf878f7c7-qsw7v   0/1     Error     1 (11s ago)   2m35s
+case-desk-7bf878f7c7-qsw7v   0/1     Running   2 (2s ago)    2m36s
+case-desk-7bf878f7c7-qsw7v   0/1     Error     2 (10s ago)   2m44s
+case-desk-7bf878f7c7-qsw7v   0/1     CrashLoopBackOff   2 (6s ago)    2m50s
+case-desk-7bf878f7c7-qsw7v   0/1     Running            3 (13s ago)   2m57s
+case-desk-7bf878f7c7-qsw7v   0/1     Error              3 (22s ago)   3m6s
+case-desk-7bf878f7c7-qsw7v   0/1     CrashLoopBackOff   3 (5s ago)    3m10s
+case-desk-7bf878f7c7-qsw7v   0/1     Running            4 (27s ago)   3m32s
+case-desk-7bf878f7c7-qsw7v   0/1     Error              4 (35s ago)   3m40s
+case-desk-7bf878f7c7-qsw7v   0/1     CrashLoopBackOff   4 (10s ago)   3m50s
+
+$ oc get pods -l app=case-desk
+NAME                         READY   STATUS             RESTARTS      AGE
+case-desk-7bf878f7c7-qsw7v   0/1     CrashLoopBackOff   4 (14s ago)   3m54s
+
+$ oc describe pod -l app=case-desk
+Name:                 case-desk-7bf878f7c7-qsw7v
+...
+Status:               Running
+...
+Controlled By:  ReplicaSet/case-desk-7bf878f7c7
+Containers:
+  case-desk:
+...
+    Image:          image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.0
+...
+    Port:           8080/TCP
+...
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    1
+      Started:      Thu, 24 Dec 2026 19:21:18 -0500
+      Finished:     Thu, 24 Dec 2026 19:21:27 -0500
+    Ready:          False
+    Restart Count:  4
+    Limits:
+      cpu:     1
+      memory:  640Mi
+    Requests:
+      cpu:      50m
+      memory:   320Mi
+    Liveness:   http-get http://:8080/actuator/health/liveness delay=60s timeout=3s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:8080/actuator/health/readiness delay=0s timeout=3s period=5s #success=1 #failure=3
+    Environment Variables from:
+      case-desk-settings  ConfigMap  Optional: false
+    Environment:
+      CASEDESK_DB_PASSWORD:                               <set to the key 'db-password' in secret 'case-desk-secrets'>  Optional: false
+      CASEDESK_IMPORT_KEY:                                <set to the key 'import-key' in secret 'case-desk-secrets'>   Optional: false
+      MANAGEMENT_ENDPOINT_HEALTH_GROUP_LIVENESS_INCLUDE:  livenessState,db
+...
+Conditions:
+  Type                        Status
+...
+  Ready                       False 
+  ContainersReady             False 
+...
+Events:
+  Type     Reason          Age                   From               Message
+  ----     ------          ----                  ----               -------
+  Normal   Scheduled       3m54s                 default-scheduler  Successfully assigned casedesk-dev/case-desk-7bf878f7c7-qsw7v to node-4
+...
+  Warning  Unhealthy       93s (x3 over 113s)    kubelet            spec.containers{case-desk}: Liveness probe failed: HTTP probe failed with statuscode: 503
+  Warning  Unhealthy       93s (x5 over 110s)    kubelet            spec.containers{case-desk}: Readiness probe failed: HTTP probe failed with statuscode: 503
+  Normal   Killing         93s                   kubelet            spec.containers{case-desk}: Container case-desk failed liveness probe, will be restarted
+  Warning  BackOff         65s (x2 over 71s)     kubelet            spec.containers{case-desk}: Back-off restarting failed container case-desk in pod case-desk-7bf878f7c7-qsw7v_casedesk-dev(bdb54d9d-32f4-4070-b0a2-5ef1f2ad1ec5)
+  Warning  Unhealthy       52s (x15 over 3m54s)  kubelet            spec.containers{case-desk}: Readiness probe failed: Get "http://192.0.2.7:8080/actuator/health/readiness": dial tcp 192.0.2.7:8080: connect: connection refused
+  Normal   Pulled          24s (x5 over 3m54s)   kubelet            spec.containers{case-desk}: Container image "image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.0" already present on machine and can be accessed b ...
+  Normal   Created         24s (x5 over 3m54s)   kubelet            spec.containers{case-desk}: Container created
+  Normal   Started         24s (x5 over 3m54s)   kubelet            spec.containers{case-desk}: Container started

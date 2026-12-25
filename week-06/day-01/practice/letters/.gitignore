@@ -1,0 +1,8 @@
+target/
+__pycache__/
+.idea/
+.vscode/
+*.iml
+# The letters that the service wrote on this machine.
+outbox/*.txt
+outbox-away/

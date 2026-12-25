@@ -1,0 +1,130 @@
+What a real cluster printed, on 2026-12-24, for two pods of the case desk, each with one wrong setting. Status, events, log, the log of the copy before.
+Real names are replaced: the project is casedesk-dev. Lines with only ... show where something is left out.
+
+
+=== Pod D, the first setting
+
+$ oc get pods -l app=case-desk
+NAME                         READY   STATUS    RESTARTS   AGE
+case-desk-7b5cf95ffc-6c88j   0/1     Running   0          2m1s
+
+$ oc describe pod -l app=case-desk
+Name:                 case-desk-7b5cf95ffc-6c88j
+...
+Status:               Running
+...
+Controlled By:  ReplicaSet/case-desk-7b5cf95ffc
+Containers:
+  case-desk:
+...
+    Image:          image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.0
+...
+    Port:           8080/TCP
+...
+    State:          Running
+      Started:      Thu, 24 Dec 2026 18:55:52 -0500
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  640Mi
+    Requests:
+      cpu:      50m
+      memory:   320Mi
+    Liveness:   http-get http://:8080/actuator/health/liveness delay=60s timeout=3s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:8080/health/readiness delay=0s timeout=3s period=5s #success=1 #failure=3
+    Environment Variables from:
+      case-desk-settings  ConfigMap  Optional: false
+    Environment:
+      CASEDESK_DB_PASSWORD:  <set to the key 'db-password' in secret 'case-desk-secrets'>  Optional: false
+      CASEDESK_IMPORT_KEY:   <set to the key 'import-key' in secret 'case-desk-secrets'>   Optional: false
+...
+Events:
+  Type     Reason          Age                  From               Message
+...
+  Normal   Scheduled       2m                   default-scheduler  Successfully assigned casedesk-dev/case-desk-7b5cf95ffc-6c88j to node-4
+...
+  Normal   Pulled          2m                   kubelet            spec.containers{case-desk}: Container image "image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.0" already present on machine and can be accessed by ...
+  Normal   Created         2m                   kubelet            spec.containers{case-desk}: Container created
+  Normal   Started         2m                   kubelet            spec.containers{case-desk}: Container started
+  Warning  Unhealthy       108s (x4 over 119s)  kubelet            spec.containers{case-desk}: Readiness probe failed: Get "http://192.0.2.50:8080/health/readiness": dial tcp 192.0.2.50:8080: connect: connection refused
+  Warning  Unhealthy       6s (x21 over 103s)   kubelet            spec.containers{case-desk}: Readiness probe failed: HTTP probe failed with statuscode: 401
+
+$ oc logs deployment/case-desk --tail=60
+...
+2026-12-24T23:56:08.278Z  INFO 1 --- [case-desk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-24T23:56:08.464Z  INFO 1 --- [case-desk] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-24T23:56:08.538Z  INFO 1 --- [case-desk] [           main] casedesk.CaseDeskApplication             : Started CaseDeskApplication in 14.681 seconds (process running for 15.823)
+2026-12-24T23:56:09.296Z  INFO 1 --- [case-desk] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-24T23:56:09.297Z  INFO 1 --- [case-desk] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-24T23:56:09.299Z  INFO 1 --- [case-desk] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+
+$ oc logs deployment/case-desk --previous --tail=60
+Error from server (BadRequest): previous terminated container "case-desk" in pod "case-desk-7b5cf95ffc-6c88j" not found
+
+
+=== Pod D, the second setting
+
+$ oc get pods -l app=case-desk
+NAME                         READY   STATUS    RESTARTS      AGE
+case-desk-5c4656566c-lbtf2   1/1     Running   2 (80s ago)   4m1s
+
+$ oc describe pod -l app=case-desk
+Name:                 case-desk-5c4656566c-lbtf2
+...
+Status:               Running
+...
+Controlled By:  ReplicaSet/case-desk-5c4656566c
+Containers:
+  case-desk:
+...
+    Image:          image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.0
+...
+    Port:           8080/TCP
+...
+    State:          Running
+      Started:      Thu, 24 Dec 2026 19:00:36 -0500
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    143
+      Started:      Thu, 24 Dec 2026 18:59:16 -0500
+      Finished:     Thu, 24 Dec 2026 19:00:36 -0500
+    Ready:          True
+    Restart Count:  2
+    Limits:
+      cpu:     1
+      memory:  640Mi
+    Requests:
+      cpu:      50m
+      memory:   320Mi
+    Liveness:   http-get http://:8080/health/liveness delay=60s timeout=3s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:8080/actuator/health/readiness delay=0s timeout=3s period=5s #success=1 #failure=3
+    Environment Variables from:
+      case-desk-settings  ConfigMap  Optional: false
+    Environment:
+      CASEDESK_DB_PASSWORD:  <set to the key 'db-password' in secret 'case-desk-secrets'>  Optional: false
+      CASEDESK_IMPORT_KEY:   <set to the key 'import-key' in secret 'case-desk-secrets'>   Optional: false
+...
+Events:
+  Type     Reason          Age                   From               Message
+...
+  Normal   Scheduled       4m1s                  default-scheduler  Successfully assigned casedesk-dev/case-desk-5c4656566c-lbtf2 to node-4
+...
+  Normal   Started         80s (x3 over 4m)      kubelet            spec.containers{case-desk}: Container started
+  Warning  Unhealthy       69s (x12 over 3m59s)  kubelet            spec.containers{case-desk}: Readiness probe failed: Get "http://192.0.2.51:8080/actuator/health/readiness": dial tcp 192.0.2.51:8080: connect: connection refused
+  Normal   Pulled          0s (x4 over 4m)       kubelet            spec.containers{case-desk}: Container image "image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.0" already present on machine and can be accessed b ...
+  Normal   Created         0s (x4 over 4m)       kubelet            spec.containers{case-desk}: Container created
+  Warning  Unhealthy       0s (x9 over 3m)       kubelet            spec.containers{case-desk}: Liveness probe failed: HTTP probe failed with statuscode: 401
+  Normal   Killing         0s (x3 over 2m40s)    kubelet            spec.containers{case-desk}: Container case-desk failed liveness probe, will be restarted
+
+$ oc logs deployment/case-desk --tail=60
+...
+2026-12-25T00:00:52.772Z  INFO 1 --- [case-desk] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-25T00:01:56.162Z  INFO 1 --- [case-desk] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-25T00:01:56.165Z  INFO 1 --- [case-desk] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-25T00:01:56.170Z  INFO 1 --- [case-desk] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-25T00:01:56.173Z  INFO 1 --- [case-desk] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-25T00:01:56.177Z  INFO 1 --- [case-desk] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+
+$ oc logs deployment/case-desk --previous --tail=60
+unable to retrieve container logs for cri-o://24553466804d95ad62a988dc8ed91dc89bd140430cad113afa1174d29263d9b5

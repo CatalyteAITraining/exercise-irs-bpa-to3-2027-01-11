@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: letters
+letters:
+  # Who signs the letters.
+  sender: The help desk
+management:
+  endpoints:
+    web:
+      exposure:
+        # The only page of Actuator that anybody can ask for.
+        include: health
+  endpoint:
+    health:
+      # A health answer also names the parts that it asked.
+      show-components: always

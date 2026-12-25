@@ -1,0 +1,10 @@
+# Plain settings. The service reads each one as an environment variable. In a ConfigMap every value is text.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: case-desk-settings
+data:
+  CASEDESK_DB_URL: jdbc:postgresql://case-desk-db:5432/casedesk
+  CASEDESK_DB_USER: casedesk
+  LOGGING_LEVEL_CASEDESK: INFO
+  SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE: "10"

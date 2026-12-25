@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: parcels-settings
+data:
+  PARCELS_GREETING: Good morning
+  PARCELS_SHELVES: "40"

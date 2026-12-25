@@ -1,0 +1,20 @@
+# Printed by a Docker container on 2026-12-24, on a workstation. The container ran as a user number that was picked for it, 1000770000.
+# Two images of the same service. One difference: the line that makes the folder outbox.
+
+=== RUN mkdir outbox && chown 185 outbox        (the folder belongs to user 185)
+$ id
+uid=1000770000 gid=0(root) groups=0(root)
+$ ls -ld outbox
+drwxr-xr-x 2 default root 4096 Dec 24 22:07 outbox
+$ curl -H "Content-Type: text/plain" -d "Your form is ready." .../api/letters
+{"timestamp":"2026-12-24T22:18:15.417Z","status":500,"error":"Internal Server Error","path":"/api/letters"}
+The service's log:
+java.nio.file.AccessDeniedException: outbox/letter-1.txt
+
+=== RUN mkdir outbox && chmod g+w outbox        (the folder's group may write)
+$ id
+uid=1000770000 gid=0(root) groups=0(root)
+$ ls -ld outbox
+drwxrwxr-x 2 root root 4096 Dec 24 22:17 outbox
+$ curl -H "Content-Type: text/plain" -d "Your form is ready." .../api/letters
+letter-1.txt is in the outbox, signed: The help desk

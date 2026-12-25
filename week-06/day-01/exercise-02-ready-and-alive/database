@@ -1,0 +1,24 @@
+#!/bin/sh
+# Takes the case desk's database away, and brings it back:   ./database away   ./database back   ./database state
+# "away" closes the one database that CASEDESK_DB_URL in local.properties names: PostgreSQL ends its sessions and lets nobody in.
+# No row is lost, the server keeps running, and its other databases stay open. It needs psql, and the user in local.properties.
+cd "$(dirname "$0")" || exit 2
+setting() { sed -n "s/^$1=//p" local.properties | tr -d '\r'; }
+[ -f local.properties ] || { echo "There is no local.properties in this folder." >&2; exit 2; }
+
+address=$(setting CASEDESK_DB_URL | sed -e 's#^jdbc:postgresql://##' -e 's#?.*##')
+name=${address#*/}; server=${address%%/*}
+host=${server%%:*}; port=${server#*:}; [ "$port" = "$server" ] && port=5432
+case $name in casedesk*) ;; *) echo "CASEDESK_DB_URL does not name a database of the case desk, so nothing was changed." >&2; exit 2 ;; esac
+password=$(setting CASEDESK_DB_PASSWORD); [ -n "$password" ] && export PGPASSWORD="$password"
+ask() { psql -h "$host" -p "$port" -U "$(setting CASEDESK_DB_USER)" -d postgres -X -q -t -A -v ON_ERROR_STOP=1 -c "$1"; }
+
+case $1 in
+    away) ask "ALTER DATABASE \"$name\" ALLOW_CONNECTIONS false" &&
+          ask "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '$name'" >/dev/null || exit 1 ;;
+    back) ask "ALTER DATABASE \"$name\" ALLOW_CONNECTIONS true" || exit 1 ;;
+    state) ;;
+    *) echo "Usage: ./database away   or   ./database back   or   ./database state" >&2; exit 2 ;;
+esac
+open=$(ask "SELECT datallowconn FROM pg_database WHERE datname = '$name'") || exit 1
+case $open in t) echo "The database $name is open." ;; f) echo "The database $name is away. ./database back brings it back." ;; *) echo "There is no database $name." >&2; exit 1 ;; esac

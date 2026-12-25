@@ -1,0 +1,32 @@
+# Two accounts. The service asks the platform for nothing, so its account has no right.
+# The tool that brings a new version may change Deployments, and nothing else.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: case-desk
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: case-desk-release
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: case-desk-release-changes-deployments
+rules:
+  - apiGroups: [apps]
+    resources: [deployments]
+    verbs: [get, list, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: case-desk-release-changes-deployments
+subjects:
+  - kind: ServiceAccount
+    name: case-desk-release
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: case-desk-release-changes-deployments

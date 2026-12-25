@@ -1,0 +1,52 @@
+# The tool shed's pipeline. GitHub runs it on every push to main.
+# On your workstation, ./pipeline reads this same file and runs its jobs.
+name: release
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    # A database for the tests, started beside this job and thrown away after it.
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: casedesk_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Run the tests
+        run: ./ci/test.sh
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Look for keys in the files
+        run: ./ci/scan-secrets.sh
+
+  release:
+    needs: [tests, secrets]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build the release
+        run: ./ci/release.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tool-shed
+          path: release/

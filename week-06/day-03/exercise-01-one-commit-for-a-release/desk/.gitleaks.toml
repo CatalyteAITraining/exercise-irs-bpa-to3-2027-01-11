@@ -1,0 +1,7 @@
+# What the secret scan leaves out. Everything else is judged by gitleaks' own rules.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Built files, and each person's own settings file. Git ignores them too."
+paths = ['''(^|/)target/''', '''(^|/)release/''', '''(^|/)local\.properties$''', '''(^|/)\.git/''']

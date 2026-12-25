@@ -1,0 +1,110 @@
+What a real cluster printed for dev, on 2026-12-24.
+Real names are replaced: the project is casedesk-dev. Lines with only ... show where something is left out.
+
+
+=== 1. The files of dev, applied
+
+$ oc apply -k dev
+configmap/case-desk-settings unchanged
+service/case-desk unchanged
+deployment.apps/case-desk created
+route.route.openshift.io/case-desk unchanged
+
+$ oc rollout status deployment/case-desk --timeout=240s
+Waiting for deployment "case-desk" rollout to finish: 0 of 1 updated replicas are available...
+deployment "case-desk" successfully rolled out
+
+$ oc get deployment,service,route,configmap
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/case-desk      1/1     1            1           22s
+deployment.apps/case-desk-db   1/1     1            1           25s
+
+NAME                   TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/case-desk      ClusterIP   192.0.2.8        <none>        8080/TCP   13m
+service/case-desk-db   ClusterIP   192.0.2.9        <none>        5432/TCP   13m
+
+NAME                                 HOST/PORT                                                     PATH   SERVICES    PORT   TERMINATION   WILDCARD
+route.route.openshift.io/case-desk   casedesk.apps.example.com                                            case-desk   http   edge          None
+
+NAME                                           DATA   AGE
+...
+configmap/case-desk-settings                   4      13m
+...
+
+$ curl -sS -i https://casedesk.apps.example.com/actuator/health/readiness
+HTTP/1.1 200 OK
+x-request-id: d2518c3c-ced2-4a56-9fa9-b334e703172e
+...
+content-type: application/vnd.spring-boot.actuator.v3+json
+...
+{"components":{"db":{"status":"UP"},"readinessState":{"status":"UP"}},"status":"UP"}
+
+$ sh send-payment.sh apply-1 1049 https://casedesk.apps.example.com
+HTTP/1.1 201 Created
+x-request-id: apply-1
+...
+
+
+=== 2. The settings, as the platform has them
+
+$ oc set env deployment/case-desk --list
+# deployments/case-desk, container case-desk
+# CASEDESK_DB_PASSWORD from secret case-desk-secrets, key db-password
+# CASEDESK_IMPORT_KEY from secret case-desk-secrets, key import-key
+
+$ oc get configmap case-desk-settings -o yaml
+apiVersion: v1
+data:
+  CASEDESK_DB_URL: jdbc:postgresql://case-desk-db:5432/casedesk
+  CASEDESK_DB_USER: casedesk
+  LOGGING_LEVEL_CASEDESK: DEBUG
+  SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE: "10"
+kind: ConfigMap
+metadata:
+...
+  name: case-desk-settings
+  namespace: casedesk-dev
+...
+
+
+=== 3. What was promised to a copy, and the project's most
+
+$ oc describe pod -l app=case-desk
+Name:                 case-desk-64bb7fdf55-gbktp
+...
+Containers:
+  case-desk:
+...
+    Limits:
+      cpu:     1
+      memory:  640Mi
+    Requests:
+      cpu:      50m
+      memory:   320Mi
+...
+
+$ oc exec pod/case-desk-64bb7fdf55-gbktp -- bash -c 'java -XX:+PrintFlagsFinal -version 2>/dev/null | grep -E " MaxHeapSize| MaxRAMPercentage"'
+   size_t MaxHeapSize                              = 167772160                                 {product} {ergonomic}
+   double MaxRAMPercentage                         = 25.000000                                 {product} {default}
+
+$ oc describe quota
+...
+Name:       compute-deploy
+Namespace:  casedesk-dev
+...
+Resource                 Used   Hard
+--------                 ----   ----
+limits.cpu               2      30
+limits.memory            896Mi  30Gi
+...
+requests.cpu             100m   3
+requests.memory          448Mi  30Gi
+...
+
+$ oc describe limitrange
+Name:       resource-limits
+Namespace:  casedesk-dev
+Type        Resource  Min  Max  Default Request  Default Limit  Max Limit/Request Ratio
+----        --------  ---  ---  ---------------  -------------  -----------------------
+Container   cpu       -    -    10m              1              -
+Container   memory    -    -    64Mi             1000Mi         -

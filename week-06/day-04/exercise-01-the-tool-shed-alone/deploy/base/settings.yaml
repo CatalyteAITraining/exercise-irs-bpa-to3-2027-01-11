@@ -1,0 +1,8 @@
+# Plain settings. The service reads each one as an environment variable. In a ConfigMap every value is text.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tool-shed-settings
+data:
+  TOOLSHED_DB_URL: jdbc:postgresql://tool-shed-db:5432/toolshed
+  TOOLSHED_DB_USER: toolshed

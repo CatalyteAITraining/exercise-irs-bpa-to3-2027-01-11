@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tool-shed
+  labels:
+    app: tool-shed
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tool-shed
+  template:
+    metadata:
+      labels:
+        app: tool-shed
+    spec:
+      securityContext:
+        # The platform refuses an image whose user is root. It picks the user's number itself, so no number stands here.
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: tool-shed
+          image: tool-shed
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: tool-shed-settings
+          env:
+            # The password is not in Git. The platform keeps it in a Secret named tool-shed-secrets.
+            - name: TOOLSHED_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: tool-shed-secrets
+                  key: db-password
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            # The service gets this long to start before the platform asks for the first time.
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            timeoutSeconds: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 320Mi
+            limits:
+              memory: 640Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]

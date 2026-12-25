@@ -1,0 +1,2 @@
+This service sorts parcels.
+Jar: target/parcels-3.1.0.jar

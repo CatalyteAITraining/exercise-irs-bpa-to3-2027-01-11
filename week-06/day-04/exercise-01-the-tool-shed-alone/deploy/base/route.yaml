@@ -1,0 +1,13 @@
+# The address that the outside world uses. TLS ends at the platform's edge.
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: tool-shed
+spec:
+  to:
+    kind: Service
+    name: tool-shed
+  port:
+    targetPort: http
+  tls:
+    termination: edge

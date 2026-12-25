@@ -1,0 +1,5 @@
+FROM registry.access.redhat.com/ubi9/openjdk-21:1.23
+COPY . .
+RUN mvn -B -DskipTests package
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "target/letters-1.2.0.jar"]

@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: parcels
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: parcels
+  template:
+    metadata:
+      labels:
+        app: parcels
+    spec:
+      containers:
+        - name: counter
+          image: parcels
+          envFrom:
+            - configMapRef:
+                name: parcels-settings
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 256Mi

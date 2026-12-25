@@ -1,0 +1,4 @@
+# What a build of the image must not take from this folder.
+target/
+outbox/
+.git/

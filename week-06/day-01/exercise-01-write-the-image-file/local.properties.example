@@ -1,0 +1,7 @@
+# Copy this file to local.properties, which Git ignores. Settings and keys that belong to one machine go there.
+CASEDESK_DB_URL=jdbc:postgresql://localhost:5432/casedesk
+CASEDESK_TEST_DB_URL=jdbc:postgresql://localhost:5432/casedesk_test
+CASEDESK_DB_USER=postgres
+CASEDESK_DB_PASSWORD=
+# The key of the nightly import. Make up your own, of 12 letters and digits or more.
+CASEDESK_IMPORT_KEY=

@@ -1,0 +1,10 @@
+# The programmers' own environment.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: parcels-home
+resources:
+  - ../../base
+images:
+  - name: parcels
+    newName: registry.example.com/post/parcels
+    newTag: "1.8"

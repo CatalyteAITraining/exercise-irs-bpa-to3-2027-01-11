@@ -1,0 +1,11 @@
+target/
+release/
+__pycache__/
+.idea/
+.vscode/
+*.iml
+# Settings of one machine, with its keys. Git must never see this file.
+local.properties
+# What you keep to compare the loans
+before.txt
+after.txt

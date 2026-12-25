@@ -1,0 +1,57 @@
+What a real cluster printed, on 2026-12-24, for a pod of the case desk that failed. Status, events, log, the log of the copy before.
+Real names are replaced: the project is casedesk-dev. Lines with only ... show where something is left out.
+
+
+=== Pod A
+
+$ oc get pods -l app=case-desk
+NAME                        READY   STATUS             RESTARTS   AGE
+case-desk-6f97887c6-497hk   0/1     ImagePullBackOff   0          90s
+
+$ oc describe pod -l app=case-desk
+Name:                 case-desk-6f97887c6-497hk
+...
+Status:               Pending
+...
+Controlled By:  ReplicaSet/case-desk-6f97887c6
+Containers:
+  case-desk:
+...
+    Image:          image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.1
+...
+    Port:           8080/TCP
+...
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  640Mi
+    Requests:
+      cpu:      50m
+      memory:   320Mi
+    Liveness:   http-get http://:8080/actuator/health/liveness delay=60s timeout=3s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:8080/actuator/health/readiness delay=0s timeout=3s period=5s #success=1 #failure=3
+    Environment Variables from:
+      case-desk-settings  ConfigMap  Optional: false
+    Environment:
+      CASEDESK_DB_PASSWORD:  <set to the key 'db-password' in secret 'case-desk-secrets'>  Optional: false
+      CASEDESK_IMPORT_KEY:   <set to the key 'import-key' in secret 'case-desk-secrets'>   Optional: false
+...
+Events:
+  Type     Reason          Age                From               Message
+...
+  Normal   Scheduled       90s                default-scheduler  Successfully assigned casedesk-dev/case-desk-6f97887c6-497hk to node-4
+...
+  Normal   BackOff         19s (x6 over 90s)  kubelet            spec.containers{case-desk}: Back-off pulling image "image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.1"
+  Warning  Failed          19s (x6 over 90s)  kubelet            spec.containers{case-desk}: Error: ImagePullBackOff
+  Normal   Pulling         5s (x4 over 91s)   kubelet            spec.containers{case-desk}: Pulling image "image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.1"
+  Warning  Failed          5s (x4 over 91s)   kubelet            spec.containers{case-desk}: Failed to pull image "image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.1": unable to pull image or OCI artifact: pull image err: initializing source docker://image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.1: reading manifest 2.4.1 in image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk: manifest unknown; artifact err: image reference: get manifest from ref: create image source: reading manifest 2.4.1 in image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk: manifest unknown
+  Warning  Failed          5s (x4 over 91s)   kubelet            spec.containers{case-desk}: Error: ErrImagePull
+
+$ oc logs deployment/case-desk --tail=60
+Error from server (BadRequest): container "case-desk" in pod "case-desk-6f97887c6-497hk" is waiting to start: trying and failing to pull image
+
+$ oc logs deployment/case-desk --previous --tail=60
+Error from server (BadRequest): previous terminated container "case-desk" in pod "case-desk-6f97887c6-497hk" not found

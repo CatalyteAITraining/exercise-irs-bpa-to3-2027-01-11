@@ -1,0 +1,7 @@
+# Printed by OSV-Scanner 2.7.1 on 2026-12-24, for the pom.xml of the case desk alone. The end of the run: exit code 0.
+Starting filesystem walk for root: /
+Scanned pom.xml file and found 12 packages
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 1.047599ms elapsed, 1.047661ms wall time
+Filtered 12 local/unscannable package/s from the scan.
+
+No issues found

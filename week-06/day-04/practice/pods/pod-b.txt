@@ -1,0 +1,74 @@
+What a real cluster printed, on 2026-12-24, for a pod of the case desk that failed. Status, events, log, the log of the copy before.
+Real names are replaced: the project is casedesk-dev. Lines with only ... show where something is left out.
+
+
+=== Pod B
+
+$ oc get pods -l app=case-desk
+NAME                         READY   STATUS             RESTARTS      AGE
+case-desk-64bb7fdf55-bq78z   0/1     CrashLoopBackOff   4 (52s ago)   3m
+
+$ oc describe pod -l app=case-desk
+Name:                 case-desk-64bb7fdf55-bq78z
+...
+Status:               Running
+...
+Controlled By:  ReplicaSet/case-desk-64bb7fdf55
+Containers:
+  case-desk:
+...
+    Image:          image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.0
+...
+    Port:           8080/TCP
+...
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    1
+      Started:      Thu, 24 Dec 2026 18:51:47 -0500
+      Finished:     Thu, 24 Dec 2026 18:51:54 -0500
+    Ready:          False
+    Restart Count:  4
+    Limits:
+      cpu:     1
+      memory:  640Mi
+    Requests:
+      cpu:      50m
+      memory:   320Mi
+    Liveness:   http-get http://:8080/actuator/health/liveness delay=60s timeout=3s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:8080/actuator/health/readiness delay=0s timeout=3s period=5s #success=1 #failure=3
+    Environment Variables from:
+      case-desk-settings  ConfigMap  Optional: false
+    Environment:
+      CASEDESK_DB_PASSWORD:  <set to the key 'db-password' in secret 'case-desk-secrets'>  Optional: false
+      CASEDESK_IMPORT_KEY:   <set to the key 'import-key' in secret 'case-desk-secrets'>   Optional: false
+...
+Events:
+  Type     Reason          Age                  From               Message
+...
+  Normal   Scheduled       3m                   default-scheduler  Successfully assigned casedesk-dev/case-desk-64bb7fdf55-bq78z to node-4
+...
+  Normal   Pulled          60s (x5 over 3m)     kubelet            spec.containers{case-desk}: Container image "image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.0" already present on machine and can be accessed by ...
+  Normal   Created         60s (x5 over 3m)     kubelet            spec.containers{case-desk}: Container created
+  Normal   Started         60s (x5 over 3m)     kubelet            spec.containers{case-desk}: Container started
+  Warning  Unhealthy       54s (x15 over 3m)    kubelet            spec.containers{case-desk}: Readiness probe failed: Get "http://192.0.2.48:8080/actuator/health/readiness": dial tcp 192.0.2.48:8080: connect: connection refused
+  Warning  BackOff         51s (x8 over 2m45s)  kubelet            spec.containers{case-desk}: Back-off restarting failed container case-desk in pod case-desk-64bb7fdf55-bq78z_casedesk-dev(6663b85f-33ed-4018-b7d6-b97ec5e79a4e)
+
+$ oc logs deployment/case-desk --tail=60
+...
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceCon ...
+...
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: 'url' must start ...
+...
+Caused by: java.lang.IllegalArgumentException: 'url' must start with "jdbc"
+...
+
+$ oc logs deployment/case-desk --previous --tail=60
+...
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceCon ...
+...
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: 'url' must start ...
+...
+Caused by: java.lang.IllegalArgumentException: 'url' must start with "jdbc"
+...

@@ -1,0 +1,7 @@
+# Test runs three copies, and each one holds fewer connections to the database.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: case-desk-settings
+data:
+  SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE: "8"

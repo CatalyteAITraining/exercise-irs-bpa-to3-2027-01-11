@@ -1,0 +1,37 @@
+What a real cluster printed, on 2026-12-24. The other files in this folder come from Docker on a workstation.
+The service here is the case desk, not the letter service.
+Real names are replaced: the project is casedesk-dev. Lines with only ... show where something is left out, and a line that ends with ... is cut short.
+
+
+=== The user number that the platform picked
+
+$ oc exec pod/case-desk-64bb7fdf55-mhz9j -- id
+uid=1008750000(1008750000) gid=0(root) groups=0(root),1008750000
+
+$ oc get project <this project> -o yaml | grep sa.scc
+...
+    openshift.io/sa.scc.uid-range: 1008750000/10000
+
+
+=== A Deployment that asks for user 0, root
+
+$ oc apply -k root
+configmap/case-desk-settings unchanged
+service/case-desk unchanged
+deployment.apps/case-desk created
+route.route.openshift.io/case-desk unchanged
+
+$ oc get pods -l app=case-desk
+No resources found in casedesk-dev namespace.
+
+$ oc get deployment case-desk
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+case-desk   0/1     0            0           20s
+
+$ oc describe replicaset -l app=case-desk
+...
+Events:
+...
+Error creating: pods "case-desk-7577d586d8-" is forbidden: unable to validate against any security context constraint: [...
+provider restricted-v2: .containers[0].runAsUser: Invalid value: 0: must be in the ranges: [1008750000, 1008759999]
+...

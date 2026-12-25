@@ -1,0 +1,15 @@
+# Printed by OSV-Scanner 2.7.1 on 2026-12-24, for a folder with one library in it. The end of the run: exit code 1. The path of the folder is cut short.
+Scanning dir target
+Starting filesystem walk for root: /
+Scanned target/commons-io-2.6.jar file and found 1 package
+End status: 1 dirs visited, 2 inodes visited, 1 Extract calls, 541.585µs elapsed, 541.632µs wall time
+
+Total 1 package affected by 2 known vulnerabilities (0 Critical, 1 High, 1 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
+2 vulnerabilities can be fixed.
+
++-------------------------------------+------+-----------+-----------------------+---------+---------------+---------------------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE               | VERSION | FIXED VERSION | SOURCE                    |
++-------------------------------------+------+-----------+-----------------------+---------+---------------+---------------------------+
+| https://osv.dev/GHSA-78wr-2p64-hpwj | 8.7  | Maven     | commons-io:commons-io | 2.6     | 2.14.0        | target/commons-io-2.6.jar |
+| https://osv.dev/GHSA-gwrp-pvrq-jmwv | 4.8  | Maven     | commons-io:commons-io | 2.6     | 2.7           | target/commons-io-2.6.jar |
++-------------------------------------+------+-----------+-----------------------+---------+---------------+---------------------------+

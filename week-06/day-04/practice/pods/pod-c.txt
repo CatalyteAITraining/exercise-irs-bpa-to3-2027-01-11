@@ -1,0 +1,74 @@
+What a real cluster printed, on 2026-12-24, for a pod of the case desk that failed. Status, events, log, the log of the copy before.
+Real names are replaced: the project is casedesk-dev. Lines with only ... show where something is left out.
+
+
+=== Pod C
+
+$ oc get pods -l app=case-desk
+NAME                         READY   STATUS             RESTARTS      AGE
+case-desk-556b7dd886-4pt58   0/1     CrashLoopBackOff   4 (64s ago)   3m
+
+$ oc describe pod -l app=case-desk
+Name:                 case-desk-556b7dd886-4pt58
+...
+Status:               Running
+...
+Controlled By:  ReplicaSet/case-desk-556b7dd886
+Containers:
+  case-desk:
+...
+    Image:          image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.0
+...
+    Port:           8080/TCP
+...
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Thu, 24 Dec 2026 18:54:37 -0500
+      Finished:     Thu, 24 Dec 2026 18:54:45 -0500
+    Ready:          False
+    Restart Count:  4
+    Limits:
+      cpu:     1
+      memory:  128Mi
+    Requests:
+      cpu:      100m
+      memory:   128Mi
+    Liveness:   http-get http://:8080/actuator/health/liveness delay=60s timeout=3s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:8080/actuator/health/readiness delay=0s timeout=3s period=5s #success=1 #failure=3
+    Environment Variables from:
+      case-desk-settings  ConfigMap  Optional: false
+    Environment:
+      CASEDESK_DB_PASSWORD:  <set to the key 'db-password' in secret 'case-desk-secrets'>  Optional: false
+      CASEDESK_IMPORT_KEY:   <set to the key 'import-key' in secret 'case-desk-secrets'>   Optional: false
+...
+Events:
+  Type     Reason          Age                  From               Message
+...
+  Normal   Scheduled       3m                   default-scheduler  Successfully assigned casedesk-dev/case-desk-556b7dd886-4pt58 to node-4
+...
+  Normal   Pulled          73s (x5 over 3m1s)   kubelet            spec.containers{case-desk}: Container image "image-registry.openshift-image-registry.svc:5000/casedesk-dev/case-desk:2.4.0" already present on machine and can be accessed by ...
+  Normal   Created         73s (x5 over 3m1s)   kubelet            spec.containers{case-desk}: Container created
+  Normal   Started         73s (x5 over 3m1s)   kubelet            spec.containers{case-desk}: Container started
+  Warning  Unhealthy       66s (x15 over 3m)    kubelet            spec.containers{case-desk}: Readiness probe failed: Get "http://192.0.2.49:8080/actuator/health/readiness": dial tcp 192.0.2.49:8080: connect: connection refused
+  Warning  BackOff         61s (x8 over 2m46s)  kubelet            spec.containers{case-desk}: Back-off restarting failed container case-desk in pod case-desk-556b7dd886-4pt58_casedesk-dev(9be4d745-027a-46b2-9518-fcfa27e9de07)
+
+$ oc logs deployment/case-desk --tail=60
+...
+2026-12-24T23:54:42.655Z  INFO 1 --- [case-desk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-24T23:54:42.773Z  INFO 1 --- [case-desk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 102 ms. Found 2 JPA repository interfaces.
+2026-12-24T23:54:44.908Z  INFO 1 --- [case-desk] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-24T23:54:44.951Z  INFO 1 --- [case-desk] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-24T23:54:44.952Z  INFO 1 --- [case-desk] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-24T23:54:45.145Z  INFO 1 --- [case-desk] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 4787 ms
+
+$ oc logs deployment/case-desk --previous --tail=60
+...
+2026-12-24T23:54:42.655Z  INFO 1 --- [case-desk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-24T23:54:42.773Z  INFO 1 --- [case-desk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 102 ms. Found 2 JPA repository interfaces.
+2026-12-24T23:54:44.908Z  INFO 1 --- [case-desk] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-24T23:54:44.951Z  INFO 1 --- [case-desk] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-24T23:54:44.952Z  INFO 1 --- [case-desk] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-24T23:54:45.145Z  INFO 1 --- [case-desk] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 4787 ms

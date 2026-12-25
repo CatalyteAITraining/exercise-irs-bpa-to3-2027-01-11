@@ -1,0 +1,5 @@
+# Copy this file to local.properties, which Git ignores. Settings that belong to one machine go there.
+TOOLSHED_DB_URL=jdbc:postgresql://localhost:5432/toolshed
+TOOLSHED_TEST_DB_URL=jdbc:postgresql://localhost:5432/toolshed_test
+TOOLSHED_DB_USER=postgres
+TOOLSHED_DB_PASSWORD=

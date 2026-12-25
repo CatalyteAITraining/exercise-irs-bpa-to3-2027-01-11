@@ -1,0 +1,43 @@
+# The parcel counter, for the platform: three objects in one file, with --- between them.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: parcels
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: parcels
+  template:
+    metadata:
+      labels:
+        app: parcels
+    spec:
+      containers:
+        - name: parcels
+          image: registry.example.com/post/parcels:1.7
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: parcels
+spec:
+  selector:
+    app: parcel
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: parcels
+spec:
+  to:
+    kind: Service
+    name: parcels
+  port:
+    targetPort: http

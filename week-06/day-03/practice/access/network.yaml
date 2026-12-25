@@ -1,0 +1,17 @@
+# Only the service's own pods may call the database.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: case-desk-db-only-from-the-service
+spec:
+  podSelector:
+    matchLabels:
+      app: case-desk-db
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: case-desk
+      ports:
+        - port: 5432

@@ -1,0 +1,86 @@
+What a real cluster printed, on 2026-12-24, about a copy of the tool shed that does not work.
+Real names are replaced: the project is toolshed-dev. Lines with only ... show where something is left out.
+
+
+=== Status
+
+$ oc get pods -l app=tool-shed
+NAME                         READY   STATUS    RESTARTS      AGE
+tool-shed-6b5c8d8b45-pqmgk   0/1     Running   2 (60s ago)   4m1s
+
+
+=== The pod and its events
+
+$ oc describe pod -l app=tool-shed
+Name:                 tool-shed-6b5c8d8b45-pqmgk
+...
+Status:               Running
+...
+Controlled By:  ReplicaSet/tool-shed-6b5c8d8b45
+Containers:
+  tool-shed:
+...
+    Image:          image-registry.openshift-image-registry.svc:5000/toolshed-dev/tool-shed:1.0.0
+...
+    Port:           8080/TCP
+...
+    State:          Running
+      Started:      Thu, 24 Dec 2026 19:14:16 -0500
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    143
+      Started:      Thu, 24 Dec 2026 19:12:46 -0500
+      Finished:     Thu, 24 Dec 2026 19:14:16 -0500
+    Ready:          False
+    Restart Count:  2
+    Limits:
+      cpu:     1
+      memory:  640Mi
+    Requests:
+      cpu:      100m
+      memory:   320Mi
+    Liveness:   http-get http://:8080/actuator/health/liveness delay=60s timeout=3s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:8080/actuator/health/readiness delay=0s timeout=3s period=5s #success=1 #failure=3
+    Environment Variables from:
+      tool-shed-settings  ConfigMap  Optional: false
+    Environment:
+      TOOLSHED_DB_PASSWORD:  <set to the key 'db-password' in secret 'tool-shed-secrets'>  Optional: false
+...
+Events:
+  Type     Reason          Age                    From               Message
+...
+  Normal   Scheduled       4m                     default-scheduler  Successfully assigned toolshed-dev/tool-shed-6b5c8d8b45-pqmgk to node-4
+...
+  Warning  Unhealthy       2m31s (x3 over 2m51s)  kubelet            spec.containers{tool-shed}: Liveness probe failed: Get "http://192.0.2.52:8080/actuator/health/liveness": dial tcp 192.0.2.52:8080: connect: connection refused
+  Warning  Unhealthy       2m30s (x22 over 4m)    kubelet            spec.containers{tool-shed}: Readiness probe failed: Get "http://192.0.2.52:8080/actuator/health/readiness": dial tcp 192.0.2.52:8080: connect: connection refused
+  Normal   Killing         61s (x2 over 2m31s)    kubelet            spec.containers{tool-shed}: Container tool-shed failed liveness probe, will be restarted
+  Normal   Pulled          60s (x3 over 4m)       kubelet            spec.containers{tool-shed}: Container image "image-registry.openshift-image-registry.svc:5000/toolshed-dev/tool-shed:1.0.0" already present on machine and can be accessed ...
+  Normal   Created         60s (x3 over 4m)       kubelet            spec.containers{tool-shed}: Container created
+  Normal   Started         60s (x3 over 4m)       kubelet            spec.containers{tool-shed}: Container started
+
+
+=== The log
+
+$ oc logs deployment/tool-shed --tail=60
+...
+2026-12-25T00:14:23.282Z  INFO 1 --- [tool-shed] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6b3f4bd8
+2026-12-25T00:14:23.284Z  INFO 1 --- [tool-shed] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-25T00:14:23.443Z  INFO 1 --- [tool-shed] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://tool-shed-db:5432/toolshed (PostgreSQL 15.19)
+2026-12-25T00:14:23.568Z  INFO 1 --- [tool-shed] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.027s)
+2026-12-25T00:14:23.637Z  INFO 1 --- [tool-shed] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 2
+2026-12-25T00:14:23.641Z  INFO 1 --- [tool-shed] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-12-25T00:14:25.372Z  INFO 1 --- [tool-shed] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-25T00:14:25.560Z  INFO 1 --- [tool-shed] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8090 (http) with context path '/'
+2026-12-25T00:14:25.587Z  INFO 1 --- [tool-shed] [           main] toolshed.ToolShedApplication             : Started ToolShedApplication in 8.309 seconds (process running for 9.298)
+
+
+=== The log of the copy before
+
+$ oc logs deployment/tool-shed --previous --tail=60
+...
+2026-12-25T00:12:55.740Z  INFO 1 --- [tool-shed] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8090 (http) with context path '/'
+2026-12-25T00:12:55.773Z  INFO 1 --- [tool-shed] [           main] toolshed.ToolShedApplication             : Started ToolShedApplication in 8.498 seconds (process running for 9.502)
+2026-12-25T00:14:15.994Z  INFO 1 --- [tool-shed] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-25T00:14:15.996Z  INFO 1 --- [tool-shed] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-25T00:14:16.000Z  INFO 1 --- [tool-shed] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-25T00:14:16.003Z  INFO 1 --- [tool-shed] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

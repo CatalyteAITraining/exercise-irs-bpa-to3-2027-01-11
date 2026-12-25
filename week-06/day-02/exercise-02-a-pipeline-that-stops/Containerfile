@@ -1,0 +1,14 @@
+# Stage 1 builds the jar. Its image has Maven and the Java compiler. Only this stage works as root, and it is thrown away.
+FROM registry.access.redhat.com/ubi9/openjdk-21:1.23 AS build
+USER root
+WORKDIR /build
+COPY pom.xml .
+COPY src src
+RUN mvn -B -DskipTests package
+
+# Stage 2 is the image that runs. It has Java, and nothing to build with.
+FROM registry.access.redhat.com/ubi9/openjdk-21-runtime:1.23
+COPY --from=build /build/target/case-desk-2.4.0.jar /deployments/case-desk.jar
+USER 185
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "/deployments/case-desk.jar"]

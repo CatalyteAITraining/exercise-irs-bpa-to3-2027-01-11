@@ -1,0 +1,74 @@
+# Printed by Docker's builder on 2026-12-24, on a workstation. The lines about downloads are left out.
+Step 1/11 : FROM registry.access.redhat.com/ubi9/openjdk-21:1.23 AS build
+ ---> 668700248b0a
+Step 2/11 : USER root
+ ---> Running in ce2a3c0fda80
+ ---> Removed intermediate container ce2a3c0fda80
+ ---> 0be3bfecbce7
+Step 3/11 : WORKDIR /build
+ ---> Running in d14a92c1f39c
+ ---> Removed intermediate container d14a92c1f39c
+ ---> 508592d949e2
+Step 4/11 : COPY pom.xml .
+ ---> 5921aaf28c88
+Step 5/11 : COPY src src
+ ---> ffb73e47eea7
+Step 6/11 : RUN mvn -B -DskipTests package
+ ---> Running in fe4a5e72b2e7
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< casedesk:case-desk >-------------------------
+[INFO] Building case-desk 2.4.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ case-desk ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ case-desk ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 30 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ case-desk ---
+[INFO] skip non existing resourceDirectory /build/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ case-desk ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ case-desk ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ case-desk ---
+[INFO] Building jar: /build/target/case-desk-2.4.0.jar
+[INFO] 
+[INFO] --- spring-boot:4.2.1:repackage (repackage) @ case-desk ---
+[INFO] Replacing main artifact /build/target/case-desk-2.4.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /build/target/case-desk-2.4.0.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  17.929 s
+[INFO] Finished at: 2026-12-24T20:52:58Z
+[INFO] ------------------------------------------------------------------------
+ ---> Removed intermediate container fe4a5e72b2e7
+ ---> 0b829809a36a
+Step 7/11 : FROM registry.access.redhat.com/ubi9/openjdk-21-runtime:1.23
+ ---> 14e5af876865
+Step 8/11 : COPY --from=build /build/target/case-desk-2.4.0.jar /deployments/case-desk.jar
+ ---> 5323274e52b2
+Step 9/11 : USER 185
+ ---> Running in c86c9e763c23
+ ---> Removed intermediate container c86c9e763c23
+ ---> 9888c27c0f70
+Step 10/11 : EXPOSE 8080
+ ---> Running in d2054cb5ce50
+ ---> Removed intermediate container d2054cb5ce50
+ ---> 17f2237cf990
+Step 11/11 : ENTRYPOINT ["java", "-jar", "/deployments/case-desk.jar"]
+ ---> Running in 5b367a059403
+ ---> Removed intermediate container 5b367a059403
+ ---> 7dec9b372a8a
+Successfully built 7dec9b372a8a
+Successfully tagged case-desk:latest
