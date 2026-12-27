@@ -179,7 +179,7 @@ setBalance('');
 setDone('The case is open.');
 ```
 
-Save the file, reload the page, and type the issue again. Press `Open case`. You should see the message, and your words are still there. Start the service again with `./mvnw spring-boot:run`, and press the button once more. You should see `The case is open.`
+Save the file, reload the page, and type both again. Press `Open case`. You should see the message, and what you typed is still there. Start the service again with `./mvnw spring-boot:run`, and press the button once more. You should see `The case is open.`
 
 ## An empty field is not zero
 
