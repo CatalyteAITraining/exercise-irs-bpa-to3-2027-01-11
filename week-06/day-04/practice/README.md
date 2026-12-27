@@ -14,6 +14,13 @@ In pod A, the image's name begins with `image-registry.openshift-image-registry.
 
 All four come from a real cluster that we tried. A few events with `connection refused` in the first seconds of a start are normal: the program doesn't listen yet. If they stop and another line comes, look at that one.
 
+Four words in these files:
+
+- `--tail=60` prints only the last 60 lines of a log.
+- `deployment/case-desk` in place of a pod's name lets `oc` pick the pod.
+- `Status:` in `oc describe pod` is a coarser word than the column `STATUS`. Read the column, and `State:`.
+- `kubelet` is the platform's program on each machine that starts the containers and asks the checks.
+
 ## Make a crash at the start
 
 First build the case desk's jar. It takes about a minute the first time:
@@ -80,6 +87,8 @@ You should see `137`: that is 128 and 9. The word `Killed` may stand above it. L
 If `database "casedesk" does not exist`: open a new terminal, type `source ../../week-02/connect.sh`, then `createdb casedesk`, and close that terminal.
 
 ## Copy a folder, with the names that begin with a dot
+
+This one is for you to try alone, if you want to: part A of the exercise gives you the same two commands.
 
 In VS Code's terminal, go to the folder `practice/move`. It has a folder `from-parcels` and a folder `letters`. If you are still in `practice/desk`:
 

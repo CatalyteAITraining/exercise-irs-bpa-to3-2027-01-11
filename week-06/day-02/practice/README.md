@@ -144,7 +144,7 @@ You start again after the break and an exercise. Open the folder `week-06/day-02
 
 ```sh
 cd practice/pipeline
-sh ci/check-lists.sh
+./ci/check-lists.sh
 echo $?
 ```
 
@@ -153,7 +153,7 @@ You should see `Every parcel has a weight.` and `0`. `$?` is the code that the l
 Then type this:
 
 ```sh
-sh ci/check-lists.sh || true
+./ci/check-lists.sh || true
 echo $?
 ```
 
@@ -233,7 +233,7 @@ Make a key that opens nothing. The command makes it up now, and writes it into a
 ```sh
 python3 -c "import secrets; print('van.token=ghp_' + secrets.token_hex(18))" > lists/van.properties
 ./pipeline
-sh ci/scan-secrets.sh
+./ci/scan-secrets.sh
 echo $?
 ```
 
@@ -243,7 +243,7 @@ Now a password that a person made up:
 
 ```sh
 echo 'password: parcels2027' > lists/van.properties
-sh ci/scan-secrets.sh
+./ci/scan-secrets.sh
 echo $?
 ```
 

@@ -17,7 +17,7 @@ For questions 6 and 7, `network.yaml` is the only policy.
 | 6 | from a pod with the label `app: case-desk` | | |
 | 7 | from a pod with the label `app: stranger` | | |
 
-Now the real cluster. Open `access/on-a-cluster.txt`, part 3. (In part 2, nothing listens on port 5433, and the same test says `not reached`. So it can say no.)
+Now the real cluster. Open `access/on-a-cluster.txt`, part 3. (In part 2, nothing listens on port 5433, and the same test says `not reached`. So it can say no.) Read only the lines that say `reached` or `not reached`, and the line that begins `allow-same-namespace`.
 
 | # | The call, after our policy was applied | Did it get through? | The policy, and the line, that decides |
 |---|---|---|---|
