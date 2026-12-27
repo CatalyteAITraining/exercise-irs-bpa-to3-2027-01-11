@@ -290,7 +290,7 @@ public class Check {
         if (!second.equals("8")) {
             return "line " + second + " of the list is not where the status code is written. Which layer knows HTTP?";
         }
-        return words(because) < 5 ? "write a sentence after Because: that says what this layer knows." : null;
+        return words(because) < 5 ? "write a sentence of five words or more after Because: that says what this layer knows." : null;
     }
 
     static String number(String text) {
@@ -327,7 +327,7 @@ public class Check {
             if (!place.equals(things[i][1])) {
                 return "\"" + things[i][0] + ":\" is not kept in " + place + ". " + hints[i];
             }
-            if (parts.length < 2 || words(parts[1]) < 3) {
+            if (parts.length < 2 || words(parts[1]) < 1) {
                 return "\"" + things[i][0] + ":\" has a place and no reason. Write because, then why.";
             }
         }
@@ -344,7 +344,7 @@ public class Check {
                 return "the label \"" + label + ":\" is gone. Put it back.";
             }
             if (words(value) < 5) {
-                return "write one sentence after " + label + ":.";
+                return "write one sentence of five words or more after " + label + ":.";
             }
             if (!value.toLowerCase(Locale.ROOT).contains("payment")) {
                 return "the sentence after " + label + ": does not use the word \"payment\". Say it about this desk.";

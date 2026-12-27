@@ -14,7 +14,7 @@ await run(async () => {
   }
   // The row of break 1 is for whoever finishes early, so it may stay empty.
   const rows = tableRows(readFileSync(join(HERE, 'what-noticed.md'), 'utf8')).slice(0, 5).filter((row) => !row[0].startsWith('1.'));
-  const full = rows.filter((row) => wordsIn(row[1]) > 0 && wordsIn(row[2]) >= 3);
+  const full = rows.filter((row) => wordsIn(row[1]) > 0 && wordsIn(row[2]) > 0);
   await look(`what-noticed.md has ${full.length} full rows of 4 (breaks 3, 2, 4, and 4 again): what you expected, and what happened, in a few words.`, () => expect(full.length).toBe(4));
 
   if (!mended) return;

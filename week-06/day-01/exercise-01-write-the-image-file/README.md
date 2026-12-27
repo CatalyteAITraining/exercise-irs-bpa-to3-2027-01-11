@@ -43,6 +43,8 @@ It looks for these rules in your `Containerfile`:
 - Both stages start from Red Hat's two images, named above.
 - The image that runs takes the jar from the first stage, and nothing from your folder.
 - Its user is a number, and not 0.
+- `EXPOSE` names the port 8080.
+- `pom.xml` and `src` are in the folder where Maven runs, and each name after `COPY` is in your folder.
 - The build skips the tests, because a build has no database.
 - The build can write in the folder where it works.
 
