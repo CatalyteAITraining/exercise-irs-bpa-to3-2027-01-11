@@ -18,7 +18,8 @@ Each part starts from an empty database: `dropdb casework`, then `createdb casew
 | Your first table | `taxpayer.sql` |
 | Rules on a table | `notice.sql`, then `row-1.sql` to `row-5.sql`: one is accepted, and four are refused on purpose |
 | A child and its parent | `returns.sql`, then `delete-taxpayer.sql`: refused on purpose |
-| Many-to-many and one-to-one | `returns.sql`, `relationships.sql`, then `second-extension.sql`: refused on purpose |
+| Many-to-many | `returns.sql`, then `relationships.sql` |
+| One-to-one | `returns.sql`, then the table you type yourself: see "A table for one-to-one" below |
 
 ### Your own rule
 
@@ -38,6 +39,34 @@ psql -d casework -v ON_ERROR_STOP=1 -f row-1.sql
 ```
 
 You should see `CREATE TABLE`, `INSERT 0 1`, then an `ERROR`, on purpose. Which rule does it name?
+
+### A table for one-to-one
+
+A return may have at most one extension of its filing date. In the folder `tables`, make a new file named `my-extension.sql`, and type:
+
+```sql
+CREATE TABLE filing_extension (
+  return_id integer NOT NULL,
+  new_date  date NOT NULL,
+  CONSTRAINT filing_extension_once_per_return
+    PRIMARY KEY (return_id),
+  CONSTRAINT filing_extension_is_of_a_return
+    FOREIGN KEY (return_id)
+    REFERENCES tax_return (return_id)
+);
+```
+
+Save it. Then run these in `practice/tables`. Leave `relationships.sql` out, because it makes the same table:
+
+```sh
+dropdb casework
+createdb casework
+psql -d casework -v ON_ERROR_STOP=1 -f returns.sql
+psql -d casework -v ON_ERROR_STOP=1 -f my-extension.sql
+psql -d casework -v ON_ERROR_STOP=1 -f second-extension.sql
+```
+
+The last two should print `CREATE TABLE`, then `INSERT 0 1`. Now run the last line once more. What do you expect? You should see an `ERROR`, on purpose. Which rule does it name?
 
 ### Any file
 

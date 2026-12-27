@@ -160,6 +160,7 @@ You should see a line with `Done:` at its start. If not, each line names its ste
 - **The error says `connection to server` and `failed`**: run `source ../../connect.sh` in this terminal. If it stays, tell your trainer.
 - **`setup.sql: No such file or directory`**: the terminal is in another folder. Open this folder and a new terminal.
 - **`dropdb` says the database is being accessed by other users**: a `psql` is open in another terminal. Type `\q` there.
+- **You do not know how to start the ranking**: open `../practice/last-filed.sql`. It has the same two steps, on another table: the named step gives the places, and the query after it keeps place 1.
 - **`column "place" does not exist`**: the filter is in the same `SELECT` that works it out.
 - **You see no `Seq Scan` on a large table in `before.txt`**: an index is there already. Run the first three commands of step 4 again, then make `before.txt`.
 - **You want to start again**: run `cd ../../..`, then `python3 reset.py week-02/day-04/exercise-01-rank-with-ties-then-a-slow-report`.

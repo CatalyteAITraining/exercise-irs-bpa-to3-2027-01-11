@@ -5,8 +5,11 @@ One practice folder for the "Your turn" slides, then two exercises. Nothing in [
 To get these files, open a terminal in the course folder. Type:
 
 ```sh
+git switch main
 git pull --no-rebase --no-edit
 ```
+
+The first line matters if you worked on a branch last week. Nothing on the branch is lost.
 
 You should see `week-02/day-01` in the list of files, or `Already up to date.` If Git prints anything else, see "Get today's files" in the course folder's [README](../../README.md).
 
