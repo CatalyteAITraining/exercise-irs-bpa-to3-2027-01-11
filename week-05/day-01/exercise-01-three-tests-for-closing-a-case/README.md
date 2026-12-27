@@ -160,7 +160,7 @@ git restore screen/src/CaseRow.tsx
 
 Why: the check breaks the code in all three ways, and each of your tests must notice its own.
 
-In the exercise folder, with the sign-in server running:
+In the exercise folder, with the sign-in server running. If containers do not run on your workstation, and this is a new terminal, type `source ../../../week-03/day-04/ordinary-database.sh` first:
 
 ```sh
 node check.mjs
