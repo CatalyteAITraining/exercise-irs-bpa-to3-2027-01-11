@@ -164,7 +164,7 @@ You should see a line that starts `Done:` in less than a minute. After `Not yet:
 
 - **The sign-in page shows an error in place of two fields**: `client_id` or `redirect_uri` is not a value that the server knows. The last `/` counts.
 - **You click Sign in, and nothing happens**: the sign-in server does not run. Look in its terminal, and then in the browser's **Console**.
-- **You are signed in, and every call gets 401**: look at the request's header in **Network**. No such header: `send` does not add it. `Bearer` with nothing after it: `CaseDesk.tsx` still hands over the empty text. `Bearer undefined`: the token got lost on its way through the props. If the token is there, the sign-in server was started again since. Close the tab, open the address in a new one, and sign in again.
+- **You are signed in, and every call gets 401**: look at the request's header in **Network**. No such header: `send` does not add it. `Bearer ${token}` as it stands: you typed ordinary quotes, and it needs backquotes. `Bearer` with nothing after it: `CaseDesk.tsx` still hands over the empty text. `Bearer undefined`: the token got lost on its way through the props. If the token is there, the sign-in server was started again since. Close the tab, open the address in a new one, and sign in again.
 - **`Port 8080 was already in use`**, or `Port 5173 is already in use`: a program from the practice or the morning still runs. Stop it there.
 - **`Migration checksum mismatch`**: do `dropdb` and `createdb` from step 1 again.
 - **The browser test fails in `sign-in.ts`**: it looks for the words `Signed in as robin`. Compare them with your page.
