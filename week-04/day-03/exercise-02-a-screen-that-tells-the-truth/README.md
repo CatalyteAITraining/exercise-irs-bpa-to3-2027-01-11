@@ -14,6 +14,12 @@ node check.mjs
 
 You should see `Not yet: 7 left.` in less than a minute, or `6 left` if you typed the service's limit with your trainer. That line may stay.
 
+If containers do not run on your workstation, first type this in the same terminal, and again in each new terminal in which you run the check:
+
+```sh
+source ../../../week-03/day-04/ordinary-database.sh
+```
+
 **What you have:**
 
 - `screen/`: this morning's screen, repaired. You change `src/App.tsx` and `src/CaseForm.tsx`. Look for `Yours:` in both. The rest of their code is supplied.
@@ -64,7 +70,7 @@ Why: *there are none* and *we don't know* are two different answers.
 File: `screen/src/App.tsx`. The state starts with `loading`, and nothing changes it. If you need a model, look at the counter you wrote with your trainer, in `../practice/screen/src/OpenCases.tsx`.
 
 1. In `load`, set the state in three places: at the start, when the cases have come, and in the `catch`.
-2. The first call can be stopped by React. That isn't a failure. So in the `catch`, ask `signal?.aborted` first.
+2. The first call can be stopped by React. That isn't a failure. So in the `catch`, ask `signal?.aborted` first. For a real failure, write `console.error(error);` too, so that your own mistakes show in the console.
 3. Give the two other states their place, below the line with `role="status"`:
    - for failed, a box with `role="alert"`: the sentence `The cases could not be loaded.` and a button `Try again` that calls `load`.
    - for ready, the table. It may not show in the other two.

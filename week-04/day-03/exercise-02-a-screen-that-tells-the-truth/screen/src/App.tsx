@@ -12,7 +12,7 @@ export default function App() {
   async function load(signal?: AbortSignal) {
     try {
       setCases(await listCases(signal));
-    } catch {
+    } catch (error) {
       // Yours: today a failure is lost here, and nobody hears of it.
     }
   }

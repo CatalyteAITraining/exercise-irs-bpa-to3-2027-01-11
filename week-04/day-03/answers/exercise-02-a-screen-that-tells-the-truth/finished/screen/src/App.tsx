@@ -14,9 +14,12 @@ export default function App() {
     try {
       setCases(await listCases(signal));
       setState('ready');
-    } catch {
+    } catch (error) {
       // A call that we stopped ourselves is not a failure.
-      if (!signal?.aborted) setState('failed');
+      if (!signal?.aborted) {
+        console.error(error);
+        setState('failed');
+      }
     }
   }
 

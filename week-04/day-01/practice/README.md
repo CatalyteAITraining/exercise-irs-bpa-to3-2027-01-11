@@ -178,13 +178,14 @@ You should see `true`, then `false`, and a line in red for the 404. `fetch` thre
     for (const note of await response.json()) {
       list.append(rowFor(note));
     }
-  } catch {
+  } catch (error) {
+    console.error(error);
     message.textContent =
       'The notes could not be loaded.';
   }
 ```
 
-You should see two notes in the list.
+You should see two notes in the list. If the page says that the notes could not be loaded, look in the Console: `console.error(error)` prints what went wrong there, in red. A name that you mistyped shows up in the same way.
 
 ## Send a note
 

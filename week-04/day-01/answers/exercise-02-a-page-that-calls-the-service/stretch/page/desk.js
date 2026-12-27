@@ -26,7 +26,8 @@ async function loadCases() {
     for (const deskCase of await response.json()) {
       list.append(rowFor(deskCase));
     }
-  } catch {
+  } catch (error) {
+    console.error(error);
     message.textContent = 'The cases could not be loaded.';
   }
 }
@@ -56,7 +57,8 @@ async function openCase(event) {
     if (!response.ok) throw new Error(`The service answered ${response.status}`);
     list.prepend(rowFor(await response.json()));
     form.reset();
-  } catch {
+  } catch (error) {
+    console.error(error);
     message.textContent = 'The case was not opened.';
   } finally {
     // Also after a return and after a failure, or the worker could never press it again.
