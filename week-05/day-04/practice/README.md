@@ -166,6 +166,42 @@ Run the tests. You should see 7 failures again, and yet you are further. Look un
 
 Move `3000-COUPONS` if there is time. Then all 12 pass.
 
+### Compare when you have run it
+
+`2000-DUE`:
+
+```java
+/** 2000-DUE */
+private BigDecimal due(BigDecimal fee, BigDecimal deposit) {
+    BigDecimal due = fee.subtract(deposit);
+    if (due.signum() <= 0) {
+        due = ZERO;
+    }
+    return due;
+}
+```
+
+`3000-COUPONS`, with a fourth constant at the top of the class. The last lines of `feeFor` change too:
+
+```java
+private static final BigDecimal COUPON = new BigDecimal("5.00");
+
+public CopyFee feeFor(int pages, BigDecimal deposit) {
+    BigDecimal fee = fee(pages);
+    BigDecimal due = due(fee, deposit);
+    return new CopyFee(fee, due, coupons(due));
+}
+
+/** 3000-COUPONS */
+private int coupons(BigDecimal due) {
+    int coupons = due.divide(COUPON, 0, RoundingMode.DOWN).intValue();
+    if (due.remainder(COUPON).signum() > 0) {
+        coupons = coupons + 1;
+    }
+    return coupons;
+}
+```
+
 # If a line fails
 
 - **`The rule is not written yet` in the last steps of the morning**: the colleague's Java is not in place. Type the `cp` line again, in the folder `practice/morning`.

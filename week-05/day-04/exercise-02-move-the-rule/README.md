@@ -29,6 +29,7 @@ You should see `Tests run: 32, Failures: 0, Errors: 32` and `The rule is not wri
 - The file test compares in the order of the paragraphs, and it stops at the first difference. So its line number tells you where you are: 34 is the status, 35 the months, 36 the charge, 37 the payment, 38 the last payment. In your own tests, the numbers may be others.
 - `BigDecimal.valueOf(n)` makes a `BigDecimal` out of a whole number, such as the months. `divide` and `multiply` take only a `BigDecimal`.
 - `a.subtract(b)` takes one amount from another, and `a.multiply(b)` multiplies them.
+- The assistant's Java has three things that you have not typed: `Math.min(a, b)` gives the smaller number. `a.divideAndRemainder(b)` gives an array: `[0]` is how many times `b` goes in, and `[1]` is what is left. `1L` is the number 1 as a `long`. And `a ? b : c` is from week 4's screens: if `a`, then `b`, or else `c`.
 - A comment in the routine is not the routine. The code decides.
 
 **Done when:** `node check.mjs` prints a line that starts `Done:`.
