@@ -132,6 +132,7 @@ You should see no type error, and then a line that starts `Done:`. After `Not ye
 - **You press Open case, and nothing happens.** Look in the console. `The service answered 404` means that the desk has no such return: use one of `R-1001` to `R-1006`. `The service answered 409` means that this return already has a case with this issue: type another issue. `The service answered 400` means that an input is empty, or that the balance is not a plain number: write `1200.50`, without a comma.
 - **The check says that the page asks the service again and again**: your effect has no `[]`. The page can look right all the same. Add it, and load the page again.
 - **`Type 'string' is not assignable to type 'number'`**: the balance is still text. Which function makes a number of it?
+- **A long message at `onSubmit={save}` that names `SubmitEvent`, and says `is missing the following properties`**: the import is missing. Add `type SubmitEvent` to the import from `'react'`. The browser has another type with the same name, and without the import TypeScript takes that one.
 - **The new case shows only after you load the page again**: `addCase` changed the old list. Make a new one with the three dots.
 - **`Port 5173 is already in use`**, or 8080: a program still runs in another terminal. Stop it there with **Ctrl+C**.
 - **You pressed a Run button (▶), and it did not work.** The button can run the check from another folder. In this folder's terminal, type `node check.mjs`.

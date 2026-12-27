@@ -47,6 +47,8 @@ export interface Worker {
 }
 ```
 
+The browser has a type of its own with the name `Worker`. So if you forget an import of yours, TypeScript takes the browser's type, and says `'workerNo' does not exist in type 'Worker'` or `Property 'name' does not exist on type 'Worker'`. Then add the `import type` line.
+
 In `workers.ts`, say that the list holds workers. Add the import at the top, and `: Worker[]` before the `=`:
 
 ```ts
