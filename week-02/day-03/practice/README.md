@@ -21,4 +21,4 @@ You should see `The case desk is ready: 7 tables, 8 cases.`
 | `setup.sql` | Runs both |
 | `sheets.sql` | Two plain tables with no rules, `return_sheet` and `payment_sheet`, for the slides on loading. Run it after `setup.sql` |
 
-To type queries, open `psql -d casework`. End each query with a semicolon, and leave with `\q`. A demo changes rows. To get the first rows back, leave `psql` with `\q`, then run the last three commands above again.
+To type queries, open `psql -d casework`. End each query with a semicolon, and leave with `\q`. The slides change rows, too. To get the first rows back, leave `psql` with `\q`, then run the last three commands above again.

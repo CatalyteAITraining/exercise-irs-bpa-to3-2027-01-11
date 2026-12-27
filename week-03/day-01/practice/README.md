@@ -80,4 +80,4 @@ curl -i http://localhost:8080/api/offices/W99
 
 ## If a file or folder here is missing
 
-In the course folder, run `git pull --no-rebase --no-edit`. If it is still missing, run `git restore week-03/day-01/practice`. That also puts back the supplied text of every file you changed in `practice`.
+In the course folder, run `git switch main`, then `git pull --no-rebase --no-edit`. On Friday's branch, the pull says `There is no tracking information`. If it is still missing, run `git restore week-03/day-01/practice`. That also puts back the supplied text of every file you changed in `practice`.

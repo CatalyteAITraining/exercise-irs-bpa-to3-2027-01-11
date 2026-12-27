@@ -167,18 +167,46 @@ Reload. You should see `(canceled)` beside one of the two calls, and the number 
 
 ## Keep what was typed
 
-Stop the service with **Ctrl+C**, in the second terminal. On the page, type `missing signature` under `Issue`, and press `Open case`.
+Stop the service with **Ctrl+C**, in the second terminal. On the page, type `missing signature` under `Issue` and `45.00` under `Balance`, and press `Open case`.
 
-You should see `What you typed is still here.` Look at the input. It is empty, so the message isn't true.
+You should see `What you typed is still here.` Look at `Issue`. It is empty, so the message isn't true.
 
 In `QuickCase.tsx`, take the line `setIssue('');` away from its place above `try`. Put it below the `await`, where only a good answer arrives:
 
 ```tsx
 setIssue('');
+setBalance('');
 setDone('The case is open.');
 ```
 
-Save the file, reload the page, and type the issue again. Press `Open case`. You should see the message, and your words are still there. Start the service again with `./mvnw spring-boot:run`, and press the button once more. You should see `The case is open.`
+Save the file, reload the page, and type both again. Press `Open case`. You should see the message, and what you typed is still there. Start the service again with `./mvnw spring-boot:run`, and press the button once more. You should see `The case is open.`
+
+## An empty field is not zero
+
+The page and the service still run. Type `wrong year` under `Issue`, leave `Balance` empty, and press `Open case`. You should see `The case is open.` Nobody typed a balance, and the desk has a case for 0: `Number('')` is 0.
+
+In `QuickCase.tsx`, type these lines above `try`:
+
+```tsx
+if (!isAmount(balance)) {
+  setFailure('Type the balance as a number, such as 1250.50.');
+  return;
+}
+```
+
+`!` means not, and `return` stops the save before anything is sent. Save the file. Type `late notice` under `Issue`, leave `Balance` empty, and press the button. You should see your message, and no new case. Try `ten`, then `45.00`. You should see `The case is open.` only for the last one.
+
+This is what the two functions say:
+
+| Somebody types | `Number(…)` gives | `isAmount(…)` says |
+|---|---|---|
+| `1250.50` | 1250.5 | true |
+| nothing | 0 | false |
+| `ten` | NaN, not a number | false |
+| `-1` | -1 | false |
+| `500000.01` | 500000.01 | true |
+
+The last one is an amount. Whether the desk may take it is a second question, about the number.
 
 ## Go past the screen
 

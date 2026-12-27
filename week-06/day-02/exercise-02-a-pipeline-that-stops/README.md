@@ -91,7 +91,7 @@ You should see that `secrets` failed and `release` was skipped. Write what the s
 
 ```sh
 echo 'password: casedesk2027' > src/main/resources/import-notes.properties
-sh ci/scan-secrets.sh
+./ci/scan-secrets.sh
 ```
 
 Write down what the scan says. Then take the file away. The tests also copied it into `target/`, where the scan does not look:

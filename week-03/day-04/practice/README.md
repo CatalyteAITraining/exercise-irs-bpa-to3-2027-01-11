@@ -42,8 +42,15 @@ You should see `Tests run: 2, Failures: 1`, with `Status expected:<201> but was:
 
 1. Write the line under `@BeforeEach`, so that the case is gone before each test. Run again. You should see `Failures: 0`.
 2. At the end of the second test, compare `saved` with the list you expect. Run again. You should see `Failures: 0`.
+3. At the end of the first test, check the answer too: its field `issue` holds the text you sent. Take the `;` away after `.andExpect(status().isCreated())`, and write under it:
 
-Has your second line looked at anything yet? Write a wrong amount in it, run, and read the message. Then put the right one back.
+   ```java
+               .andExpect(jsonPath("$.issue").value("wrong year"));
+   ```
+
+   `$` is the whole answer, and `.issue` is its field. Run again. You should see `Failures: 0`.
+
+Have your second and third lines looked at anything yet? Write a wrong value in one, run, and read the message. Then put the right one back.
 
 ## A calendar that does not answer
 

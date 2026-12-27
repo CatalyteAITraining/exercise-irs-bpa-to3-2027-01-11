@@ -38,10 +38,9 @@ The check can't judge your sentences. You compare them in the recap.
 
 Why: the assistant says that all tests pass. Begin with what you can check.
 
-In a terminal, in the exercise folder. The first line makes a branch, so that your own work stays apart:
+In a terminal, in the exercise folder:
 
 ```sh
-git switch -c review-log-line
 git apply --directory=week-03/day-04/exercise-02-refuse-and-settle ai-change/change.diff
 git status --short src
 ```
@@ -81,11 +80,10 @@ In the terminal, in the exercise folder:
 
 ```sh
 git apply -R --directory=week-03/day-04/exercise-02-refuse-and-settle ai-change/change.diff
-git switch -
 git status --short src
 ```
 
-You should see nothing after the last command. `git switch` may list `review.md`, and other files that you changed, with an `M`: your work came along, and it is still there.
+You should see nothing after the last command.
 
 ### Step 5. Settle the analyser's findings
 
@@ -124,11 +122,10 @@ You should see a line that starts `Done:` in less than a minute. After `Not yet:
 - **Nothing after `git status --short src` in step 1**: `git apply` leaves out files that it does not find, and says nothing. Copy the command again, with the whole `--directory=` part.
 - **`patch does not apply` in step 1**: the change is in already, or one of the four files was edited. Take it out with the first line of step 4, or undo your edit, and try again.
 - **`patch does not apply` in step 4**: the change is out already, or one of the four files was edited after step 1. `git status --short src` shows which files differ.
-- **`a branch named 'review-log-line' already exists`**: type `git switch review-log-line`.
 - **`The analyser could not run`, or Maven cannot download the plugin**: read `analyser-report.txt` instead, and settle the findings from it. Tell your trainer, because the check runs the analyser too.
 - **`variable ... is already defined`**: you made the same variable twice. Take one of the two out.
 - **`90.0` and `90.00` are the same balance, and `equals` says no**: with `BigDecimal`, `equals` compares the number of decimals as well. `a.compareTo(b) == 0` asks only whether the amounts are the same.
-- **You want to start again.** In the exercise folder, run `git switch -` if you are still on the branch, and then `python3 ../../../reset.py week-03/day-04/exercise-02-refuse-and-settle`. It removes your changes.
+- **You want to start again.** In the exercise folder, run `python3 ../../../reset.py week-03/day-04/exercise-02-refuse-and-settle`. It removes your changes.
 
 ### Finished early?
 

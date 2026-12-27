@@ -2,6 +2,7 @@ package casedesk.cases;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.math.BigDecimal;
@@ -43,6 +44,7 @@ class OpenCaseTests {
             .contentType(MediaType.APPLICATION_JSON)
             .content(json))
             .andExpect(status().isCreated());
+        // Your turn, 3: the answer's field issue holds the text you sent
     }
 
     @Test
