@@ -10,7 +10,7 @@ The answer is in `finished/`: `App.tsx`, `CaseForm.tsx`, `NewCase.java` and the 
 |---|---|---|
 | One state with three words | two true-or-false values allow loading and failed at once | § Give every state of a call its own place on the screen |
 | The status paragraph is always there, and only its text changes | a screen reader notices a change in a part that it knows | § A message that appears later |
-| `if (!signal?.aborted)` in the `catch` | a call that we stopped ourselves is not a failure | § Load the cases once |
+| `if (signal?.aborted) return;` in the `catch` | a call that we stopped ourselves is not a failure | § Load the cases once |
 | `isAmount` before `Number` | `Number('')` is 0, so an empty field would pass | § Check in the form before you send |
 | *may not have been opened* | the service may have saved the case, and its answer got lost | § Save, and keep the list and the form right |
 | A new file, `V4` | `V1` to `V3` were released, and Flyway compares each file with what ran | § Check one rule in the screen, the service and the database |

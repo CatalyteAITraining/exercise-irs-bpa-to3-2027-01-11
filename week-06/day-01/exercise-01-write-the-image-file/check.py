@@ -21,8 +21,9 @@ def folder_and_user(stage, line):
     return folder, user, user in ("0", "root") or folder in (HOME, "/tmp") or any(folder in g or re.search(r"\s\.(\s|$)", g) for g in given)
 
 
-def sources(stage, line, folder):
-    """What is wrong with the project files that a stage has when it reaches this line, or None. It looks for pom.xml and the folder src."""
+def sources(stage, line, folder, command):
+    """What is wrong with the project files that a stage has when it reaches this line, or None. It looks for pom.xml and src, and for mvnw and .mvn when Maven is started with them."""
+    need = ["pom.xml", "src"] + (["mvnw", ".mvn"] if "mvnw" in command else [])
     got = set()
     for c in stage["copies"]:
         if c["line"] >= line or c["from"] is not None: continue
@@ -31,13 +32,14 @@ def sources(stage, line, folder):
             path = posixpath.normpath(what.lstrip("/") or ".")
             found = [HERE] if path == "." else sorted(HERE.glob(path))
             if not found: return f"Containerfile, line {c['line']}: this build would stop. Your project folder has no {what}"
-            if path == "." and to == folder: got |= {"pom.xml", "src"}
+            if path == "." and to == folder: got |= set(need)
             for f in found:
-                if f == HERE / "pom.xml" and to in (folder, posixpath.join(folder, "pom.xml")): got.add("pom.xml")
-                if f == HERE / "src" and to == posixpath.join(folder, "src"): got.add("src")
+                name = f.relative_to(HERE).as_posix()
+                if to == posixpath.join(folder, name) or (f.is_file() and to == posixpath.dirname(posixpath.join(folder, name))): got.add(name)
                 if f == HERE / "src" and to == folder: return f"Containerfile, line {c['line']}: COPY takes what is in src, and not the folder itself. Name the folder at the end too: COPY src src"
-    missing = [n for n in ("pom.xml", "src") if n not in got]
-    return f"Containerfile, line {line}: Maven runs in {folder}, and {' and '.join(missing)} is not there yet" if missing else None
+    if "src/main" in got: got.add("src")
+    missing = [n for n in need if n not in got]
+    return f"Containerfile, line {line}: Maven runs in {folder}, and this is not there yet: {', '.join(missing)}" if missing else None
 
 
 def image():
@@ -61,7 +63,7 @@ def image():
     folder, user, writes = folder_and_user(stage, line)
     look(f"Containerfile, line {line}: Maven would run the tests here, and a build has no database for them", re.search(r"-D(skipTests|maven\.test\.skip)", command))
     look(f"Containerfile, line {line}: this build would stop. Maven runs in {folder}: who may write there?", writes)
-    if not re.search(r"\s(-f|--file)\b", command): look((wrong := sources(stage, line, folder)) or "", not wrong)
+    if stage["image"] not in names and not re.search(r"\bcd\s|\s(-f|--file)\b", command): look((wrong := sources(stage, line, folder, command)) or "", not wrong)
     jar, wanted = posixpath.join(folder, "target/case-desk-2.4.0.jar"), [w if w.startswith("/") else "/" + w for c in taken for w in c["what"]]
     look(f"Containerfile: the last stage looks for the jar at {', '.join(wanted)}, and Maven does not put it there", any(fnmatch.fnmatch(jar, w) or fnmatch.fnmatch(posixpath.dirname(jar), w.rstrip("/")) for w in wanted))
     ports = [p.split("/")[0] for _, w, r in last["steps"] if w == "EXPOSE" for p in r.split()]

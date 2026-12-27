@@ -16,10 +16,9 @@ export default function App() {
       setState('ready');
     } catch (error) {
       // A call that we stopped ourselves is not a failure.
-      if (!signal?.aborted) {
-        console.error(error);
-        setState('failed');
-      }
+      if (signal?.aborted) return;
+      console.error(error);
+      setState('failed');
     }
   }
 

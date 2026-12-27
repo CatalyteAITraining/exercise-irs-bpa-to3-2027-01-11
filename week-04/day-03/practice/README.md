@@ -157,10 +157,9 @@ A call that you stopped yourself is not a failure, so the `catch` asks first:
 
 ```tsx
 } catch (error) {
-  if (!signal?.aborted) {
-    console.error(error);
-    setState('failed');
-  }
+  if (signal?.aborted) return;
+  console.error(error);
+  setState('failed');
 }
 ```
 

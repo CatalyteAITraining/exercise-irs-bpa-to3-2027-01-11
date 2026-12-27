@@ -19,7 +19,8 @@ export default function QuickCase() {
       });
       if (!response.ok) throw new Error(`The service answered ${response.status}`);
       setDone('The case is open.');
-    } catch {
+    } catch (error) {
+      console.error(error);
       setFailure('The case may not have been opened. What you typed is still here.');
     }
   }

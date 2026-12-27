@@ -130,7 +130,7 @@ You should see a line that starts `Done:`. After `Not yet:`, each line says what
 ### If you are stuck
 
 - **`fatal: not a git repository`, or a log with many commits that you don't know**: you are not in `work`. Type `pwd`. Then `cd work`.
-- **`Your local changes to the following files would be overwritten`**: you have work that is not committed. `git status` names it. Commit it, or throw it away with `git restore .`
+- **`Your local changes to the following files would be overwritten`**: you have work that is not committed. `git status` names it. Commit it, or throw it away with `git restore --staged --worktree .`
 - **`nothing to commit`**: you didn't save the file, or you changed the one in `desk`.
 - **`Please tell me who you are`**: Git doesn't know your name yet. Type the two lines with `git config --global` from the course's first README.
 - **You reverted twice, and 2.4.0 is back**: the second revert took back the first. The newest commit is called `Reapply`. Revert once more.

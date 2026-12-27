@@ -6,19 +6,19 @@
 
 **Where you work:** the folder `week-04/day-03/exercise-02-a-screen-that-tells-the-truth` in the course folder, opened in VS Code with **File** > **Open Folder**. Every path below starts there. AI tools: none.
 
-**Start from:** the supplied project. You need nothing of your own. First stop any program that still runs, with **Ctrl+C**. Then, in a new terminal, type:
+**Start from:** the supplied project. You need nothing of your own. First stop any program that still runs, with **Ctrl+C**. Then open a new terminal. If containers do not run on your workstation, first type this in the same terminal, and again in each new terminal in which you run the check:
+
+```sh
+source ../../../week-03/day-04/ordinary-database.sh
+```
+
+Then type:
 
 ```sh
 node check.mjs
 ```
 
 You should see `Not yet: 7 left.` in less than a minute, or `6 left` if you typed the service's limit with your trainer. That line may stay.
-
-If containers do not run on your workstation, first type this in the same terminal, and again in each new terminal in which you run the check:
-
-```sh
-source ../../../week-03/day-04/ordinary-database.sh
-```
 
 **What you have:**
 

@@ -40,6 +40,7 @@ Run on 2026-12-24 on the writer's machine, on the files as they stand here.
 | the starter | `Not yet: 9 left.` |
 | the answer, and two other right answers | `Done:` |
 | 18 wrong files and forms, such as one stage, a user's name, root at the end, the tests in the build, a folder that the build can't write in, a path that is not from `/`, a wrong line of the log | `Not yet:`, each with a line that names it |
+| on 2026-12-26, 8 more wrong files: a name after `COPY` that is not in the folder, `src` missing, copied too late or without its folder, `./mvnw` that was not copied, no `EXPOSE` or another port | `Not yet:`, each with a line that names it |
 
 The check reads the form, and not the sense of the sentences. Read them yourself. It builds nothing.
 

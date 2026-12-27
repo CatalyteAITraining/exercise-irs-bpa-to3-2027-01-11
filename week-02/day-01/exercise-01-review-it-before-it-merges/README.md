@@ -163,7 +163,7 @@ You should see a line that starts `Done:`. After `Not yet:`, it names the first 
 
 - **You pressed a Run button (▶), and the check prints `Not yet:`.** The button can run the check from another folder, where it cannot see your work. Type `java ../Check.java` in the terminal, in the folder `work`.
 - **The folder `work` or `notes` is missing.** `python3 start.py` makes `shared.git` and `notes`, and `git clone shared.git work` makes `work`. If only `work` is missing, run `git clone shared.git work` in the exercise folder. If `notes` is missing too, do step 1 from its start. If only `notes` is gone, start again with the last command in this list.
-- **You changed Noor's code, and have not committed.** In `work`, run `git restore --staged --worktree .`, with the dot. It removes every change that you have not committed, also one that you added with `git add`.
+- **You changed Noor's code, and have not committed.** In `work`, run `git restore --staged --worktree .`, with the dot. It removes every change to Noor's files that you have not committed, also one that you added with `git add`.
 - **You committed on Noor's branch.** In `work`, run `git reset --hard origin/small-balance-rule`. It puts the branch back as Noor sent it, and removes your commit.
 - **`java -cp` says it could not find or load the class.** You are not in `work`, or `./mvnw test` has not run yet.
 - **You want to start the whole exercise again.** Open a new terminal in the course folder. Run the command below. It removes your work in this exercise, your forms too, and runs `start.py`. Then go on from step 1's `git clone`.

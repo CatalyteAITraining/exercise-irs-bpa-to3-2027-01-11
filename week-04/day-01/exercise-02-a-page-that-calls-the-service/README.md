@@ -143,7 +143,7 @@ You should see a line that starts `Done:`. After `Not yet:`, each line says what
 - **`Port 8080 was already in use`**: the morning's page or another service still runs in another terminal. Stop it there with **Ctrl+C**.
 - **`Migration checksum mismatch`**: the database is last week's. Stop the service, and do `dropdb` and `createdb` from step 1 again.
 - **`dropdb` says that the database is being accessed by other users**: a service still runs. Stop it first.
-- **The table stays empty**: look in **Network**. No line `cases` means that your code never got as far as `fetch`. A line with 200 means that the mistake comes after it: look in the **Console**. Nothing there? Then `console.error(error);` is missing in your `catch`.
+- **The table stays empty**: look in **Network**. No line `cases` means that your code never got as far as `fetch`. A line with 200 means that the mistake comes after it: look in the **Console**. Nothing there? Then look whether `console.error(error);` stands in your `catch`, and whether your loop appends each row to `list`.
 - **The page loads again when you press the button, and a `?` stands in the address**: `event.preventDefault()` is missing, or an error came before it.
 - **`undefined` in a cell**: the name in your code is not the name in the JSON. Capital letters count.
 - **`toFixed is not a function`**: the balance is not a number there. Look at which object you gave to `rowFor`.
