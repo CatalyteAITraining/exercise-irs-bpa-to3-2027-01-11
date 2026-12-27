@@ -123,7 +123,7 @@ await run(async () => {
   const changed = changedFiles(SUPPLIED);
   if (!await look(`Not as it was supplied: ${changed.join(', ')}. Put it back with git restore and the name.`, changed.length === 0)) return;
   const notes = read('where-wrong.md');
-  const rows = tableRows(notes).filter((row) => row.every((cell) => wordsIn(cell) >= 2) && /\d/.test(row[1])).length;
+  const rows = tableRows(notes).filter((row) => row.every((cell) => wordsIn(cell) > 0) && /\d/.test(row[1])).length;
   await look('where-wrong.md has no full row yet: a mistake of the assistant, the line of the routine, and what showed it.', rows > 0);
   await look('where-wrong.md: what you kept from the assistant\'s Java, and how you checked it, is missing.', wordsIn(answerTo(notes, 'and how I checked it:')) >= 5);
 

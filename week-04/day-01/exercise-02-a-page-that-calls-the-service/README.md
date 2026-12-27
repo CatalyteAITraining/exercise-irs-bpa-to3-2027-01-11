@@ -78,7 +78,7 @@ File: `page/desk.js`, the function `loadCases`. You typed the same shape this af
 2. If `response.ok` is false, throw an error.
 3. For each case in the answer, append its row to `list`. Name the variable of your loop `deskCase`: `case` is a word of the language, and you can't use it as a name.
 
-In the `catch`, give `message` one line of text for the worker, such as `The cases could not be loaded.`
+Start the `catch` as in `loadNotes`, with `} catch (error) {` and `console.error(error);`. Then your own mistakes show in the Console too. Below that, give `message` one line of text for the worker, such as `The cases could not be loaded.`
 
 Save and reload. You should see 12 cases, from 1052 down to 1041. In the tools, **Network** has a line `cases` with the status 200.
 
@@ -105,7 +105,8 @@ File: `page/desk.js`, the function `openCase`:
          body: JSON.stringify(newCase)
        });
        // Yours: what happens after the answer.
-     } catch {
+     } catch (error) {
+       console.error(error);
        // Yours: one line for the worker.
      }
    ```
@@ -142,11 +143,11 @@ You should see a line that starts `Done:`. After `Not yet:`, each line says what
 - **`Port 8080 was already in use`**: the morning's page or another service still runs in another terminal. Stop it there with **Ctrl+C**.
 - **`Migration checksum mismatch`**: the database is last week's. Stop the service, and do `dropdb` and `createdb` from step 1 again.
 - **`dropdb` says that the database is being accessed by other users**: a service still runs. Stop it first.
-- **The table stays empty**: look in **Network**. No line `cases` means that your code never got as far as `fetch`. A line with 200 means that the mistake comes after it: look in the **Console**.
+- **The table stays empty**: look in **Network**. No line `cases` means that your code never got as far as `fetch`. A line with 200 means that the mistake comes after it: look in the **Console**. Nothing there? Then look whether `console.error(error);` stands in your `catch`, and whether your loop appends each row to `list`.
 - **The page loads again when you press the button, and a `?` stands in the address**: `event.preventDefault()` is missing, or an error came before it.
 - **`undefined` in a cell**: the name in your code is not the name in the JSON. Capital letters count.
 - **`toFixed is not a function`**: the balance is not a number there. Look at which object you gave to `rowFor`.
-- **Your message comes, and the case is in the list after a reload**: the service saved it, and an error came later in your `try`. Print the error in the `catch` with `console.error`.
+- **Your message comes, and the case is in the list after a reload**: the service saved it, and an error came later in your `try`. Read the red line in the Console, which `console.error(error)` in the `catch` prints.
 - **You want to start again.** In the exercise folder, run `python3 ../../../reset.py week-04/day-01/exercise-02-a-page-that-calls-the-service`. It removes your changes.
 
 ### Finished early?

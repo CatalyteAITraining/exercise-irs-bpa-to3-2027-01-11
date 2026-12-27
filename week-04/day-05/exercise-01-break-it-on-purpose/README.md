@@ -50,7 +50,7 @@ node break.mjs 2
 
 You should see `Changed: service/src/main/java/casedesk/cases/JpaCaseStore.java` and `Start the service again.` In the second terminal, press **Ctrl+C**. Then type `./mvnw spring-boot:run` there, and wait for `Started CaseDeskApplication`.
 
-3. In the fifth terminal, run both kinds of test:
+3. In the fifth terminal, run both kinds of test. If containers do not run on your workstation, type `source ../../../week-03/day-04/ordinary-database.sh` first, in this same terminal:
 
 ```sh
 cd service

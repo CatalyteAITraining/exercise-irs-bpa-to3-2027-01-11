@@ -116,7 +116,8 @@ const [state, setState] = useState<'loading' | 'failed' | 'ready'>('loading');
 The `catch` sets it:
 
 ```tsx
-} catch {
+} catch (error) {
+  console.error(error);
   setState('failed');
 }
 ```
@@ -155,8 +156,10 @@ useEffect(() => {
 A call that you stopped yourself is not a failure, so the `catch` asks first:
 
 ```tsx
-} catch {
-  if (!signal?.aborted) setState('failed');
+} catch (error) {
+  if (signal?.aborted) return;
+  console.error(error);
+  setState('failed');
 }
 ```
 

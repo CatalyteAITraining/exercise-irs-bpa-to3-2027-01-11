@@ -19,7 +19,7 @@
 
 **What you need to know first:**
 
-- Readiness: may this copy get requests now? Liveness: must this copy be started again?
+- Readiness: may this copy get requests now? Liveness: is this copy still well? If not, the platform starts it again.
 - `/actuator/health/readiness` and `/actuator/health/liveness` answer the two questions. `200` is a yes, and `503` is a no.
 - `application.yml` has `endpoints:` and `endpoint:`. The health group stands under `endpoint:`, without an `s`.
 - For a database, Spring Boot brings a health part itself. Its name is `db`.

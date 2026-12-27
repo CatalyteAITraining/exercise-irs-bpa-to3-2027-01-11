@@ -76,6 +76,8 @@ File: `ClosingApiTests.java`. The imports are there. Write one test in place of 
 1. A supervisor closes case 1050, and the answer is `200`.
 2. The row of case 1050 has the status `closed`.
 
+This test needs a database. If containers do not run on your workstation, first type `source ../../../../week-03/day-04/ordinary-database.sh` in this same terminal, in `service`.
+
 ```sh
 ./mvnw -q test -Dtest=ClosingApiTests
 ```
@@ -160,7 +162,7 @@ git restore screen/src/CaseRow.tsx
 
 Why: the check breaks the code in all three ways, and each of your tests must notice its own.
 
-In the exercise folder, with the sign-in server running:
+In the exercise folder, with the sign-in server running. If containers do not run on your workstation, and this is a new terminal, type `source ../../../week-03/day-04/ordinary-database.sh` first:
 
 ```sh
 node check.mjs

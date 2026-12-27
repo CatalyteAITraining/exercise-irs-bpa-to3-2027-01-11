@@ -13,7 +13,7 @@ export default function OpenCases() {
       const cases: { status: string }[] = await response.json();
       setCount(cases.filter((one) => one.status === 'open').length);
       setState('ready');
-    } catch {
+    } catch (error) {
       // Yours: today a failure is lost here.
     }
   }

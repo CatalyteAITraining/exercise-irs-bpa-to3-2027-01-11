@@ -178,9 +178,9 @@ You should see, after some seconds, a line that starts `Done:`. After `Not yet:`
 
 - **You pressed a Run button (▶), and the check prints `Not yet:`.** The button can run the check from another folder, where it cannot see your work. For step 4, type `java Check.java gate` in the terminal, in the exercise folder. For step 9, type `java ../Check.java`, in the folder `work`.
 - **The folder `work` or `notes` is missing.** `python3 start.py` makes `work` and `notes`. If `work` is missing, run it in the exercise folder. If only `notes` is gone, start again with the last command in this list.
-- **`git apply` says `patch does not apply`.** Your files already differ from the supplied ones. In `work`, run `git restore .`, which removes every change you have not committed. Then run `git apply` again.
+- **`git apply` says `patch does not apply`.** Your files already differ from the supplied ones. In `work`, run `git restore --staged --worktree .`, with the dot. It removes every change to the supplied files you have not committed, also one that you added with `git add`. Then run `git apply` again.
 - **You committed a file you should have refused.** In `work`, run `git restore --source=389b1e2`, a space, and the file's path. Then run `git add src`. Then run `git commit -m "Put the file back"`.
-- **The tests fail and you cannot see why.** Run `git restore .`, then use the saved change of step 6.
+- **The tests fail and you cannot see why.** Run `git restore --staged --worktree .`, then use the saved change of step 6.
 - **You want to start the whole exercise again.** Open a new terminal in the course folder. Run the command below. It removes your work in this exercise, your forms too, and runs `start.py`.
 
   ```sh

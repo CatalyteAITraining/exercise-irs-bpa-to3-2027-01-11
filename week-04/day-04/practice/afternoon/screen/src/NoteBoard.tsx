@@ -9,7 +9,10 @@ export default function NoteBoard({ token }: { token: string }) {
 
   useEffect(() => {
     setMessage('');
-    listNotes(token).then(setNotes).catch(() => setMessage('The notes could not be loaded.'));
+    listNotes(token).then(setNotes).catch((error) => {
+      console.error(error);
+      setMessage('The notes could not be loaded.');
+    });
   }, [token]);
 
   async function save(event: SubmitEvent) {
@@ -20,7 +23,8 @@ export default function NoteBoard({ token }: { token: string }) {
       // The new note comes from the service's answer.
       setNotes((before) => [added, ...before]);
       setText('');
-    } catch {
+    } catch (error) {
+      console.error(error);
       setMessage('The note was not saved.');
     }
   }
