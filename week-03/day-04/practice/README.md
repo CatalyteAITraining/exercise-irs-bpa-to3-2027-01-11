@@ -50,7 +50,7 @@ You should see `Tests run: 2, Failures: 1`, with `Status expected:<201> but was:
 
    `$` is the whole answer, and `.issue` is its field. Run again. You should see `Failures: 0`.
 
-Have your second and third lines looked at anything yet? Write a wrong amount in one, run, and read the message. Then put the right one back.
+Have your second and third lines looked at anything yet? Write a wrong value in one, run, and read the message. Then put the right one back.
 
 ## A calendar that does not answer
 
