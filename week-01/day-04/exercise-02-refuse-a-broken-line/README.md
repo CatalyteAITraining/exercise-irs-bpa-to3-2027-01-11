@@ -348,7 +348,7 @@ You should see a line that starts `Done:`. It takes about 10 seconds, as it runs
 
    You should see `Tests run: 3, Failures: 0, Errors: 0, Skipped: 0` and `BUILD SUCCESS`. Once `ReturnJson.java` exists, `java Check.java` also checks it, on a return you were not shown.
 
-3. Write the good returns to a JSON file with Jackson, and read the file back. It uses item 1's `Batch.readGood` and item 2's `ReturnJson`, so do items 1 and 2 first. The course project's own Jackson line is not chosen yet; Jackson 2 uses the package `com.fasterxml.jackson.databind` and a checked `JsonProcessingException`, as section 19 says.
+3. Write the good returns to a JSON file with Jackson, and read the file back. It uses item 1's `Batch.readGood` and item 2's `ReturnJson`, so do items 1 and 2 first. This course uses Jackson 3. If you look something up, older examples are often for Jackson 2, which uses the package `com.fasterxml.jackson.databind` and a checked `JsonProcessingException`, as section 19 says.
    1. You have `ReturnJson` and `ReturnJsonTest` from item 2. In `ReturnJsonTest`, add a field `private static final ObjectMapper MAPPER = new ObjectMapper();`, and the imports `java.io.IOException`, `java.nio.charset.StandardCharsets`, `java.nio.file.Files`, `java.nio.file.Path` and `java.util.List`.
    2. Write a second `@Test` method that declares `throws IOException`. In it, read the good returns with `Batch.readGood`, and turn them into a `List<ReturnJson>` named `written` with `.stream().map(ReturnJson::of).toList()`.
    3. Turn the list into JSON text: `String json = MAPPER.writeValueAsString(written);` (section 19).
