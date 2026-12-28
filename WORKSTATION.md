@@ -28,8 +28,12 @@ version.
 At the start of each day, in a terminal in the course folder:
 
 ```sh
-git pull
+git switch main
+git pull --no-rebase --no-edit
 ```
+
+`git switch main` leaves a branch that you worked on, and nothing on it is lost. The pull's two options
+keep your own commits, such as Monday's `notes.txt`, and ask no questions.
 
 You should see `Already up to date.`, or a list of the files that changed. Then today's folder, such as
 `week-01/day-02`, is in the Explorer.

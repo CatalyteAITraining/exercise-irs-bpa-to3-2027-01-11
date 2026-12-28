@@ -15,7 +15,7 @@ It is a Maven project, like Monday's practice-project. Its classes are in packag
 | 3.5 Store returns for lookup | `ReturnIndex.java` |
 | 3.6 Make keys a map can find | `EmployerYear.java`, `WageLookup.java` |
 
-## 3.1 Your turn: the late-filing flag's test file
+## 3.1 Your turn: the late-filing flag's two files
 
 Make `src/test/java/returns/LateFilingFlagTest.java` with this, before `LateFilingFlag.java` exists:
 
@@ -47,6 +47,21 @@ class LateFilingFlagTest {
     }
 }
 ```
+
+Run `./mvnw test`. You should see `cannot find symbol`, because the class does not exist yet. Then make
+`src/main/java/returns/LateFilingFlag.java` with this:
+
+```java
+package returns;
+
+public class LateFilingFlag {
+    public static boolean isLate(TaxReturn taxReturn) {
+        return false;
+    }
+}
+```
+
+Run the tests again: one of the two new tests fails. The slide's last step gives the line that makes both pass.
 
 Run the tests with `./mvnw test`. Build with `./mvnw -q compile`, then run one class's `main` with
 `java -cp target/classes returns.<ClassName>`, for example `java -cp target/classes returns.RuleReport`.
