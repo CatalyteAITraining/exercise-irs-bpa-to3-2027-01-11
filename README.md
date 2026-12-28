@@ -98,26 +98,31 @@ The course team adds and fixes days during the week. At the start of each day, i
 course folder:
 
 ```sh
-git pull
+git switch main
+git pull --no-rebase --no-edit
 ```
+
+`git switch main` leaves a branch that you worked on, and nothing on it is lost. The pull's two options
+keep your own commits, such as Monday's `notes.txt`, and ask no questions.
 
 `git pull` brings the new and changed files into the course folder. It does not replace a file that you
 changed: it stops and names the file. It does not touch a repository that you cloned inside an
 exercise's folder.
 
-If `git pull` stops and names a file you changed, save your copy, put the course's file back, and pull
-again. This example is for day 2's `TaxReturn.java`. In the first line, put the path that `git pull`
-names between the quotation marks. Then run the lines in the course folder. If `git pull` names more
-than one file, run the first two lines for each, then `git pull`:
+If either line stops and names a file you changed, save your copy, put the course's file back, and pull
+again. This example is for day 2's `TaxReturn.java`. In the first line, put the path that Git
+names between the quotation marks. Then run the lines in the course folder. If Git names more
+than one file, run the first two lines for each, then the last two:
 
 ```sh
 FILE="week-01/day-02/exercise-01-a-penalty-to-the-cent/src/main/java/TaxReturn.java"
 cp --backup=numbered "$FILE" ~/ && git restore --staged --worktree "$FILE"
-git pull
+git switch main
+git pull --no-rebase --no-edit
 ```
 
 Your copy is now in your home folder, under the file's own name. The second line undoes your change only
-when the copy is made, and it keeps a copy you saved there earlier. If `git pull` still stops, or says
+when the copy is made, and it keeps a copy you saved there earlier. If Git still stops, or says
 `untracked`, `CONFLICT` or `divergent`, do no more and tell the trainer.
 
 ## Week 1
